@@ -42,8 +42,13 @@ export async function criarAtividade(dados: NovaAtividade): Promise<Atividade | 
  * As atividades do docente autenticado, mais recentes primeiro, com quantas
  * respostas cada uma já recebeu. Não há filtro por docente na consulta: quem
  * filtra é a política de acesso do banco, e é lá que a regra precisa valer.
+ *
+ * Devolve null quando a consulta falha, e lista vazia quando o docente não tem
+ * atividade nenhuma. A distinção não é preciosismo: sem ela, uma falha de rede
+ * apareceria como estado vazio, dizendo ao docente que ele não registrou nada
+ * quando pode ter registrado vinte.
  */
-export async function listarAtividades(): Promise<AtividadeListada[]> {
+export async function listarAtividades(): Promise<AtividadeListada[] | null> {
   const { data, error } = await supabase
     .from('atividades')
     .select('*, respostas(count)')
@@ -52,7 +57,7 @@ export async function listarAtividades(): Promise<AtividadeListada[]> {
 
   if (error) {
     console.error('[RePAL] falha ao listar as atividades:', error)
-    return []
+    return null
   }
 
   return (data ?? []).map(comContagem)

@@ -231,10 +231,18 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
   real: a opção "conduzindo de um ponto", no eixo 4, e o bloco da escala industrial inteiro,
   que passou a perguntar pela conversa com a turma em vez de pela adaptação em si.
 
-- [ ] **2.8 Construir a tela T1, com lista e estado vazio**
+- [x] **2.8 Construir a tela T1, com lista e estado vazio**
   Ver PRD § "Instruções Visuais" > "T1".
   **Critério de aprovação:** sem atividades, exibe o estado vazio com um único botão; com
   atividades, lista mais recentes primeiro, com taxa de resposta e situação da coleta.
+  *Verificado em navegador nos três estados — vazio, com lista e com falha de carga. No
+  estado vazio o botão do topo some, para sobrar um caminho só.*
+
+  **Um defeito corrigido aqui.** `listarAtividades` devolvia lista vazia tanto quando o
+  docente não tinha atividade nenhuma quanto quando a consulta falhava. Uma queda de rede
+  apareceria como estado vazio, dizendo ao docente que ele não registrou nada quando podia
+  ter registrado vinte. Passou a devolver `null` na falha, e a tela ganhou estado de erro
+  com "tentar de novo", como o PRD pede em "Estados de interface".
 
 ---
 

@@ -141,15 +141,16 @@ repal/
     │       ├── Protegido.tsx        # Guarda de rota autenticada
     │       ├── GrupoEixo.tsx        # Um eixo: título, ajuda e seus campos
     │       ├── AjudaEixo.tsx        # Texto curto do que o eixo observa
-    │       ├── CartaoAtividade.tsx  # Item da lista do docente
-    │       ├── CartaoAcervo.tsx     # Item do acervo
+    │       ├── LinhaAtividade.tsx   # Uma atividade na lista do docente
+    │       ├── LinhaAcervo.tsx      # Uma atividade no acervo
     │       ├── ComparacaoLinha.tsx  # Uma linha do confronto lado a lado
     │       ├── ListaAbertas.tsx     # Respostas abertas, em ordem aleatória
     │       ├── ListaDimensoes.tsx   # Dimensões marcadas e nunca marcadas
     │       ├── TaxaResposta.tsx
     │       └── SeletorPeriodo.tsx
     └── pages/
-        ├── Entrada.tsx          # T1
+        ├── Entrada.tsx          # T1, sem sessão: acesso por link mágico
+        ├── MinhasAtividades.tsx # T1, com sessão: lista e estado vazio
         ├── NovaAtividade.tsx    # T2
         ├── LinkEstudantes.tsx   # T3
         ├── FormularioEstudante.tsx # T4, rota pública

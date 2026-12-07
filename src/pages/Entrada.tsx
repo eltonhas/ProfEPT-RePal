@@ -1,16 +1,13 @@
 import { useState } from 'react'
 import { Aviso } from '../components/ui/Aviso'
 import { Botao } from '../components/ui/Botao'
-import { BotaoLink } from '../components/ui/BotaoLink'
 import { CampoTexto } from '../components/ui/CampoTexto'
 import { Carregando } from '../components/ui/Carregando'
 import { Assinatura } from '../components/dominio/Assinatura'
-import { Cabecalho } from '../components/dominio/Cabecalho'
 import { Marca } from '../components/dominio/Marca'
 import { useSessao } from '../components/dominio/Sessao'
-import { enviarLinkMagico, sair, type ResultadoEnvio } from '../services/auth'
-
-type Envio = { fase: 'parado' | 'enviando' } | { fase: 'terminado'; resultado: ResultadoEnvio }
+import { enviarLinkMagico, type ResultadoEnvio } from '../services/auth'
+import { MinhasAtividades } from './MinhasAtividades'
 
 export function Entrada() {
   const { sessao, carregando } = useSessao()
@@ -18,6 +15,8 @@ export function Entrada() {
   if (carregando) return <Carregando texto="Verificando a sessão" />
   return sessao ? <MinhasAtividades /> : <Acesso />
 }
+
+type Envio = { fase: 'parado' | 'enviando' } | { fase: 'terminado'; resultado: ResultadoEnvio }
 
 function Acesso() {
   const [email, setEmail] = useState('')
@@ -67,9 +66,7 @@ function Acesso() {
             {recusa && (
               <Aviso tom="alerta" titulo="O link não foi enviado">
                 <p>{recusa.motivo}</p>
-                {recusa.detalhe && (
-                  <p className="mt-2 text-xs opacity-70">{recusa.detalhe}</p>
-                )}
+                {recusa.detalhe && <p className="mt-2 text-xs opacity-70">{recusa.detalhe}</p>}
               </Aviso>
             )}
             <Botao type="submit" disabled={envio.fase === 'enviando'} className="self-start">
@@ -81,28 +78,5 @@ function Acesso() {
 
       <Assinatura />
     </main>
-  )
-}
-
-function MinhasAtividades() {
-  return (
-    <>
-      <Cabecalho aoSair={() => void sair()} />
-      <main className="mx-auto max-w-[900px] px-6 py-10">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <h1 className="text-xl font-semibold tracking-tight">Minhas atividades</h1>
-          <BotaoLink para="/atividade/nova">Registrar atividade</BotaoLink>
-        </div>
-
-        <div className="mt-8 border-t border-traco pt-8">
-          <Aviso>
-            A lista de atividades ainda não foi construída. Ver bloco 2 do{' '}
-            <code>tasks.md</code>.
-          </Aviso>
-        </div>
-
-        <Assinatura />
-      </main>
-    </>
   )
 }
