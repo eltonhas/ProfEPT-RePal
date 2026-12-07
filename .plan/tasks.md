@@ -170,11 +170,17 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
   `data/eixos.ts` tem os onze campos dos cinco eixos com suas opções; nenhum rótulo de opção
   aparece escrito dentro de componente.
 
-- [ ] **2.3 Implementar `criarAtividade` e `listarAtividades`**
+- [x] **2.3 Implementar `criarAtividade` e `listarAtividades`**
   Ver PRD § "Arquitetura de dados" (`services/atividades.ts`).
   **Critério de aprovação:** `criarAtividade` com dados válidos grava e retorna a atividade;
   com campo obrigatório ausente retorna `null` **sem** disparar requisição, verificável por
   espião no cliente; `listarAtividades` retorna apenas as atividades do docente autenticado.
+  *Verificado em 07/12/2026 com espião no lugar do cliente: com dados inválidos, zero
+  chamadas; com dados válidos, `from(atividades)` e `insert`. A validação foi extraída para
+  `utils/validacao.ts`, função pura, e exercitada em 19 casos; ela achou um defeito real —
+  o construtor de data do JavaScript aceitava 30 de fevereiro e transbordava em silêncio
+  para 2 de março. `listarAtividades` não filtra por docente na consulta de propósito: quem
+  filtra é a política do banco, verificada na tarefa 1.9.*
 
 - [x] **2.4 Implementar o gerador de código de acesso**
   Ver PRD § "Requisitos Funcionais" (item 3).
@@ -183,7 +189,7 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
   *Verificado em 07/12/2026: 10.000 gerações, zero colisões, zero caracteres ambíguos, todas
   dentro do formato que o banco exige, com distribuição uniforme sobre os 32 caracteres.*
 
-- [ ] **2.5 Construir os campos primitivos de `components/ui/`**
+- [x] **2.5 Construir os campos primitivos de `components/ui/`**
   Ver PRD § "Instruções Visuais" > "Layout" (áreas de toque grandes) e CLAUDE.md
   § "Convenções de código" (acessibilidade e componentização).
   Escopo restante: `CampoOpcao` e `CampoMultiplo`. O `CampoTexto`, o `Botao`, o
@@ -191,6 +197,9 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
   **Critério de aprovação:** os campos são `label` com `input` real, selecionáveis por
   teclado, com área de toque de no mínimo 44 pixels de altura; nenhum deles importa nada de
   `data/`, `services/` ou `types/` do domínio — recebem rótulo, valor e callback por props.
+  *Verificado em navegador, em 420px: cartões entre 53 e 80 pixels de altura, `input`
+  radio e checkbox reais dentro de cada `label`, seta para baixo move a escolha única e
+  espaço marca a múltipla.*
 
 - [ ] **2.6 Construir a tela T2, em quatro passos**
   Ver PRD § "Instruções Visuais" > "T2".

@@ -116,6 +116,7 @@ repal/
     │   └── periodo.ts
     ├── utils/
     │   ├── codigo.ts            # Geração do código de oito caracteres
+    │   ├── validacao.ts         # Verificação pura da atividade, antes de gravar
     │   ├── formato.ts           # Datas, taxas, rótulos
     │   ├── agregacao.ts         # Contagens e distribuições
     │   └── csv.ts               # Exportação com BOM para o Excel
