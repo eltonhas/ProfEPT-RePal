@@ -65,7 +65,7 @@ export const EIXOS: readonly Eixo[] = [
       {
         tipo: 'opcao',
         campo: 'e1_pergunta',
-        pergunta: 'Quem formulou a pergunta da atividade?',
+        pergunta: 'Quem definiu o que a prática ia investigar ou verificar?',
         opcoes: [
           { valor: 'docente', rotulo: 'Eu' },
           { valor: 'estudantes', rotulo: 'Os estudantes' },
@@ -92,11 +92,11 @@ export const EIXOS: readonly Eixo[] = [
       {
         tipo: 'opcao',
         campo: 'e2_recorte',
-        pergunta: 'O recorte do processo foi definido pelo quê?',
+        pergunta: 'O que definiu até onde o processo foi feito no tempo da aula?',
         opcoes: [
-          { valor: 'processo', rotulo: 'Pelo próprio processo' },
-          { valor: 'horario', rotulo: 'Ajustado para caber no horário' },
-          { valor: 'caberia', rotulo: 'O processo já caberia no tempo' },
+          { valor: 'processo', rotulo: 'O próprio processo' },
+          { valor: 'horario', rotulo: 'O horário: ajustei o recorte para caber' },
+          { valor: 'caberia', rotulo: 'Nada: o processo já cabia no tempo' },
         ],
       },
     ],
@@ -110,7 +110,7 @@ export const EIXOS: readonly Eixo[] = [
       {
         tipo: 'opcao',
         campo: 'e3_configuracao',
-        pergunta: 'A configuração física permitiu o processo previsto?',
+        pergunta: 'A configuração física do laboratório permitiu o processo previsto?',
         opcoes: [
           { valor: 'permitiu', rotulo: 'Permitiu' },
           { valor: 'adaptacao', rotulo: 'Exigiu adaptação' },
