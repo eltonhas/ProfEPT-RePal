@@ -137,9 +137,9 @@ export const EIXOS: readonly Eixo[] = [
         campo: 'e4_atuacao',
         pergunta: 'Como você atuou durante a atividade?',
         opcoes: [
-          { valor: 'bancadas', rotulo: 'Acompanhando as bancadas' },
-          { valor: 'ponto', rotulo: 'Conduzindo de um ponto' },
-          { valor: 'ambos', rotulo: 'Os dois' },
+          { valor: 'bancadas', rotulo: 'Acompanhando as bancadas, de perto' },
+          { valor: 'ponto', rotulo: 'De um ponto fixo, conduzindo toda a turma' },
+          { valor: 'ambos', rotulo: 'Alternei entre os dois' },
         ],
       },
       {

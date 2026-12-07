@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Aviso } from '../components/ui/Aviso'
 import { Botao } from '../components/ui/Botao'
+import { BotaoLink } from '../components/ui/BotaoLink'
 import { CampoTexto } from '../components/ui/CampoTexto'
 import { Carregando } from '../components/ui/Carregando'
 import { Assinatura } from '../components/dominio/Assinatura'
@@ -90,7 +91,7 @@ function MinhasAtividades() {
       <main className="mx-auto max-w-[900px] px-6 py-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h1 className="text-xl font-semibold tracking-tight">Minhas atividades</h1>
-          <Botao>Registrar atividade</Botao>
+          <BotaoLink para="/atividade/nova">Registrar atividade</BotaoLink>
         </div>
 
         <div className="mt-8 border-t border-traco pt-8">

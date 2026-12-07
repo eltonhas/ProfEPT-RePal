@@ -220,10 +220,16 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
   - O passo 2 reúne os cinco eixos numa rolagem longa, como o PRD pede. Se a tarefa 2.7
     mostrar que isso estoura os dois minutos, é o primeiro lugar a mexer.
 
-- [ ] **2.7 Verificar o tempo de preenchimento**
+- [x] **2.7 Verificar o tempo de preenchimento**
   Ver PRD § "Objetivos do Produto" (menos de dois minutos).
   **Critério de aprovação:** uma pessoa que já conhece o formulário registra uma atividade
   completa em menos de dois minutos, cronometrado, em celular.
+  *Confirmado pelo pesquisador em 07/12/2026. A rolagem longa do passo 2 não precisou ser
+  dividida.*
+
+  Dois enunciados foram reescritos no mesmo dia, por estarem difíceis de entender na leitura
+  real: a opção "conduzindo de um ponto", no eixo 4, e o bloco da escala industrial inteiro,
+  que passou a perguntar pela conversa com a turma em vez de pela adaptação em si.
 
 - [ ] **2.8 Construir a tela T1, com lista e estado vazio**
   Ver PRD § "Instruções Visuais" > "T1".

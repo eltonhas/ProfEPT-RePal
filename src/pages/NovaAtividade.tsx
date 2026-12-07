@@ -11,7 +11,7 @@ import { Cabecalho } from '../components/dominio/Cabecalho'
 import { GrupoEixo } from '../components/dominio/GrupoEixo'
 import { DIMENSOES } from '../data/dimensoes'
 import { EIXOS, type CampoDeOpcao, type CampoSimNao } from '../data/eixos'
-import { CURSOS, ESCALA_INDUSTRIAL, LABORATORIOS } from '../data/opcoes'
+import { CURSOS, ESCALA_INDUSTRIAL, ESCALA_PERGUNTA, LABORATORIOS } from '../data/opcoes'
 import { criarAtividade } from '../services/atividades'
 import { sair } from '../services/auth'
 import type {
@@ -230,7 +230,7 @@ function PassoEscalaERoteiro({ dados, definir }: PassoProps) {
   return (
     <>
       <CampoOpcao
-        rotulo="Houve adaptação em relação ao processo industrial?"
+        rotulo={ESCALA_PERGUNTA}
         opcoes={ESCALA_INDUSTRIAL}
         valor={dados.escala_industrial}
         aoMudar={(v) => definir('escala_industrial', v as EscalaIndustrial)}

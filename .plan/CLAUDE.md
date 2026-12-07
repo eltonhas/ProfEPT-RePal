@@ -123,6 +123,7 @@ repal/
     ├── components/
     │   ├── ui/                  # Primitivos, sem conhecimento do domínio
     │   │   ├── Botao.tsx
+    │   │   ├── BotaoLink.tsx          # Tem cara de botão e é um link de verdade
     │   │   ├── Aviso.tsx              # Bloco de mensagem: ícone, título, texto, ação
     │   │   ├── Carregando.tsx
     │   │   ├── CampoOpcao.tsx         # Escolha única em cartões de toque
@@ -217,6 +218,11 @@ O esquema do banco é aplicado manualmente no SQL Editor do Supabase, a partir d
 - **Sem abstração prematura.** Não criar camadas além do que a fase pede. Repetir um pouco
   de markup é melhor do que criar um componente com cinco props booleanas para cobrir casos
   que ainda não existem.
+- **Navegação é link, nunca botão.** O que muda de tela é `<a>`, por `BotaoLink` ou `Link`;
+  `<button>` fica para o que executa uma ação. Botão que navega quebra abrir em outra aba,
+  o voltar do navegador e o anúncio do leitor de tela. E, se alguém esquecer de ligar o
+  `onClick`, ele não faz nada e não acusa erro nenhum — foi assim que o único caminho
+  para o formulário ficou morto por uma tarefa inteira.
 - **Props explícitas.** Cada componente declara sua `interface Props` com os campos que
   usa. Nada de receber o objeto inteiro da atividade para ler dois campos, nem de passar
   props que o componente só repassa para baixo.

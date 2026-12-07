@@ -22,10 +22,22 @@ export const LABORATORIOS: readonly string[] = [
   'Análise Sensorial',
 ] as const
 
+/*
+  O enunciado pergunta pela conversa, e não pela adaptação em si. A pesquisa
+  mostrou que a adaptação de escala quase sempre existe; o que varia é se a
+  turma ficou sabendo que o que fez ali acontece diferente na indústria. É isso
+  que o registro precisa capturar.
+*/
+export const ESCALA_PERGUNTA =
+  'A diferença entre o que foi feito aqui e a escala industrial foi conversada com a turma?'
+
 export const ESCALA_INDUSTRIAL: readonly { valor: EscalaIndustrial; rotulo: string }[] = [
-  { valor: 'explicitada', rotulo: 'Houve adaptação e ela foi explicitada aos estudantes' },
-  { valor: 'nao_tratada', rotulo: 'Houve adaptação e ela não foi tratada' },
-  { valor: 'nao_aplica', rotulo: 'Não se aplica' },
+  { valor: 'explicitada', rotulo: 'Sim, conversamos sobre o que muda na indústria' },
+  { valor: 'nao_tratada', rotulo: 'Não chegamos a conversar sobre isso' },
+  {
+    valor: 'nao_aplica',
+    rotulo: 'Não se aplica: esta prática não corresponde a um processo industrial',
+  },
 ] as const
 
 /* --- As cinco perguntas aos estudantes. Enunciados finais: ver PRD, RF4. --- */
