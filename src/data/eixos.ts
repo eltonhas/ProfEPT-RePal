@@ -6,7 +6,7 @@ import type { NovaAtividade } from '../types/atividade'
   e renomear uma coluna no tipo quebra este arquivo na compilação, em vez de
   só em tempo de execução.
 */
-type CampoDeOpcao = Extract<
+export type CampoDeOpcao = Extract<
   keyof NovaAtividade,
   | 'e1_pergunta'
   | 'e1_garantido'
@@ -19,7 +19,7 @@ type CampoDeOpcao = Extract<
   | 'e5_discussao'
 >
 
-type CampoSimNao = Extract<keyof NovaAtividade, 'e3_supervisao' | 'e4_grupos' | 'e5_desvio'>
+export type CampoSimNao = Extract<keyof NovaAtividade, 'e3_supervisao' | 'e4_grupos' | 'e5_desvio'>
 
 export type Opcao = {
   valor: string

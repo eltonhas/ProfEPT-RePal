@@ -45,6 +45,16 @@ export type NovaAtividade = {
   roteiro_resumo: string | null
 }
 
+/**
+ * A atividade enquanto está sendo preenchida: todo campo pode ainda estar
+ * vazio. Existe para que o formulário não precise mentir sobre o que já foi
+ * respondido — um campo não respondido é null, e não um valor escolhido por
+ * padrão, que o docente aceitaria sem reparar e que falsearia o registro.
+ */
+export type RascunhoAtividade = {
+  [Campo in keyof NovaAtividade]: NovaAtividade[Campo] | null
+}
+
 export type Atividade = NovaAtividade & {
   id: string
   docente_id: string

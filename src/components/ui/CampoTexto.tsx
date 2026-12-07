@@ -4,7 +4,9 @@ type Props = {
   rotulo: string
   valor: string
   aoMudar: (valor: string) => void
-  tipo?: 'text' | 'email'
+  tipo?: 'text' | 'email' | 'date' | 'number'
+  min?: number
+  max?: number
   /** Ausente, o campo é de uma linha; presente, vira área de texto com essa altura. */
   linhas?: number
   ajuda?: string
@@ -22,6 +24,8 @@ export function CampoTexto({
   valor,
   aoMudar,
   tipo = 'text',
+  min,
+  max,
   linhas,
   ajuda,
   placeholder,
@@ -49,6 +53,9 @@ export function CampoTexto({
           onChange={(e) => aoMudar(e.target.value)}
           className={ESTILO}
           placeholder={placeholder}
+          min={min}
+          max={max}
+          inputMode={tipo === 'number' ? 'numeric' : undefined}
           autoComplete={autoComplete}
           required={obrigatorio}
           aria-describedby={ajuda ? idAjuda : undefined}

@@ -1,6 +1,6 @@
 import { useId, type ReactNode } from 'react'
 
-type Props<T extends string> = {
+type Props<T extends string | number> = {
   rotulo: string
   opcoes: readonly { valor: T; rotulo: string }[]
   valor: T | null
@@ -25,7 +25,7 @@ const CARTAO =
 const ESCOLHIDO = 'border-tinta bg-tinta text-papel'
 const LIVRE = 'border-traco bg-superficie text-tinta hover:border-tinta-media'
 
-export function CampoOpcao<T extends string>({ rotulo, opcoes, valor, aoMudar, ajuda }: Props<T>) {
+export function CampoOpcao<T extends string | number>({ rotulo, opcoes, valor, aoMudar, ajuda }: Props<T>) {
   const nome = useId()
 
   return (

@@ -18,6 +18,7 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
 - Toda tarefa que passa pelo seu critério de aprovação é marcada aqui no mesmo momento.
   Tarefa com código escrito mas critério não verificado fica desmarcada, com a pendência
   anotada ao lado.
+- Ao fim de cada rodada, a lista dos arquivos criados e alterados, para leitura.
 
 ---
 
@@ -201,11 +202,23 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
   radio e checkbox reais dentro de cada `label`, seta para baixo move a escolha única e
   espaço marca a múltipla.*
 
-- [ ] **2.6 Construir a tela T2, em quatro passos**
+- [x] **2.6 Construir a tela T2, em quatro passos**
   Ver PRD § "Instruções Visuais" > "T2".
   **Critério de aprovação:** os quatro passos navegam para frente e para trás preservando o
   preenchimento; o campo de tratamento do desvio aparece apenas quando a resposta anterior é
   afirmativa; o botão de salvar existe apenas no quarto passo.
+  *Verificado em navegador a 390px, em 19 asserções: passo incompleto não avança e diz o que
+  falta; o tratamento do desvio só aparece depois do "Sim"; voltar preserva as 12 respostas
+  do passo 2 e os campos do passo 1; o botão de salvar existe só no quarto passo; salvar leva
+  à tela do link. Sem erro de console.*
+
+  **Decisões tomadas aqui, que convém saber:**
+  - Nada começa marcado, fora a data de hoje. Opção pré-escolhida deixaria o registro mais
+    rápido e falsearia o dado: o docente aceitaria a escolha sem reparar.
+  - Desmarcar o desvio apaga o tratamento já respondido. Sem isso o banco recusaria a linha
+    e o docente não teria como saber por quê, já que o campo some da tela.
+  - O passo 2 reúne os cinco eixos numa rolagem longa, como o PRD pede. Se a tarefa 2.7
+    mostrar que isso estoura os dois minutos, é o primeiro lugar a mexer.
 
 - [ ] **2.7 Verificar o tempo de preenchimento**
   Ver PRD § "Objetivos do Produto" (menos de dois minutos).

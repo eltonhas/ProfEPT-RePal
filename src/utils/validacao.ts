@@ -1,7 +1,7 @@
 import { DIMENSOES } from '../data/dimensoes'
 import { EIXOS } from '../data/eixos'
 import { CURSOS, ESCALA_INDUSTRIAL, LABORATORIOS } from '../data/opcoes'
-import type { NovaAtividade } from '../types/atividade'
+import type { NovaAtividade, RascunhoAtividade } from '../types/atividade'
 
 export type Problema = {
   /** Campo onde está o problema, para o formulário levar o docente até ele. */
@@ -17,21 +17,22 @@ const DATA_ISO = /^\d{4}-\d{2}-\d{2}$/
  * gravar. É função pura: o serviço a usa antes de chamar o banco, e o
  * formulário a usa para saber a qual passo voltar.
  */
-export function problemaNaAtividade(dados: NovaAtividade): Problema | null {
+export function problemaNaAtividade(dados: RascunhoAtividade): Problema | null {
   if (!dados.componente?.trim()) {
     return { campo: 'componente', mensagem: 'Informe o componente curricular.' }
   }
-  if (!CURSOS.includes(dados.curso)) {
+  if (!dados.curso || !CURSOS.includes(dados.curso)) {
     return { campo: 'curso', mensagem: 'Escolha um dos cursos da lista.' }
   }
-  if (!LABORATORIOS.includes(dados.laboratorio)) {
+  if (!dados.laboratorio || !LABORATORIOS.includes(dados.laboratorio)) {
     return { campo: 'laboratorio', mensagem: 'Escolha um dos laboratórios da lista.' }
   }
 
-  const problemaDaData = verificarData(dados.data)
+  const problemaDaData = verificarData(dados.data ?? '')
   if (problemaDaData) return problemaDaData
 
-  if (!Number.isInteger(dados.n_estudantes) || dados.n_estudantes < 1 || dados.n_estudantes > 200) {
+  const n = dados.n_estudantes
+  if (n === null || !Number.isInteger(n) || n < 1 || n > 200) {
     return { campo: 'n_estudantes', mensagem: 'Informe de 1 a 200 estudantes presentes.' }
   }
 
@@ -46,11 +47,12 @@ export function problemaNaAtividade(dados: NovaAtividade): Problema | null {
   // em que o docente não nomeia nenhuma dimensão formativa é justamente o que
   // o capítulo de resultados chama de praticismo. Obrigar a marcar ao menos uma
   // apagaria esse dado.
+  const dimensoes = dados.dimensoes ?? []
   const indicesValidos = DIMENSOES.map((d) => d.indice)
-  if (dados.dimensoes.some((i) => !indicesValidos.includes(i))) {
+  if (dimensoes.some((i) => !indicesValidos.includes(i))) {
     return { campo: 'dimensoes', mensagem: 'Há uma dimensão formativa que não existe na lista.' }
   }
-  if (new Set(dados.dimensoes).size !== dados.dimensoes.length) {
+  if (new Set(dimensoes).size !== dimensoes.length) {
     return { campo: 'dimensoes', mensagem: 'A mesma dimensão formativa foi marcada duas vezes.' }
   }
 
@@ -102,7 +104,7 @@ function verificarData(data: string): Problema | null {
  * Os valores aceitos vêm das próprias opções declaradas em data/eixos.ts, e não
  * de uma segunda lista escrita aqui: duas listas divergem com o tempo.
  */
-function verificarEixos(dados: NovaAtividade): Problema | null {
+function verificarEixos(dados: RascunhoAtividade): Problema | null {
   for (const eixo of EIXOS) {
     for (const campo of eixo.campos) {
       if (campo.tipo === 'sim_nao') {

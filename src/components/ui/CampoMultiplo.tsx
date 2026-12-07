@@ -1,6 +1,6 @@
 import { useId, type ReactNode } from 'react'
 
-type Props<T extends string> = {
+type Props<T extends string | number> = {
   rotulo: string
   opcoes: readonly { valor: T; rotulo: string }[]
   valores: readonly T[]
@@ -24,7 +24,7 @@ const CARTAO =
 const MARCADO = 'border-tinta bg-tinta text-papel'
 const LIVRE = 'border-traco bg-superficie text-tinta hover:border-tinta-media'
 
-export function CampoMultiplo<T extends string>({
+export function CampoMultiplo<T extends string | number>({
   rotulo,
   opcoes,
   valores,
