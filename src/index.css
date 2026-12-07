@@ -1,0 +1,74 @@
+@import 'tailwindcss';
+
+/*
+  Identidade visual do RePAL.
+
+  O produto registra; não avalia. As cinco regras invioláveis do PRD são, em boa
+  parte, regras visuais: nada de nota, escala, semáforo, cor de alerta ou rótulo
+  de divergência sobre o que o docente registrou. Por isso a aplicação é
+  monocromática: nenhuma cor carrega significado de estado.
+
+  O único traço cromático é o verde dos Institutos Federais (Pantone 376 C), e
+  ele aparece em um lugar só, sempre o mesmo: a régua de margem, na marca e na
+  assinatura do rodapé. Nunca em conteúdo, resultado ou estado.
+
+  A cor de alerta existe para falha do sistema — rede fora, campo inválido — e
+  não pode ser aplicada a nada que o docente ou a turma tenham registrado.
+*/
+
+@theme {
+  --color-papel: #f4f6f5;
+  --color-superficie: #ffffff;
+  --color-tinta: #17231e;
+  --color-tinta-media: #55635d;
+  --color-traco: #d9e0dc;
+  --color-margem: #84bd00;
+  --color-alerta: #9b2c2c;
+  --color-alerta-fundo: #fdf4f3;
+
+  --font-sans: 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Corpo generoso: o docente preenche em pé, no laboratório, às vezes de luvas. */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.3125rem;
+  --text-lg--line-height: 1.45;
+  --text-xl: 1.625rem;
+  --text-xl--line-height: 1.3;
+  --text-2xl: 2.0625rem;
+  --text-2xl--line-height: 1.2;
+  --text-3xl: 2.625rem;
+  --text-3xl--line-height: 1.12;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-papel);
+  }
+
+  body {
+    background-color: var(--color-papel);
+    color: var(--color-tinta);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-tinta);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

@@ -1,0 +1,74 @@
+import type { EscalaIndustrial } from '../types/atividade'
+import type {
+  ConversaNaPratica,
+  DecisaoDoProcedimento,
+  DestinoDosResultados,
+  TratamentoDoResultado,
+} from '../types/resposta'
+
+/* Nenhum rótulo de opção é escrito dentro de componente. Tudo vem daqui. */
+
+/** Os dois cursos investigados na pesquisa, no Campus Glória. */
+export const CURSOS: readonly string[] = [
+  'Técnico em Alimentos Integrado ao Ensino Médio',
+  'Tecnologia em Laticínios',
+] as const
+
+/** Os quatro laboratórios em funcionamento, conforme o capítulo 5 da dissertação. */
+export const LABORATORIOS: readonly string[] = [
+  'Microbiologia',
+  'Processamento de Alimentos',
+  'Análises Físico-Químicas',
+  'Análise Sensorial',
+] as const
+
+export const ESCALA_INDUSTRIAL: readonly { valor: EscalaIndustrial; rotulo: string }[] = [
+  { valor: 'explicitada', rotulo: 'Houve adaptação e ela foi explicitada aos estudantes' },
+  { valor: 'nao_tratada', rotulo: 'Houve adaptação e ela não foi tratada' },
+  { valor: 'nao_aplica', rotulo: 'Não se aplica' },
+] as const
+
+/* --- As cinco perguntas aos estudantes. Enunciados finais: ver PRD, RF4. --- */
+
+export const Q1_DECISAO: readonly { valor: DecisaoDoProcedimento; rotulo: string }[] = [
+  { valor: 'roteiro_pronto', rotulo: 'Segui um roteiro pronto' },
+  { valor: 'decidi_com_grupo', rotulo: 'Decidi algumas coisas junto com o grupo' },
+  { valor: 'turma_montou', rotulo: 'A turma montou o procedimento' },
+  { valor: 'nao_sei', rotulo: 'Não sei dizer' },
+] as const
+
+export const Q2_RESULTADOS: readonly { valor: DestinoDosResultados; rotulo: string }[] = [
+  { valor: 'comparamos', rotulo: 'Comparamos com o esperado e discutimos' },
+  { valor: 'entregamos', rotulo: 'Anotamos e entregamos o relatório' },
+  { valor: 'aula_acabou', rotulo: 'A aula acabou antes disso' },
+  { valor: 'nao_lembro', rotulo: 'Não lembro' },
+] as const
+
+export const Q3_CONVERSA: readonly { valor: ConversaNaPratica; rotulo: string }[] = [
+  { valor: 'residuo', rotulo: 'Resíduo e desperdício' },
+  { valor: 'qualidade', rotulo: 'Qualidade do produto e quem consome' },
+  { valor: 'quem_trabalha', rotulo: 'Quem faz esse trabalho e em que condições' },
+  { valor: 'custo', rotulo: 'Custo e preço' },
+] as const
+
+export const Q3_NENHUMA_ROTULO = 'Não apareceu nenhuma delas'
+
+export const Q4_DESVIO: readonly { valor: TratamentoDoResultado; rotulo: string }[] = [
+  { valor: 'entender', rotulo: 'Procuramos entender por que deu diferente' },
+  { valor: 'repetimos', rotulo: 'Repetimos até chegar ao resultado previsto' },
+  { valor: 'valor_referencia', rotulo: 'Registramos o valor de referência' },
+  { valor: 'nada_diferente', rotulo: 'Não saiu nada diferente' },
+  { valor: 'nao_lembro', rotulo: 'Não lembro' },
+] as const
+
+export const Q5_PERGUNTA =
+  'Se você fosse explicar a alguém para que serviu esta prática, o que diria?'
+
+/**
+ * Texto de abertura do formulário do estudante. Não é aviso legal em letra
+ * miúda: sem a garantia à vista, parte das respostas vem domesticada e o
+ * confronto da tela T5 perde sentido. Ver PRD, requisito funcional 4.
+ */
+export const GARANTIA_DE_ANONIMATO =
+  'Suas respostas são anônimas. O professor não vê respostas individuais — só o ' +
+  'conjunto da turma, e apenas a partir de três respostas.'

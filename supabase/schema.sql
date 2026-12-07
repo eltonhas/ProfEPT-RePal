@@ -1,0 +1,343 @@
+-- =====================================================================
+-- RePAL — Registro Pedagógico de Atividades Laboratoriais
+-- Esquema, políticas de acesso e funções
+--
+-- Aplicar no SQL Editor do Supabase, de uma vez, em projeto novo.
+-- Ver prd.md § "Detalhes Técnicos" para a origem de cada decisão.
+-- =====================================================================
+
+create extension if not exists pgcrypto;
+
+-- =====================================================================
+-- 1. TABELAS
+-- =====================================================================
+
+create table public.atividades (
+  id            uuid primary key default gen_random_uuid(),
+  docente_id    uuid not null references auth.users(id) on delete cascade,
+
+  componente    text not null check (length(trim(componente)) > 0),
+  curso         text not null,
+  laboratorio   text not null,
+  data          date not null,
+  n_estudantes  int  not null check (n_estudantes between 1 and 200),
+
+  -- Eixo 1 — objeto do conhecimento
+  e1_pergunta   text not null check (e1_pergunta  in ('docente','estudantes')),
+  e1_garantido  text not null check (e1_garantido in ('sim','nao','em_parte')),
+
+  -- Eixo 2 — temporalidade
+  e2_recorte    text not null check (e2_recorte in ('processo','horario','caberia')),
+
+  -- Eixo 3 — organização do espaço
+  e3_configuracao text not null check (e3_configuracao in ('permitiu','adaptacao','impediu')),
+  e3_supervisao   boolean not null,
+
+  -- Eixo 4 — posição dos sujeitos
+  e4_atuacao    text not null check (e4_atuacao  in ('bancadas','ponto','ambos')),
+  e4_roteiro    text not null check (e4_roteiro  in ('docente','conjunto','sem')),
+  e4_material   text not null check (e4_material in ('antes','estudantes')),
+  e4_grupos     boolean not null,
+
+  -- Eixo 5 — critério de validação
+  e5_desvio     boolean not null,
+  e5_tratamento text check (e5_tratamento in ('discutido','refizemos','registramos','sem_tempo')),
+  e5_discussao  text not null check (e5_discussao in ('sim','em_parte','nao')),
+
+  -- Relação com a escala industrial
+  escala_industrial text not null
+    check (escala_industrial in ('explicitada','nao_tratada','nao_aplica')),
+
+  -- Dimensões formativas pretendidas: índices de 1 a 13
+  dimensoes smallint[] not null default '{}'
+    check (dimensoes <@ array[1,2,3,4,5,6,7,8,9,10,11,12,13]::smallint[]),
+
+  roteiro_resumo    text,
+  codigo_acesso     text not null unique check (codigo_acesso ~ '^[A-Z2-9]{8}$'),
+  respostas_abertas boolean not null default true,
+  criado_em         timestamptz not null default now(),
+
+  -- O tratamento do desvio existe se e somente se houve desvio
+  constraint e5_tratamento_coerente check (
+    (e5_desvio = false and e5_tratamento is null) or
+    (e5_desvio = true  and e5_tratamento is not null)
+  )
+);
+
+create index atividades_docente_idx on public.atividades (docente_id, data desc);
+create index atividades_codigo_idx  on public.atividades (codigo_acesso);
+create index atividades_dimensoes_idx on public.atividades using gin (dimensoes);
+
+-- ---------------------------------------------------------------------
+-- Respostas dos estudantes.
+-- ATENÇÃO: esta tabela não tem e não deve ganhar nenhum campo de
+-- identificação do estudante. Sem nome, matrícula, e-mail, IP ou
+-- identificador de dispositivo. Ver prd.md § "Regras que não podem ser
+-- violadas", regra 3.
+-- ---------------------------------------------------------------------
+
+create table public.respostas (
+  id            uuid primary key default gen_random_uuid(),
+  atividade_id  uuid not null references public.atividades(id) on delete cascade,
+
+  -- Os enunciados das cinco perguntas estão no PRD, requisito funcional 4.
+  -- Toda opção tem saída para quem não lembra: resposta falsa é pior que ausência.
+
+  q1_decisao    text not null check (q1_decisao in
+                  ('roteiro_pronto','decidi_com_grupo','turma_montou','nao_sei')),
+
+  q2_resultados text not null check (q2_resultados in
+                  ('comparamos','entregamos','aula_acabou','nao_lembro')),
+
+  -- Marcação múltipla: a prática pode tocar mais de um assunto. A opção
+  -- "nenhuma delas" é registrada em coluna própria, e não como lista vazia,
+  -- para que recusa deliberada não se confunda com ausência de resposta.
+  q3_conversa   text[] not null default '{}'
+                  check (q3_conversa <@ array['residuo','qualidade','quem_trabalha','custo']),
+  q3_nenhuma    boolean not null,
+  constraint q3_coerente check (
+    (q3_nenhuma = true  and cardinality(q3_conversa) = 0) or
+    (q3_nenhuma = false and cardinality(q3_conversa) > 0)),
+
+  q4_desvio     text not null check (q4_desvio in
+                  ('entender','repetimos','valor_referencia','nada_diferente','nao_lembro')),
+
+  q5_para_que   text check (length(q5_para_que) <= 1000),
+
+  criado_em     timestamptz not null default now()
+);
+
+create index respostas_atividade_idx on public.respostas (atividade_id);
+
+-- =====================================================================
+-- 2. ROW LEVEL SECURITY
+-- =====================================================================
+
+alter table public.atividades enable row level security;
+alter table public.respostas  enable row level security;
+
+-- --- atividades: o docente só alcança as suas ------------------------
+
+create policy atividades_select_proprias on public.atividades
+  for select to authenticated
+  using (auth.uid() = docente_id);
+
+create policy atividades_insert_proprias on public.atividades
+  for insert to authenticated
+  with check (auth.uid() = docente_id);
+
+create policy atividades_update_proprias on public.atividades
+  for update to authenticated
+  using (auth.uid() = docente_id)
+  with check (auth.uid() = docente_id);
+
+-- Nenhuma política para o papel anon: o estudante não lê esta tabela.
+-- Ele obtém os quatro campos de que precisa pela função
+-- atividade_publica(). Se pudesse ler a linha, veria o que o docente
+-- registrou antes de responder, e as respostas sairiam enviesadas.
+
+-- --- respostas: docente lê as suas; anônimo apenas insere ------------
+
+create policy respostas_select_das_proprias on public.respostas
+  for select to authenticated
+  using (exists (
+    select 1 from public.atividades a
+     where a.id = respostas.atividade_id
+       and a.docente_id = auth.uid()
+  ));
+
+-- A checagem da coleta aberta passa por função com privilégio definido, e
+-- não por um "exists" direto sobre atividades. A razão é concreta: a política
+-- é avaliada com os privilégios de quem insere, e o papel anon não tem — nem
+-- deve ter — acesso a atividades. Um "exists" direto faz todo envio de
+-- estudante falhar com "permission denied for table atividades".
+create or replace function public.coleta_aberta(p_atividade uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1 from public.atividades
+     where id = p_atividade
+       and respostas_abertas = true
+  )
+$$;
+
+revoke all on function public.coleta_aberta(uuid) from public;
+grant execute on function public.coleta_aberta(uuid) to anon, authenticated;
+
+create policy respostas_insert_anonimo on public.respostas
+  for insert to anon
+  with check (public.coleta_aberta(atividade_id));
+
+create policy respostas_insert_autenticado on public.respostas
+  for insert to authenticated
+  with check (public.coleta_aberta(atividade_id));
+
+-- Não existe política de select para anon: um estudante não vê o que os
+-- colegas responderam. Ver prd.md § "Políticas de acesso".
+
+-- --- privilégios de tabela ------------------------------------------
+--
+-- As políticas acima decidem QUAIS linhas cada papel alcança; os
+-- privilégios abaixo decidem SE ele alcança a tabela. Os dois são
+-- necessários, e o Supabase pode conceder privilégios por padrão em
+-- public: declará-los aqui torna o esquema completo por si e imune a
+-- mudança nessa configuração.
+--
+-- anon recebe apenas insert em respostas. Nenhum select em tabela
+-- alguma: o estudante lê o que precisa por atividade_publica().
+
+grant usage on schema public to anon, authenticated;
+grant select, insert, update on public.atividades to authenticated;
+grant select on public.respostas to authenticated;
+grant insert on public.respostas to anon, authenticated;
+
+-- =====================================================================
+-- 3. FUNÇÕES
+-- =====================================================================
+
+-- --- 3.1 Dados mínimos da atividade, para o formulário do estudante --
+
+create or replace function public.atividade_publica(p_codigo text)
+returns table (
+  id          uuid,
+  componente  text,
+  laboratorio text,
+  data        date
+)
+language sql
+security definer
+set search_path = public
+stable
+as $$
+  select a.id, a.componente, a.laboratorio, a.data
+    from public.atividades a
+   where a.codigo_acesso = upper(trim(p_codigo))
+     and a.respostas_abertas = true;
+$$;
+
+revoke all on function public.atividade_publica(text) from public;
+grant execute on function public.atividade_publica(text) to anon, authenticated;
+
+-- --- 3.2 Respostas agregadas, com o mínimo de três -------------------
+-- A regra do mínimo vive aqui, e não na interface, porque regra de
+-- privacidade que vive no front-end é sugestão. Ver prd.md § "Regras
+-- que não podem ser violadas", regra 4.
+
+create or replace function public.respostas_agregadas(p_atividade uuid)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+stable
+as $$
+declare
+  v_docente uuid;
+  v_total   int;
+  v_minimo  constant int := 3;
+begin
+  select docente_id into v_docente
+    from public.atividades
+   where id = p_atividade;
+
+  if v_docente is null or v_docente is distinct from auth.uid() then
+    raise exception 'sem permissao';
+  end if;
+
+  select count(*) into v_total
+    from public.respostas
+   where atividade_id = p_atividade;
+
+  if v_total < v_minimo then
+    return jsonb_build_object('total', v_total, 'liberado', false);
+  end if;
+
+  return jsonb_build_object(
+    'total',    v_total,
+    'liberado', true,
+    'q1', (select jsonb_object_agg(q1_decisao, n)    from (select q1_decisao,    count(*) n from public.respostas where atividade_id = p_atividade group by 1) s),
+    'q2', (select jsonb_object_agg(q2_resultados, n) from (select q2_resultados, count(*) n from public.respostas where atividade_id = p_atividade group by 1) s),
+    -- q3 é marcação múltipla: as marcações são contadas item a item, e quem
+    -- respondeu "nenhuma delas" é contado à parte.
+    'q3', jsonb_build_object(
+            'marcadas', (select coalesce(jsonb_object_agg(item, n), '{}'::jsonb)
+                           from (select item, count(*) n
+                                   from public.respostas r, unnest(r.q3_conversa) item
+                                  where r.atividade_id = p_atividade
+                                  group by 1) s),
+            'nenhuma',  (select count(*) from public.respostas
+                          where atividade_id = p_atividade and q3_nenhuma)),
+    'q4', (select jsonb_object_agg(q4_desvio, n)     from (select q4_desvio,     count(*) n from public.respostas where atividade_id = p_atividade group by 1) s),
+    'abertas', (
+      select coalesce(jsonb_agg(q5_para_que order by random()), '[]'::jsonb)
+        from public.respostas
+       where atividade_id = p_atividade
+         and q5_para_que is not null
+         and length(trim(q5_para_que)) > 0
+    )
+  );
+end;
+$$;
+
+revoke all on function public.respostas_agregadas(uuid) from public;
+grant execute on function public.respostas_agregadas(uuid) to authenticated;
+
+-- --- 3.3 Acervo, sem identificação do docente -----------------------
+-- Não devolve docente_id nem id: a prática fica disponível e quem a
+-- conduziu não fica exposto. Ver prd.md § "Requisitos Funcionais", item 8.
+
+create or replace function public.acervo(
+  p_laboratorio text     default null,
+  p_componente  text     default null,
+  p_dimensao    smallint default null
+)
+returns table (
+  componente        text,
+  curso             text,
+  laboratorio       text,
+  data              date,
+  e1_pergunta       text,
+  e1_garantido      text,
+  e2_recorte        text,
+  e3_configuracao   text,
+  e4_atuacao        text,
+  e4_roteiro        text,
+  e4_material       text,
+  e4_grupos         boolean,
+  e5_discussao      text,
+  escala_industrial text,
+  dimensoes         smallint[],
+  roteiro_resumo    text
+)
+language sql
+security definer
+set search_path = public
+stable
+as $$
+  select a.componente, a.curso, a.laboratorio, a.data,
+         a.e1_pergunta, a.e1_garantido, a.e2_recorte, a.e3_configuracao,
+         a.e4_atuacao, a.e4_roteiro, a.e4_material, a.e4_grupos,
+         a.e5_discussao, a.escala_industrial, a.dimensoes, a.roteiro_resumo
+    from public.atividades a
+   where (p_laboratorio is null or a.laboratorio = p_laboratorio)
+     and (p_componente  is null or a.componente ilike '%' || p_componente || '%')
+     and (p_dimensao    is null or p_dimensao = any (a.dimensoes))
+   order by a.data desc;
+$$;
+
+revoke all on function public.acervo(text, text, smallint) from public;
+grant execute on function public.acervo(text, text, smallint) to authenticated;
+
+-- =====================================================================
+-- 4. VERIFICAÇÃO PÓS-INSTALAÇÃO
+-- =====================================================================
+-- Rodar com a chave anônima, fora do SQL Editor, e confirmar que:
+--   select de atividades  -> vazio ou erro
+--   select de respostas   -> vazio ou erro
+--   insert em respostas   -> funciona com coleta aberta
+--   insert em respostas   -> falha com coleta encerrada
+--   atividade_publica()   -> devolve só quatro campos
+-- Ver tasks.md item 1.9.

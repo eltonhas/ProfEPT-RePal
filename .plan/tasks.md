@@ -1,0 +1,371 @@
+# Tasks - RePAL
+
+Este documento divide a implementação descrita em [prd.md](./prd.md) em tarefas menores.
+Consulte o PRD para detalhes de campos, opções, políticas de acesso, telas e regras de
+negócio — aqui apenas referenciamos as seções relevantes, sem duplicar o conteúdo.
+
+As cinco regras de PRD § "Regras que não podem ser violadas" valem para toda tarefa, e
+algumas delas têm critério de aprovação próprio ao longo deste documento.
+
+Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação verificado.
+
+---
+
+## Como trabalhamos
+
+- Dois ou, no máximo, três pontos por vez. Antes de começar, digo quais são e pergunto se
+  pode começar.
+- Toda tarefa que passa pelo seu critério de aprovação é marcada aqui no mesmo momento.
+  Tarefa com código escrito mas critério não verificado fica desmarcada, com a pendência
+  anotada ao lado.
+
+---
+
+
+## 0. Antes do código
+
+- [x] **0.1 Criar conta institucional no GitHub e no Supabase**
+  Ver PRD § "Origem dos requisitos na pesquisa" (linha da arquitetura e da conta institucional).
+  As contas não devem ser pessoais, porque o produto precisa sobreviver à saída do seu autor
+  do campus.
+  **Critério de aprovação:** repositório e projeto do Supabase criados sob identidade
+  institucional, com pelo menos um segundo responsável com acesso.
+
+- [x] **0.2 Fechar a redação final das cinco perguntas aos estudantes**
+  Ver PRD § "Requisitos Funcionais" (item 4).
+  Atenção especial à pergunta 4: o enunciado tem de ser neutro e não sugerir que alguma
+  opção seja errada, para que o estudante não sinta que está denunciando o professor.
+  **Critério de aprovação:** os cinco enunciados e todas as opções revisados e aprovados,
+  com leitura por pelo menos uma pessoa de fora do projeto.
+  *Concluída em 07/12/2026: enunciados reescritos, aprovados pelo pesquisador e lidos por
+  pessoa de fora do projeto, que os aprovou. Estão no PRD com as três regras de redação que
+  os governam.*
+
+---
+
+## 1. Fundação
+
+- [x] **1.1 Criar o projeto Vite + React + TypeScript**
+  Ver PRD § "Requisitos de Sistema".
+  **Critério de aprovação:** `npm run dev` sobe a aplicação e `npm run typecheck` passa sem
+  erros.
+
+- [x] **1.2 Configurar Tailwind CSS**
+  Ver PRD § "Requisitos de Sistema" e § "Instruções Visuais" > "Layout".
+  **Critério de aprovação:** uma classe utilitária do Tailwind aplicada em `App.tsx` produz
+  efeito visível no navegador.
+
+- [x] **1.3 Criar a estrutura de pastas**
+  Ver CLAUDE.md § "Estrutura de pastas".
+  **Critério de aprovação:** as pastas `lib/`, `types/`, `data/`, `services/`, `utils/`,
+  `components/ui/`, `components/dominio/` e `pages/` existem em `src/`, e o `README.md`
+  existe na raiz do projeto.
+
+- [x] **1.10 Escrever o README.md**
+  Ver PRD § "Requisitos de Sistema" (organização de pastas).
+  Conteúdo: o que é o RePAL e de onde ele vem, a pilha usada, como instalar, como configurar
+  o `.env.local`, como aplicar o `schema.sql`, como rodar em desenvolvimento, como gerar o
+  build e como publicar. Link para `prd.md`, `tasks.md` e `CLAUDE.md`.
+  **Critério de aprovação:** alguém que clone o repositório sem conhecer o projeto consegue
+  rodá-lo localmente seguindo apenas o README.
+
+- [x] **1.4 Configurar o React Router em modo hash**
+  Ver PRD § "Requisitos de Sistema" (hash routing obrigatório).
+  **Critério de aprovação:** navegar para `/#/acervo` carrega a rota correspondente; recarregar
+  a página nessa URL não produz 404.
+
+- [x] **1.5 Aplicar o esquema do banco**
+  Ver PRD § "Detalhes Técnicos" > "Modelo de dados" e o arquivo `supabase/schema.sql`.
+  **Critério de aprovação:** as tabelas `atividades` e `respostas` existem, com todas as
+  restrições de valor (`check`) do PRD, e as funções do banco estão criadas.
+  *Aplicado em 07/12/2026, já na versão corrigida que inclui `coleta_aberta()` e os
+  privilégios de tabela declarados.*
+
+- [x] **1.6 Criar o cliente do Supabase e as variáveis de ambiente**
+  Ver CLAUDE.md § "Acesso ao Supabase".
+  **Critério de aprovação:** existe um único cliente em `lib/supabase.ts`; `.env.example` está
+  versionado e `.env.local` está no `.gitignore`.
+
+- [x] **1.7 Implementar autenticação por link mágico**
+  Ver PRD § "Requisitos Funcionais" (item 1) e § "Arquitetura de dados" (`services/auth.ts`).
+  **Critério de aprovação:** informar o e-mail envia o link; clicar no link autentica e a
+  sessão persiste após recarregar o navegador; `sair()` encerra a sessão.
+
+- [x] **1.8 Criar a guarda de rota autenticada**
+  Ver PRD § "Fluxo de execução" (registro, passo 1).
+  **Critério de aprovação:** acessar `/#/acervo` sem sessão redireciona para a entrada; com
+  sessão, carrega a tela.
+
+- [x] **1.9 Testar as políticas de acesso com a publishable key**
+  Ver PRD § "Detalhes Técnicos" > "Políticas de acesso".
+  Teste manual, direto no banco ou via `curl`, usando a publishable key.
+  **Critério de aprovação:** com a publishable key, `select` em `atividades` retorna vazio ou
+  erro; `select` em `respostas` retorna vazio ou erro; `insert` em `respostas` funciona para
+  atividade com coleta aberta e falha para coleta encerrada.
+  *Verificado em 07/12/2026 contra um PostgreSQL 16 local, com os papéis `anon` e
+  `authenticated` e um dublê de `auth.uid()`, o que exercita as mesmas políticas que o
+  Supabase avalia. Os quatro casos passam, mais três: `respostas_agregadas` recusa outro
+  docente, não libera nada com menos de três respostas, e `atividade_publica` devolve apenas
+  id, componente, laboratório e data. O teste encontrou duas falhas no esquema, corrigidas —
+  ver a nota do bloco 1.*
+
+---
+
+> **Executado em 03/12/2026.** Tarefas 1.1 a 1.4 e 1.10 concluídas. O esqueleto do projeto
+> foi escrito em `C:\www\repal` com as versões fixadas em `package.json`, sem faixas de
+> compatibilidade, para que o build continue reproduzível. `npm install`, `npm run build` e
+> `npm run lint` foram executados e passaram; as oito rotas foram verificadas em navegador,
+> sem erro de console. O TypeScript está fixado em 5.9.3, e não na versão 7, porque o
+> `typescript-eslint` 8.74 declara compatibilidade apenas até a versão 6 do TypeScript.
+> As sete telas existem como componentes mínimos, a serem substituídos pelos blocos 2 a 6.
+
+---
+
+> **Correção no esquema, 07/12/2026.** O teste das políticas encontrou duas falhas que
+> impediriam o produto de funcionar. A primeira: a política de inserção anônima checava a
+> coleta aberta com um `exists` direto sobre `atividades`, e a política é avaliada com os
+> privilégios de quem insere — o papel `anon` não tem acesso àquela tabela, nem deve ter.
+> Todo envio de estudante falharia com "permission denied for table atividades". A checagem
+> passou a ser feita por `coleta_aberta()`, função com privilégio definido. A segunda: o
+> esquema não concedia privilégio de tabela a `anon` nem a `authenticated`, contando com os
+> padrões do Supabase; agora os declara. **O `schema.sql` mudou: é preciso reaplicá-lo.**
+
+## 1A. Identidade visual
+
+> Bloco aberto em 07/12/2026, antes do bloco 2, porque toda tela construída daqui em diante
+> carrega o estilo que existir no momento em que for escrita.
+
+- [x] **1A.1 Definir a identidade visual**
+  Ver PRD § "Instruções Visuais" > "Identidade".
+  **Critério de aprovação:** paleta, tipografia e escala tipográfica definidas como tokens
+  em `src/index.css`, com a justificativa registrada no PRD; nenhuma cor da paleta carrega
+  significado de estado, e a cor de alerta está documentada como exclusiva de falha do
+  sistema.
+
+- [x] **1A.2 Desenhar a marca**
+  **Critério de aprovação:** marca em SVG próprio, em versão completa e símbolo, mais o
+  favicon; o verde do IFS aparece apenas na régua de margem; a marca permanece legível a
+  16 pixels.
+
+- [x] **1A.3 Aplicar a identidade nos primitivos e na tela de acesso**
+  **Critério de aprovação:** `Botao`, `Aviso`, `CampoTexto` e `Carregando` usam os tokens e
+  não cores soltas; a tela de acesso e o topo autenticado conferidos em 1100px e em 390px;
+  typecheck, lint e build sem erro.
+
+
+## 2. Registro da atividade
+
+- [x] **2.1 Definir os tipos dos modelos de dados**
+  Ver PRD § "Detalhes Técnicos" > "Modelo de dados".
+  Criar em `src/types/`: `Atividade`, `NovaAtividade`, `AtividadePublica`, `NovaResposta`,
+  `Agregado`, `AguardandoRespostas`, `ItemAcervo`, `FiltrosAcervo`, `RetornoPeriodo`.
+  **Critério de aprovação:** os tipos cobrem todos os campos das duas tabelas, os valores das
+  opções são uniões literais e não `string`, e `npm run typecheck` passa.
+  *Verificado em 07/12/2026 comparando os campos dos tipos com as colunas reais das duas
+  tabelas: 25 em `atividades` e 9 em `respostas`, todas cobertas.*
+
+- [x] **2.2 Criar as listas de opções e de dimensões em `data/`**
+  Ver PRD § "Requisitos Funcionais" (item 2) e § "As treze dimensões formativas".
+  **Critério de aprovação:** `data/dimensoes.ts` tem as treze dimensões com índice e rótulo;
+  `data/eixos.ts` tem os onze campos dos cinco eixos com suas opções; nenhum rótulo de opção
+  aparece escrito dentro de componente.
+
+- [ ] **2.3 Implementar `criarAtividade` e `listarAtividades`**
+  Ver PRD § "Arquitetura de dados" (`services/atividades.ts`).
+  **Critério de aprovação:** `criarAtividade` com dados válidos grava e retorna a atividade;
+  com campo obrigatório ausente retorna `null` **sem** disparar requisição, verificável por
+  espião no cliente; `listarAtividades` retorna apenas as atividades do docente autenticado.
+
+- [x] **2.4 Implementar o gerador de código de acesso**
+  Ver PRD § "Requisitos Funcionais" (item 3).
+  **Critério de aprovação:** o código tem oito caracteres alfanuméricos maiúsculos, não usa
+  caracteres ambíguos (`0`, `O`, `1`, `I`), e dez mil gerações não produzem colisão.
+  *Verificado em 07/12/2026: 10.000 gerações, zero colisões, zero caracteres ambíguos, todas
+  dentro do formato que o banco exige, com distribuição uniforme sobre os 32 caracteres.*
+
+- [ ] **2.5 Construir os campos primitivos de `components/ui/`**
+  Ver PRD § "Instruções Visuais" > "Layout" (áreas de toque grandes) e CLAUDE.md
+  § "Convenções de código" (acessibilidade e componentização).
+  Escopo restante: `CampoOpcao` e `CampoMultiplo`. O `CampoTexto`, o `Botao`, o
+  `Aviso` e o `Carregando` foram escritos em 07/12/2026, junto com a tela de acesso.
+  **Critério de aprovação:** os campos são `label` com `input` real, selecionáveis por
+  teclado, com área de toque de no mínimo 44 pixels de altura; nenhum deles importa nada de
+  `data/`, `services/` ou `types/` do domínio — recebem rótulo, valor e callback por props.
+
+- [ ] **2.6 Construir a tela T2, em quatro passos**
+  Ver PRD § "Instruções Visuais" > "T2".
+  **Critério de aprovação:** os quatro passos navegam para frente e para trás preservando o
+  preenchimento; o campo de tratamento do desvio aparece apenas quando a resposta anterior é
+  afirmativa; o botão de salvar existe apenas no quarto passo.
+
+- [ ] **2.7 Verificar o tempo de preenchimento**
+  Ver PRD § "Objetivos do Produto" (menos de dois minutos).
+  **Critério de aprovação:** uma pessoa que já conhece o formulário registra uma atividade
+  completa em menos de dois minutos, cronometrado, em celular.
+
+- [ ] **2.8 Construir a tela T1, com lista e estado vazio**
+  Ver PRD § "Instruções Visuais" > "T1".
+  **Critério de aprovação:** sem atividades, exibe o estado vazio com um único botão; com
+  atividades, lista mais recentes primeiro, com taxa de resposta e situação da coleta.
+
+---
+
+## 3. Formulário do estudante
+
+- [ ] **3.1 Construir a tela T3, com código, link e QR**
+  Ver PRD § "Instruções Visuais" > "T3".
+  **Critério de aprovação:** o código é legível a dois metros de distância; o QR abre a rota
+  correta ao ser lido por celular; o botão de copiar confirma visualmente a cópia.
+
+- [ ] **3.2 Implementar `buscarAtividadePublica`**
+  Ver PRD § "Arquitetura de dados" (`services/respostas.ts`) e § "Políticas de acesso".
+  Deve usar a função `atividade_publica` do banco, e não `select` em tabela.
+  **Critério de aprovação:** o retorno contém apenas `id`, `componente`, `laboratorio` e
+  `data`; nenhum campo dos cinco eixos chega ao cliente, verificável na aba de rede do
+  navegador.
+
+- [ ] **3.3 Construir a tela T4, pública**
+  Ver PRD § "Requisitos Funcionais" (item 4) e § "Instruções Visuais" > "T4".
+  **Critério de aprovação:** a tela abre sem sessão; exibe as cinco perguntas; o botão de
+  enviar só habilita com as quatro primeiras respondidas; não há barra de navegação nem
+  qualquer link para outras telas.
+
+- [ ] **3.4 Implementar `enviarResposta` e a marca no `localStorage`**
+  Ver PRD § "Requisitos Funcionais" (item 4) e § "Fluxo de execução" (resposta).
+  **Critério de aprovação:** o envio grava a resposta; recarregar a página no mesmo aparelho
+  exibe o aviso de que já respondeu, com opção de responder de novo; a tabela `respostas` não
+  recebe nenhum dado de identificação.
+
+- [ ] **3.5 Tratar código inválido, inexistente e coleta encerrada**
+  Ver PRD § "Tratamento de falhas".
+  **Critério de aprovação:** os três casos produzem o mesmo estado de não encontrado, com a
+  mesma mensagem, sem distinguir a causa.
+
+---
+
+## 4. Respostas e confronto
+
+- [ ] **4.1 Implementar `obterAgregado` com a regra do mínimo de três**
+  Ver PRD § "Requisitos Funcionais" (item 5) e § "Políticas de acesso".
+  Deve usar a função `respostas_agregadas` do banco.
+  **Critério de aprovação:** com menos de três respostas, o retorno traz apenas o total e
+  `liberado: false`, e **nenhum dado de resposta**, mesmo chamando a função diretamente no
+  banco; com três ou mais, traz as distribuições.
+
+- [ ] **4.2 Verificar o isolamento entre docentes**
+  Ver PRD § "Políticas de acesso".
+  Teste com dois usuários autenticados distintos.
+  **Critério de aprovação:** o docente A não obtém, por nenhum caminho, respostas de atividade
+  do docente B, nem chamando a função com o `id` da atividade dele.
+
+- [ ] **4.3 Construir a tela T5, com a comparação lado a lado**
+  Ver PRD § "Instruções Visuais" > "T5".
+  **Critério de aprovação:** as duas colunas aparecem alinhadas por tema; abaixo de três
+  respostas a tela mostra apenas a mensagem de espera; as respostas abertas aparecem em ordem
+  aleatória.
+
+- [ ] **4.4 Confirmar a ausência de juízo na tela T5**
+  Ver PRD § "Regras que não podem ser violadas" (regra 1).
+  **Critério de aprovação:** inspeção da tela não encontra cor de alerta, ícone de atenção,
+  rótulo de divergência, percentual de acerto, nota, índice nem semáforo.
+
+- [ ] **4.5 Implementar `encerrarColeta`**
+  Ver PRD § "Requisitos Funcionais" (item 9).
+  **Critério de aprovação:** após encerrar, uma tentativa de inserção direta no banco com o
+  token anônimo é recusada pela política, e não apenas pela interface.
+
+---
+
+## 5. Retorno do período e exportação
+
+- [ ] **5.1 Implementar `obterRetornoPeriodo`**
+  Ver PRD § "Requisitos Funcionais" (item 6) e § "Arquitetura de dados".
+  **Critério de aprovação:** o retorno traz as distribuições por eixo, as dimensões marcadas
+  com contagem, as dimensões nunca marcadas e a comparação entre discussão prevista e
+  relatada, para o período informado.
+
+- [ ] **5.2 Construir o componente de barra de distribuição**
+  Ver PRD § "Requisitos de Sistema" (sem biblioteca de gráficos).
+  **Critério de aprovação:** a barra é `div` com largura percentual, exibe rótulo e número
+  absoluto, e nenhuma biblioteca de gráficos foi adicionada ao `package.json`.
+
+- [ ] **5.3 Construir a tela T6**
+  Ver PRD § "Instruções Visuais" > "T6".
+  **Critério de aprovação:** a lista das dimensões nunca marcadas aparece em destaque e é
+  nominal; a tela funciona com período sem nenhuma atividade, exibindo estado vazio.
+
+- [ ] **5.4 Implementar a exportação em CSV**
+  Ver PRD § "Requisitos Funcionais" (item 7).
+  **Critério de aprovação:** o arquivo abre no Excel e no LibreOffice com acentuação correta
+  (BOM UTF-8), traz as atividades e as respostas agregadas do período, e não contém nenhum
+  dado que identifique estudante.
+
+---
+
+## 6. Acervo e publicação
+
+- [ ] **6.1 Implementar `consultarAcervo`**
+  Ver PRD § "Requisitos Funcionais" (item 8) e § "Políticas de acesso".
+  Deve usar a função `acervo` do banco.
+  **Critério de aprovação:** o retorno não contém `docente_id` nem `id` da atividade,
+  verificável na aba de rede; os três filtros funcionam isolados e combinados.
+
+- [ ] **6.2 Construir a tela T7**
+  Ver PRD § "Instruções Visuais" > "T7".
+  **Critério de aprovação:** nenhum nome ou identificador de docente aparece em qualquer
+  lugar da tela; o estado vazio instrui a ajustar os filtros.
+
+- [ ] **6.3 Publicar no GitHub Pages por Actions**
+  Ver PRD § "Requisitos de Sistema".
+  **Critério de aprovação:** um push na branch principal publica a nova versão; o link do
+  estudante funciona na URL pública, em celular, fora da rede do campus.
+
+- [ ] **6.4 Configurar PWA**
+  Ver PRD § "Requisitos de Sistema".
+  **Critério de aprovação:** o app é instalável em celular Android e em desktop, com nome e
+  ícone próprios.
+
+- [ ] **6.5 Versionar o build e documentar a reconstrução**
+  Ver CLAUDE.md § "Convenções de código" (build versionado).
+  **Critério de aprovação:** `dist/` está versionado; o apêndice registra a versão de Node, o
+  comando de build e o procedimento de aplicação do `schema.sql` em um projeto novo do
+  Supabase.
+
+- [ ] **6.6 Escrever a documentação do apêndice**
+  Ver PRD § "Instruções Visuais" (todas as telas).
+  Conteúdo: para que serve e para que não serve, em uma página; como registrar uma atividade,
+  com as telas; como coletar a resposta dos estudantes; como ler o retorno do período; como
+  consultar o acervo; as decisões de privacidade em linguagem direta.
+  **Critério de aprovação:** o documento permite que um docente que nunca viu o app registre
+  uma atividade sozinho, verificado com uma pessoa que não participou do desenvolvimento.
+
+---
+
+## 7. Validação final
+
+- [ ] **7.1 Revisar todos os Critérios de Aceitação do PRD**
+  Ver PRD § "Critérios de Aceitação".
+  **Critério de aprovação:** cada item da checklist do PRD verificado manualmente e marcado.
+
+- [ ] **7.2 Revisar as cinco regras que não podem ser violadas**
+  Ver PRD § "Regras que não podem ser violadas" e CLAUDE.md § homônima.
+  **Critério de aprovação:** as cinco regras verificadas uma a uma, com o teste
+  correspondente registrado.
+
+- [ ] **7.3 Revisar a componentização e a simplicidade do código**
+  Ver CLAUDE.md § "Convenções de código" (simplicidade, um componente uma função, extrair na
+  segunda vez) e PRD § "Requisitos de Sistema".
+  **Critério de aprovação:** nenhum componente passa de ~80 linhas e nenhuma página de ~150;
+  nenhum componente tem mais de três props booleanas; nenhuma sequência de classes do
+  Tailwind se repete em três lugares sem estar num primitivo; cada componente de
+  `components/ui/` é usado em mais de uma tela ou tem o motivo de existir anotado; a lista de
+  componentes do CLAUDE.md corresponde ao que existe em `src/`.
+
+- [ ] **7.4 Atualizar o README.md**
+  **Critério de aprovação:** o README descreve o app como ele ficou, não como foi planejado;
+  os comandos listados foram executados tal como estão escritos.
+
+- [ ] **7.5 Teste cross-device do caminho completo**
+  Ver PRD § "Instruções Visuais" > "Layout" (mobile-first).
+  **Critério de aprovação:** registro em desktop, resposta de três estudantes em celulares
+  diferentes, leitura do confronto e exportação, tudo em um mesmo ciclo, com a rede do campus.

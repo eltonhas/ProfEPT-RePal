@@ -1,0 +1,35 @@
+import { HashRouter, Route, Routes } from 'react-router-dom'
+import { SessaoProvider } from './components/dominio/Sessao'
+import { Protegido } from './components/dominio/Protegido'
+import { Entrada } from './pages/Entrada'
+import { NovaAtividade } from './pages/NovaAtividade'
+import { LinkEstudantes } from './pages/LinkEstudantes'
+import { FormularioEstudante } from './pages/FormularioEstudante'
+import { RespostasAtividade } from './pages/RespostasAtividade'
+import { RetornoPeriodo } from './pages/RetornoPeriodo'
+import { Acervo } from './pages/Acervo'
+import { NaoEncontrada } from './pages/NaoEncontrada'
+
+// Hash routing é exigido pela hospedagem em GitHub Pages, que não reescreve
+// rotas de aplicação de página única. Ver PRD, "Requisitos de Sistema".
+export function App() {
+  return (
+    <SessaoProvider>
+      <HashRouter>
+        <Routes>
+          {/* Públicas: a entrada traz o acesso do docente, e /r/:codigo é a do estudante. */}
+          <Route path="/" element={<Entrada />} />
+          <Route path="/r/:codigo" element={<FormularioEstudante />} />
+
+          <Route path="/atividade/nova" element={<Protegido><NovaAtividade /></Protegido>} />
+          <Route path="/atividade/:id/link" element={<Protegido><LinkEstudantes /></Protegido>} />
+          <Route path="/atividade/:id" element={<Protegido><RespostasAtividade /></Protegido>} />
+          <Route path="/periodo" element={<Protegido><RetornoPeriodo /></Protegido>} />
+          <Route path="/acervo" element={<Protegido><Acervo /></Protegido>} />
+
+          <Route path="*" element={<NaoEncontrada />} />
+        </Routes>
+      </HashRouter>
+    </SessaoProvider>
+  )
+}

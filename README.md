@@ -1,0 +1,151 @@
+# RePAL — Registro Pedagógico de Atividades Laboratoriais
+
+Aplicação web para registro da **configuração pedagógica** de atividades realizadas em
+laboratório, com devolução do acúmulo desses registros ao docente e constituição de um
+acervo consultável pelo campus.
+
+O RePAL é o produto educacional de uma dissertação do Mestrado Profissional em Educação
+Profissional e Tecnológica (ProfEPT), desenvolvida no Instituto Federal de Sergipe,
+Campus Glória. Cada requisito do aplicativo deriva de um achado da pesquisa de campo; a
+correspondência está registrada em [`.plan/prd.md`](.plan/prd.md), na seção "Origem dos requisitos na
+pesquisa".
+
+## O que ele faz
+
+- O docente entra por link mágico enviado ao e-mail.
+- Registra a atividade em quatro blocos de opções fechadas, em menos de dois minutos.
+- O app gera um código, um link e um QR para a turma.
+- Os estudantes abrem o link no celular, sem login, e respondem cinco perguntas.
+- O docente vê as respostas agregadas ao lado do que ele mesmo registrou.
+- Ao fim do período, lê o retorno acumulado e exporta em planilha.
+- O acervo das atividades fica consultável por qualquer docente do campus.
+
+## O que ele não faz
+
+Não atribui nota, índice, pontuação ou sinalização de certo e errado. Não identifica
+estudantes. Não produz ranking de docentes nem relatório para a gestão. A função principal
+é memória institucional; a autoavaliação docente é consequência do acúmulo, não objetivo
+declarado.
+
+## Pilha
+
+Vite, React, TypeScript, Tailwind CSS, React Router em modo *hash*, Supabase
+(autenticação por link mágico, PostgreSQL e políticas de acesso por linha). Publicação em
+GitHub Pages por GitHub Actions. Sem biblioteca de componentes e sem biblioteca de
+gráficos.
+
+## Instalação
+
+Requisitos: Node.js 20 ou superior e uma conta no Supabase. A versão usada na
+construção e no build de referência é a 22.23.5.
+
+As versões das dependências estão fixadas em `package.json`, sem faixas de compatibilidade,
+para que o build continue reproduzível anos depois. O TypeScript está fixado em 5.9.3, e não
+na versão 7, porque o `typescript-eslint` declara compatibilidade apenas até a versão 6.
+
+```bash
+git clone <url-do-repositorio>
+cd repal
+npm install
+```
+
+### Configuração
+
+Copie o modelo de variáveis de ambiente e preencha com os dados do seu projeto do Supabase
+(Project Settings → API Keys):
+
+```bash
+cp .env.example .env.local
+```
+
+```
+VITE_SUPABASE_URL=https://xxxxxxxx.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
+```
+
+A publishable key substitui a antiga anon key, descontinuada pelo Supabase até o fim de
+2026, e é pública por natureza: pode ir para o navegador. O que protege os dados são as
+políticas de acesso por linha do banco, não o sigilo dessa chave. A secret key
+(`sb_secret_...`) não entra no projeto em lugar nenhum, porque ignora essas políticas.
+Nunca versione o `.env.local`.
+
+### Banco de dados
+
+No painel do Supabase, abra o **SQL Editor** e execute o conteúdo de
+[`supabase/schema.sql`](supabase/schema.sql) inteiro, uma vez. O arquivo cria as tabelas,
+as políticas de acesso e as funções de leitura. Não há CLI de migração no projeto: o
+esquema é aplicado manualmente e versionado em um único arquivo.
+
+Em **Authentication → Providers**, mantenha ativo apenas o provedor de e-mail (link
+mágico) e desative a criação de senha.
+
+## Execução
+
+```bash
+npm run dev        # servidor de desenvolvimento (porta 5173)
+npm run build      # build de produção em dist/
+npm run preview    # servir o build localmente
+npm run typecheck  # tsc --noEmit
+npm run lint       # ESLint
+```
+
+## Publicação
+
+O push na branch principal dispara o workflow do GitHub Actions, que roda o build e
+publica em GitHub Pages. As variáveis de ambiente são configuradas como *secrets* do
+repositório.
+
+O roteamento usa modo *hash* (`/#/acervo`) porque o GitHub Pages não reescreve rotas de
+aplicação de página única. Recarregar uma URL interna sem o `#` resultaria em 404.
+
+A pasta `dist/` é versionada junto com o código. A razão é a condição de produto
+educacional: o aplicativo publicado precisa continuar funcionando sem depender de alguém
+conseguir recompilá-lo anos depois.
+
+## Organização do código
+
+```
+src/
+├── lib/         cliente único do Supabase
+├── types/       modelos de dados em TypeScript
+├── data/        dimensões formativas, eixos e rótulos das opções
+├── services/    todo o acesso ao Supabase
+├── utils/       geração de código, formatação, agregação, exportação
+├── components/
+│   ├── ui/        primitivos, sem conhecimento do domínio
+│   └── dominio/   componentes que conhecem os conceitos do RePAL
+└── pages/       as sete telas
+```
+
+Duas regras organizam o resto:
+
+- **Nada chama o Supabase fora de `services/`.** `utils/` e `services/` não importam React
+  nem tocam o DOM — recebem dados e devolvem dados.
+- **Um componente, uma função.** Se a descrição do que ele faz precisa de um "e", ele é
+  dois componentes. Markup repetido vira componente na segunda ocorrência, não na
+  primeira.
+
+Os nomes de variáveis, funções, componentes e campos do banco estão em português, porque o
+produto é institucional e quem vai mantê-lo depois lê português.
+
+## Privacidade
+
+As respostas dos estudantes são anônimas e o banco não guarda nenhum identificador deles.
+O agregado de uma atividade só é liberado ao docente a partir de três respostas, para que
+nenhuma resposta individual possa ser isolada. Um docente não acessa as respostas de
+atividades de outro docente, e o acervo não expõe autoria. Essas restrições são aplicadas
+no banco, por políticas de acesso por linha e funções com privilégio definido, e não
+apenas na interface.
+
+## Documentação do projeto
+
+- [`.plan/prd.md`](.plan/prd.md) — requisitos do produto, modelo de dados, regras invioláveis e a
+  origem de cada requisito na pesquisa
+- [`.plan/tasks.md`](.plan/tasks.md) — divisão do desenvolvimento em tarefas, com critérios de
+  aprovação
+- [`.plan/CLAUDE.md`](.plan/CLAUDE.md) — convenções de código e estrutura de pastas
+
+## Licença e autoria
+
+Desenvolvido por Elton Hugo no âmbito do Mestrado Profissional em Educação Profissional e
+Tecnológica (ProfEPT) — Instituto Federal de Sergipe, Campus Glória.
