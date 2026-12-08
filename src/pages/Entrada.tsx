@@ -32,14 +32,14 @@ function Acesso() {
   const enviado = envio.fase === 'terminado' && envio.resultado.ok
 
   return (
-    <main className="mx-auto max-w-[34rem] px-6 pt-20 pb-16">
+    <main className="mx-auto max-w-[34rem] px-6 sm:px-10 pt-20 pb-16">
       <h1>
         <Marca tamanho="grande" />
         <span className="mt-4 block text-lg text-tinta-media">
           Registro Pedagógico de Atividades Laboratoriais
         </span>
       </h1>
-      <p className="mt-6 max-w-[46ch] text-base text-tinta-media">
+      <p className="prosa mt-6 max-w-[46ch] text-base text-tinta-media">
         Registre como a atividade de laboratório foi organizada e ouça o que a turma
         percebeu dela. O registro fica com você e alimenta o acervo do campus.
       </p>

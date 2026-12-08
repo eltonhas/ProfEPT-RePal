@@ -1,5 +1,6 @@
 import { supabase } from '../lib/supabase'
 import type { Atividade, AtividadeListada, NovaAtividade } from '../types/atividade'
+import type { Problema } from '../utils/validacao'
 import { gerarCodigoDeAcesso } from '../utils/codigo'
 import { problemaNaAtividade } from '../utils/validacao'
 
@@ -68,4 +69,76 @@ type LinhaComContagem = Atividade & { respostas?: { count: number }[] }
 function comContagem(linha: LinhaComContagem): AtividadeListada {
   const { respostas, ...atividade } = linha
   return { ...atividade, respostas_recebidas: respostas?.[0]?.count ?? 0 }
+}
+
+/** Uma atividade do docente, pelo id. Null quando não existe ou não é dele. */
+export async function obterAtividade(id: string): Promise<Atividade | null> {
+  if (!id) return null
+
+  const { data, error } = await supabase.from('atividades').select('*').eq('id', id).single()
+
+  if (error) {
+    console.error('[RePAL] falha ao buscar a atividade:', error)
+    return null
+  }
+  return data as Atividade
+}
+
+/**
+ * Quantas respostas a atividade já recebeu. Passa pela função do banco, e não
+ * por consulta à tabela, porque é lá que está o recorte que impede um docente
+ * de contar as respostas de outro.
+ */
+export async function contarRespostas(id: string): Promise<number> {
+  if (!id) return 0
+
+  const { data, error } = await supabase.rpc('contar_respostas', { p_atividade: id })
+  if (error) {
+    console.error('[RePAL] falha ao contar as respostas:', error)
+    return 0
+  }
+  return typeof data === 'number' ? data : 0
+}
+
+export type ResultadoEdicao =
+  | { ok: true; atividade: Atividade }
+  | { ok: false; problema: Problema | null; selada: boolean }
+
+/**
+ * Grava as alterações. A configuração pedagógica fica selada no banco assim que
+ * a primeira resposta chega: se o docente tentar mudá-la depois, o gatilho
+ * recusa e isto devolve `selada`, para a tela explicar em vez de só falhar.
+ */
+export async function editarAtividade(
+  id: string,
+  dados: NovaAtividade,
+): Promise<ResultadoEdicao> {
+  const problema = problemaNaAtividade(dados)
+  if (problema) return { ok: false, problema, selada: false }
+
+  const { data, error } = await supabase
+    .from('atividades')
+    .update(dados)
+    .eq('id', id)
+    .select()
+    .single()
+
+  if (error) {
+    console.error('[RePAL] falha ao editar a atividade:', error)
+    return { ok: false, problema: null, selada: error.message.includes('configuracao selada') }
+  }
+  return { ok: true, atividade: data as Atividade }
+}
+
+/**
+ * Apaga a atividade e, por cascata, todas as respostas da turma. Não há volta,
+ * e não há exclusão disfarçada: a linha sai do banco. Quem chama tem de ter
+ * avisado o docente de quantas respostas vão junto.
+ */
+export async function excluirAtividade(id: string): Promise<boolean> {
+  if (!id) return false
+
+  const { error } = await supabase.from('atividades').delete().eq('id', id)
+  if (error) console.error('[RePAL] falha ao excluir a atividade:', error)
+  return !error
 }

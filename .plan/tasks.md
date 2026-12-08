@@ -246,6 +246,32 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
 
 ---
 
+---
+
+## 2A. Edição e exclusão da atividade
+
+> Bloco aberto em 07/12/2026, a pedido do pesquisador. Ver PRD, requisito funcional 3,
+> onde está a justificativa de cada regra.
+
+- [x] **2A.1 Política de exclusão e gatilho de selagem no banco**
+  Ver `supabase/alteracoes/2026-12-07-edicao-e-exclusao.sql`.
+  **Critério de aprovação:** o docente exclui as suas atividades e não as de outro; as
+  respostas caem por cascata; sem respostas tudo é editável; com respostas, identificação e
+  resumo do roteiro ainda são editáveis e os eixos, a escala e as dimensões são recusados.
+  *Verificado em PostgreSQL 16 em 07/12/2026, caso a caso. Reescrever um campo selado com o
+  mesmo valor não conta como alteração e passa.*
+
+- [x] **2A.2 Serviços de leitura, edição e exclusão**
+  **Critério de aprovação:** `obterAtividade`, `contarRespostas`, `editarAtividade` e
+  `excluirAtividade` existem; a edição distingue dado inválido de configuração selada, para
+  a tela explicar em vez de só falhar.
+
+- [x] **2A.3 Tela da atividade e tela de edição**
+  **Critério de aprovação:** a confirmação de exclusão diz quantas respostas vão junto e que
+  não dá para desfazer; a edição de atividade com respostas mostra só o que ainda pode mudar,
+  com a razão escrita.
+  *Verificado em navegador nos dois cenários, com e sem respostas.*
+
 ## 3. Formulário do estudante
 
 - [ ] **3.1 Construir a tela T3, com código, link e QR**

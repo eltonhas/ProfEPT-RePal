@@ -44,7 +44,7 @@ export function MinhasAtividades() {
   return (
     <>
       <Cabecalho aoSair={() => void sair()} />
-      <main className="mx-auto max-w-[900px] px-6 py-10">
+      <main className="mx-auto max-w-[900px] px-6 sm:px-10 py-10">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h1 className="text-xl font-semibold tracking-tight">Minhas atividades</h1>
           {!vazia && <BotaoLink para="/atividade/nova">Registrar atividade</BotaoLink>}
@@ -85,11 +85,11 @@ export function MinhasAtividades() {
 function PrimeiraAtividade() {
   return (
     <div className="max-w-[46ch] pt-10">
-      <p className="text-base">
+      <p className="prosa text-base">
         Depois de uma aula no laboratório, o registro leva menos de dois minutos. O RePAL
         gera um link para a turma responder cinco perguntas, no celular, sem se identificar.
       </p>
-      <p className="mt-4 text-base text-tinta-media">
+      <p className="prosa mt-4 text-base text-tinta-media">
         Você vê o que a turma relatou ao lado do que registrou, e o conjunto vai formando o
         acervo do campus.
       </p>

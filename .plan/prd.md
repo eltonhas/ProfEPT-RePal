@@ -47,12 +47,19 @@ O produto é o produto educacional de uma dissertação do ProfEPT, e cada requi
    - Campo opcional de texto livre para resumir o roteiro ou o que foi pedido aos estudantes.
    - O campo de tratamento do desvio só é exibido e só é obrigatório quando houve resultado fora do esperado.
 
-3. Geração do acesso dos estudantes
+3. Edição e exclusão da atividade
+   - **O docente pode excluir qualquer atividade sua, a qualquer momento.** A razão é a natureza do instrumento: o RePAL é de uso voluntário, e não sistema de avaliação. Docente que não controla o próprio registro registra com cautela, ou não registra — e a confiança é a condição de o dado ser honesto. O custo é conhecido e aceito: o registro que alguém mais quer apagar costuma ser o mais revelador, e o acervo do campus passa a ser o que cada um aceita mostrar. **Esta escolha é objeto de discussão no capítulo do produto educacional, e não detalhe de implementação.**
+   - A exclusão apaga junto as respostas da turma, por cascata. A confirmação informa quantas são, porque essas respostas não são só do docente: foram dadas voluntariamente por pessoas que não têm como recuperá-las. Não há exclusão disfarçada: a linha sai do banco, e não é marcada como apagada.
+   - **A configuração pedagógica fica selada assim que a primeira resposta chega.** O registro do docente é um dos lados de um confronto: se pudesse mudar depois de ver o que a turma relatou, daria para aproximar ou afastar os dois lados, mesmo sem intenção, e a tela T5 perderia o sentido.
+   - Continuam editáveis a qualquer momento: componente, curso, laboratório, data, estudantes presentes, resumo do roteiro e o estado da coleta. A identificação não entra no confronto, e um erro no número de presentes distorce a taxa de resposta. Ficam selados os cinco eixos, a escala industrial e as dimensões formativas.
+   - A regra da selagem é aplicada por gatilho no banco, e não pela interface, pelo mesmo motivo das políticas de acesso: o que protege o dado não pode depender da tela.
+
+4. Geração do acesso dos estudantes
    - Ao salvar a atividade, o app gera um código de oito caracteres alfanuméricos maiúsculos, único.
    - Exibe o código, o link completo e um QR, com botão de copiar o link.
    - O link usa hash routing, no formato `.../#/r/ABC12345`.
 
-4. Formulário dos estudantes
+5. Formulário dos estudantes
    - Acessível sem login, apenas pelo código na URL.
    - Exibe componente, laboratório e data da atividade, para o estudante confirmar que é a aula certa. **Nunca exibe o que o docente registrou.**
    - **Abre com a garantia de anonimato, em texto visível antes da primeira pergunta:** as respostas são anônimas, o docente não vê resposta individual, e nada é exibido a ele com menos de três respostas. Sem essa garantia à vista, parte das respostas vem domesticada e a tela T5 confronta o registro do docente com um eco dele mesmo.
@@ -71,7 +78,7 @@ O produto é o produto educacional de uma dissertação do ProfEPT, e cada requi
    - Após o envio, marca no `localStorage` do aparelho que aquela atividade já foi respondida, e exibe aviso em caso de reenvio. A marca é dissuasória, não impeditiva.
    - Código inválido, inexistente ou de coleta encerrada exibe estado de "não encontrado", sem detalhar a causa.
 
-5. Respostas e confronto
+6. Respostas e confronto
    - Tela que exibe, lado a lado, o que o docente registrou e o que os estudantes relataram.
    - Exibe a taxa de resposta, calculada sobre o número de estudantes presentes informado no registro.
    - **As respostas só são exibidas a partir de três respostas recebidas.** Abaixo disso, a tela informa que aguarda mais respostas e não exibe nenhum dado. A regra é aplicada no banco, não na interface.
@@ -326,6 +333,12 @@ vezes de luvas. Escala modular de 13 a 42px.
 **A marca** é uma régua de margem com três traços de registro ao lado: o gesto de anotar o
 que aconteceu, à margem da página. Vive em `components/dominio/Marca.tsx`, em duas versões,
 e o mesmo gesto se repete na assinatura do rodapé.
+
+**Texto corrido justificado, com hifenização.** Os parágrafos de texto corrido usam o
+utilitário `prosa`, que justifica e liga a separação silábica. A hifenização não é
+enfeite: justificar sem ela abre vãos irregulares entre as palavras, sobretudo na coluna
+estreita do celular. Rótulo, botão e linha de dados seguem alinhados à esquerda —
+justificar duas ou três palavras não justifica nada.
 
 **Estrutura em linhas, não em cartões.** As listas de atividades e do acervo são separadas
 por fios, como um livro de registro, e não por cartões com sombra. O fio informa onde um

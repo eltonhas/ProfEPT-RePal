@@ -19,7 +19,7 @@ const TONS = {
 export function Aviso({ children, tom = 'neutro', titulo }: Props) {
   return (
     <div
-      className={`rounded border p-4 text-sm ${TONS[tom]}`}
+      className={`prosa rounded border p-4 text-sm ${TONS[tom]}`}
       role={tom === 'alerta' ? 'alert' : 'status'}
     >
       {titulo && <p className="mb-1 font-medium">{titulo}</p>}

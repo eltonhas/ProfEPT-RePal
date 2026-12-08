@@ -155,6 +155,7 @@ repal/
         ├── LinkEstudantes.tsx   # T3
         ├── FormularioEstudante.tsx # T4, rota pública
         ├── RespostasAtividade.tsx  # T5
+        ├── EditarAtividade.tsx   # Edição, com os campos selados escondidos
         ├── RetornoPeriodo.tsx      # T6
         └── Acervo.tsx              # T7
 ```

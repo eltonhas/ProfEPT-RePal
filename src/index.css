@@ -45,6 +45,20 @@
   --text-3xl--line-height: 1.12;
 }
 
+/*
+  Texto corrido justificado, como no texto acadêmico. A hifenização vem junto e
+  não é enfeite: justificar sem ela abre vãos irregulares entre as palavras,
+  sobretudo na coluna estreita do celular. O idioma está declarado no index.html,
+  que é de onde o navegador tira as regras de separação silábica.
+
+  Só para parágrafo de texto corrido. Rótulo, botão e linha de dados seguem
+  alinhados à esquerda: justificar duas ou três palavras não justifica nada.
+*/
+@utility prosa {
+  text-align: justify;
+  hyphens: auto;
+}
+
 @layer base {
   html {
     background-color: var(--color-papel);

@@ -19,7 +19,7 @@ export function AjudaEixo({ texto }: { texto: string }) {
         <span className="group-open:hidden">O que este eixo observa</span>
         <span className="hidden group-open:inline">Fechar</span>
       </summary>
-      <p className="mt-2 border-l-2 border-traco pl-3 text-sm text-tinta-media">{texto}</p>
+      <p className="prosa mt-2 border-l-2 border-traco pl-3 text-sm text-tinta-media">{texto}</p>
     </details>
   )
 }

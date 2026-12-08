@@ -1,9 +1,174 @@
-// Tela T5. Implementação pendente — ver tasks.md.
+import { useEffect, useState } from 'react'
+import { useNavigate, useParams } from 'react-router-dom'
+import { Aviso } from '../components/ui/Aviso'
+import { Botao } from '../components/ui/Botao'
+import { BotaoLink } from '../components/ui/BotaoLink'
+import { Carregando } from '../components/ui/Carregando'
+import { Assinatura } from '../components/dominio/Assinatura'
+import { Cabecalho } from '../components/dominio/Cabecalho'
+import { TaxaResposta } from '../components/dominio/TaxaResposta'
+import { contarRespostas, excluirAtividade, obterAtividade } from '../services/atividades'
+import { sair } from '../services/auth'
+import type { Atividade } from '../types/atividade'
+import { dataPorExtenso } from '../utils/formato'
+
+type Estado =
+  | { fase: 'carregando' }
+  | { fase: 'nao_encontrada' }
+  | { fase: 'pronta'; atividade: Atividade; respostas: number }
+
 export function RespostasAtividade() {
+  const { id = '' } = useParams()
+  const navegar = useNavigate()
+  const [estado, setEstado] = useState<Estado>({ fase: 'carregando' })
+  const [confirmando, setConfirmando] = useState(false)
+  const [excluindo, setExcluindo] = useState(false)
+  const [falhaAoExcluir, setFalhaAoExcluir] = useState(false)
+
+  useEffect(() => {
+    let ativo = true
+
+    void Promise.all([obterAtividade(id), contarRespostas(id)]).then(([atividade, respostas]) => {
+      if (!ativo) return
+      setEstado(atividade ? { fase: 'pronta', atividade, respostas } : { fase: 'nao_encontrada' })
+    })
+
+    return () => {
+      ativo = false
+    }
+  }, [id])
+
+  async function excluir() {
+    setExcluindo(true)
+    const apagou = await excluirAtividade(id)
+    if (apagou) return navegar('/', { replace: true })
+    setExcluindo(false)
+    setFalhaAoExcluir(true)
+  }
+
   return (
-    <main className="p-6">
-      <h1 className="text-xl font-semibold">Respostas da atividade</h1>
-      <p className="mt-2 text-sm text-slate-500">Tela T5, ainda não implementada.</p>
-    </main>
+    <>
+      <Cabecalho aoSair={() => void sair()} />
+      <main className="mx-auto max-w-[900px] px-6 py-10 sm:px-10">
+        {estado.fase === 'carregando' && <Carregando texto="Buscando a atividade" />}
+
+        {estado.fase === 'nao_encontrada' && (
+          <Aviso tom="alerta" titulo="Atividade não encontrada">
+            Ou ela não existe, ou foi registrada por outra pessoa.
+          </Aviso>
+        )}
+
+        {estado.fase === 'pronta' && (
+          <>
+            <header>
+              <h1 className="text-xl font-semibold tracking-tight">
+                {estado.atividade.componente}
+              </h1>
+              <p className="mt-1 text-sm text-tinta-media">{estado.atividade.laboratorio}</p>
+              <p className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-sm text-tinta-media">
+                <span>{dataPorExtenso(estado.atividade.data)}</span>
+                <TaxaResposta
+                  recebidas={estado.respostas}
+                  presentes={estado.atividade.n_estudantes}
+                />
+                <span>
+                  {estado.atividade.respostas_abertas ? 'Coleta aberta' : 'Coleta encerrada'}
+                </span>
+              </p>
+            </header>
+
+            <div className="mt-8 border-t border-traco pt-8">
+              <Aviso>
+                A comparação entre o que você registrou e o que a turma relatou ainda não foi
+                construída. Ver bloco 4 do <code>tasks.md</code>.
+              </Aviso>
+            </div>
+
+            <section className="mt-10 border-t border-traco pt-7">
+              <h2 className="text-base font-medium">Esta atividade</h2>
+
+              <div className="mt-4 flex flex-wrap gap-3">
+                {estado.atividade.respostas_abertas && (
+                  <BotaoLink variante="secundario" para={`/atividade/${id}/link`}>
+                    Ver o link da turma
+                  </BotaoLink>
+                )}
+                <BotaoLink variante="secundario" para={`/atividade/${id}/editar`}>
+                  Editar
+                </BotaoLink>
+                {!confirmando && (
+                  <Botao variante="secundario" onClick={() => setConfirmando(true)}>
+                    Excluir
+                  </Botao>
+                )}
+              </div>
+
+              {confirmando && (
+                <ConfirmarExclusao
+                  respostas={estado.respostas}
+                  excluindo={excluindo}
+                  falhou={falhaAoExcluir}
+                  aoConfirmar={() => void excluir()}
+                  aoDesistir={() => {
+                    setConfirmando(false)
+                    setFalhaAoExcluir(false)
+                  }}
+                />
+              )}
+            </section>
+          </>
+        )}
+
+        <Assinatura />
+      </main>
+    </>
+  )
+}
+
+type ConfirmacaoProps = {
+  respostas: number
+  excluindo: boolean
+  falhou: boolean
+  aoConfirmar: () => void
+  aoDesistir: () => void
+}
+
+/*
+  A confirmação diz o que vai embora junto. As respostas da turma não são só do
+  docente: foram dadas voluntariamente por pessoas que não têm como recuperá-las.
+  Esconder isso atrás de um "tem certeza?" genérico seria apagar em nome de
+  alguém sem contar o que estava sendo apagado.
+*/
+function ConfirmarExclusao({
+  respostas,
+  excluindo,
+  falhou,
+  aoConfirmar,
+  aoDesistir,
+}: ConfirmacaoProps) {
+  return (
+    <div className="mt-5 max-w-[52ch] rounded border border-traco bg-superficie p-5">
+      <p className="text-base font-medium">Excluir esta atividade?</p>
+      <p className="prosa mt-2 text-sm text-tinta-media">
+        {respostas > 0
+          ? `O registro sai do seu histórico e do acervo do campus, e as ${respostas} respostas da turma são apagadas junto. Não dá para desfazer.`
+          : 'O registro sai do seu histórico e do acervo do campus. Não dá para desfazer.'}
+      </p>
+
+      {falhou && (
+        <div className="mt-4">
+          <Aviso tom="alerta">A exclusão não foi concluída. Pode ser a conexão.</Aviso>
+        </div>
+      )}
+
+      <div className="mt-5 flex flex-wrap gap-3">
+        <Botao onClick={aoConfirmar} disabled={excluindo}>
+          {excluindo ? 'Excluindo' : 'Excluir definitivamente'}
+        </Botao>
+        <Botao variante="secundario" onClick={aoDesistir} disabled={excluindo}>
+          Cancelar
+        </Botao>
+      </div>
+    </div>
   )
 }

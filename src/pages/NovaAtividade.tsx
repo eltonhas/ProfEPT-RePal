@@ -125,7 +125,7 @@ export function NovaAtividade() {
   return (
     <>
       <Cabecalho aoSair={() => void sair()} />
-      <main className="mx-auto max-w-[560px] px-6 py-8">
+      <main className="mx-auto max-w-[560px] px-6 sm:px-10 py-8">
         <BarraProgresso passo={passo} total={TOTAL_DE_PASSOS} />
 
         <h1 className="mt-6 text-xl font-semibold tracking-tight">{TITULOS[passo - 1]}</h1>

@@ -6,6 +6,7 @@ import { NovaAtividade } from './pages/NovaAtividade'
 import { LinkEstudantes } from './pages/LinkEstudantes'
 import { FormularioEstudante } from './pages/FormularioEstudante'
 import { RespostasAtividade } from './pages/RespostasAtividade'
+import { EditarAtividade } from './pages/EditarAtividade'
 import { RetornoPeriodo } from './pages/RetornoPeriodo'
 import { Acervo } from './pages/Acervo'
 import { NaoEncontrada } from './pages/NaoEncontrada'
@@ -23,6 +24,7 @@ export function App() {
 
           <Route path="/atividade/nova" element={<Protegido><NovaAtividade /></Protegido>} />
           <Route path="/atividade/:id/link" element={<Protegido><LinkEstudantes /></Protegido>} />
+          <Route path="/atividade/:id/editar" element={<Protegido><EditarAtividade /></Protegido>} />
           <Route path="/atividade/:id" element={<Protegido><RespostasAtividade /></Protegido>} />
           <Route path="/periodo" element={<Protegido><RetornoPeriodo /></Protegido>} />
           <Route path="/acervo" element={<Protegido><Acervo /></Protegido>} />
