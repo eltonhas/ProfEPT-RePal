@@ -403,6 +403,37 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
 
 ---
 
+---
+
+## 6A. A seção "De onde vem isto"
+
+> Fica para o fim de propósito: não toca o fluxo dos formulários e depende de as telas de
+> registro, confronto e retorno já existirem, para que o texto descreva o que o aplicativo
+> faz e não o que se pretendia que ele fizesse.
+>
+> Ver PRD, "De onde vem isto", onde está a regra que governa este bloco: o aplicativo forma
+> pelo registro, e não pelo texto, e nenhuma tela do fluxo de registro explica o que seria
+> uma boa prática.
+
+- [ ] **6A.1 Escrever o texto da seção**
+  Ver PRD § "De onde vem isto" e § "Instruções Visuais" > "T8".
+  Conteúdo: o que o aplicativo registra e o que ele não faz; o que cada um dos cinco eixos
+  observa e por que foi escolhido; de onde vêm as treze dimensões; por que não há nota; por
+  que a configuração fica selada; por que o registro pode ser apagado.
+  **Critério de aprovação:** o texto é compreensível por um docente de outro campus que nunca
+  leu a dissertação; não traz citação de autor nem referência bibliográfica no corpo; em
+  nenhum ponto diz qual resposta do registro seria a melhor.
+
+- [ ] **6A.2 Construir a tela T8 e o acesso pelo rodapé**
+  **Critério de aprovação:** a seção é alcançável pela assinatura do rodapé em qualquer tela
+  do docente e não aparece na navegação do topo; abre sem sessão, pela rota pública; a tela do
+  estudante (T4) não tem link para ela; nenhuma tela do fluxo de registro ganhou link para ela.
+
+- [ ] **6A.3 Conferir o fluxo de registro contra a regra**
+  **Critério de aprovação:** percorrer a tela T2 inteira e a T4 e confirmar que nenhum texto
+  afirma ou sugere qual resposta seria a desejável; os textos de ajuda dos eixos continuam
+  descritivos, dizendo o que o eixo observa e não o que seria bom observar.
+
 ## 7. Validação final
 
 - [ ] **7.1 Revisar todos os Critérios de Aceitação do PRD**

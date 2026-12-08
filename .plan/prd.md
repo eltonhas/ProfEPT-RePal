@@ -284,13 +284,80 @@ Todas as funções validam os parâmetros antes de chamar o Supabase. Parâmetro
 
 ### Regras que não podem ser violadas
 
-Estas cinco regras são requisito do produto, e não preferência de interface. Alterá-las descaracteriza o instrumento.
+Estas seis regras são requisito do produto, e não preferência de interface. Alterá-las descaracteriza o instrumento.
 
 1. Nenhuma nota, índice, pontuação, semáforo ou escala em qualquer tela.
 2. A comparação entre o registro do docente e o dos estudantes é visível apenas ao docente daquela atividade.
 3. Nenhum dado de identificação de estudante é coletado em momento algum.
 4. Nenhuma agregação é exibida com menos de três respostas.
 5. As três dimensões silenciadas aparecem na lista sem marca que as distinga das demais.
+6. Nenhuma tela do fluxo de registro explica o que seria uma boa prática. Ver "De onde vem isto".
+
+## De onde vem isto: a presença da pesquisa no aplicativo
+
+O RePAL é produto educacional de uma dissertação, e a pergunta de como a pesquisa aparece
+nele tem uma resposta assumida: **o aplicativo forma pelo registro, e não pelo texto.**
+
+O docente aprende ao ser obrigado a nomear o que fez — quem formulou a investigação, o que
+definiu o recorte no tempo, como o resultado foi tratado — e depois ao ver o próprio padrão
+acumulado ao longo de um período. O texto explicativo é apoio, nunca o mecanismo.
+
+A alternativa, formar pelo texto, foi descartada por um motivo que vem dos próprios achados:
+o vocabulário da EPT circulava entre quatro dos sete docentes pesquisados e não alterou a
+prática de nenhum deles. Explicar mais não é o que faltava.
+
+### A pesquisa já está no aplicativo, como arquitetura
+
+Antes de qualquer tela explicativa, o referencial e os resultados já são a estrutura do
+produto. Os cinco eixos do registro são a seção 3.2.1 do referencial. As treze dimensões
+formativas vêm dos resultados, inclusive as três últimas, que entraram por estarem ausentes
+do corpus. As cinco perguntas aos estudantes derivam das categorias da análise. A recusa a
+pontuar vem das contradições que a pesquisa identificou. A questão tratada aqui é apenas se
+a pesquisa também aparece **escrita**.
+
+### Regra: nenhuma teoria no caminho do registro
+
+**Nenhuma tela do fluxo de registro explica o que seria uma boa prática.** Isto vale para a
+tela T2 inteira e para a T4.
+
+A razão é a validade do dado. Se o formulário explicar que o roteiro elaborado pelo docente
+não completa o ciclo do questionamento reconstrutivo, o docente passa a saber qual é a
+resposta aprovada, e o registro seguinte desliza para ela. O instrumento passaria a ter o
+resultado garantido de antemão, que é exatamente o que o seu primeiro eixo mede. É a mesma
+regra já declarada para as dimensões formativas ausentes, aplicada ao conjunto.
+
+Há um segundo motivo, de defesa: um instrumento que ensina o que espera ouvir produz dado
+contaminado por si mesmo, e isso é difícil de responder depois.
+
+O texto de ajuda dos eixos é a única exceção, e é exceção porque é **descritivo**: diz o que
+o eixo observa, não o que seria desejável observar. "Observa o que aconteceu com o resultado,
+principalmente quando ele saiu diferente do previsto" não tem resposta certa embutida.
+
+### Onde a pesquisa aparece escrita
+
+**1. Na seção "De onde vem isto", fora do fluxo.** Alcançável pela assinatura do rodapé, e
+não pela navegação do topo: quem quer entender vai até lá; quem quer registrar não tropeça
+nela. É também o que torna o produto utilizável por outro campus, por quem nunca leu a
+dissertação — a diferença entre um produto e um protótipo.
+
+Conteúdo: o que o aplicativo registra e o que ele não faz; o que cada um dos cinco eixos
+observa e por que foi escolhido; de onde vêm as treze dimensões; por que não há nota; por
+que a configuração fica selada; por que o registro pode ser apagado. Ao final, uma linha
+dizendo de que pesquisa isto saiu.
+
+**2. No retorno do período (T6), em registro descritivo.** Ali o docente olha de propósito
+para o próprio acúmulo, e os dados daquele período já estão coletados e selados: não há
+passado a ajustar. "Estas três dimensões não apareceram em nenhuma das suas doze atividades"
+é a pesquisa falando, sem uma citação sequer, e sem dizer que isso é bom ou ruim.
+
+**3. Na documentação do produto**, apêndice da dissertação, onde a articulação completa cabe
+com autores e seções.
+
+### Sem citação de autor na interface
+
+Nenhuma tela traz "como lembra Fulano (ano)". O conceito entra inteiro, na linguagem de quem
+usa; o nome fica na documentação. Citação numa tela que o docente abre em pé no laboratório
+não ensina ninguém e dá ao aplicativo o tom de quem corrige quem o usa.
 
 ## Instruções Visuais
 
@@ -409,6 +476,15 @@ registro termina e outro começa; o cartão apenas decora.
 - Nenhum nome de docente em nenhum lugar da tela.
 - Estado vazio com instrução de ajustar os filtros.
 
+### T8 — De onde vem isto
+
+- **Rota pública, sem autenticação.** O rodapé aparece também na tela de acesso, e um link ali que exigisse login devolveria a pessoa à tela de login. Além disso, quem ainda está decidindo se vai usar o aplicativo precisa poder ler antes de ter conta, e o produto precisa ser examinável por banca, orientação ou coordenação de outro campus sem que alguém crie um acesso para cada um. A tela não exibe dado de ninguém.
+- Alcançável pela assinatura do rodapé em qualquer tela do docente. Não entra na navegação do topo.
+- **A tela T4 não leva a esta seção.** A T8 explica o que o registro do docente observa; um estudante que a lesse antes de responder saberia com o que a sua resposta vai ser confrontada, e ajustaria — a mesma contaminação que mantém a teoria fora do fluxo de registro, do outro lado. A tela do estudante segue sem barra de navegação e sem rodapé com link.
+- Texto corrido, em coluna estreita, sem formulário e sem ação.
+- Sem citação de autor e sem referência bibliográfica no corpo. Uma linha ao final diz de que pesquisa o aplicativo saiu.
+- Escrita para quem nunca leu a dissertação, inclusive de outro campus.
+
 ### Estados de interface
 
 - **Vazio:** sem atividades, sem resultados de busca, sem respostas no período.
@@ -453,3 +529,5 @@ Cada parte do produto deriva de um achado. Esta seção existe para a redação 
 | A ausência de escala e de pontuação | Subseção 3.2.1, que exige escala, parâmetro e forma de apuração, e a 5.8.3, que torna a escala indefensável | 6.6 |
 | A arquitetura sem servidor e a conta institucional | Decisão de projeto, declarada como limite | 6.5 e 6.7 |
 | O deslocamento do objeto do registro | Art. 40 da Resolução nº 20/2013/CS, analisado na subseção 5.1.2 | 6.1 e 6.4 |
+| A ausência de teoria no fluxo de registro | A pesquisa mostrou que o vocabulário da EPT circulava entre quatro dos sete docentes sem alterar a prática de nenhum: explicar mais não era o que faltava. E um formulário que ensina o que espera ouvir produz dado contaminado por si mesmo | 6.4.2 e 6.6 |
+| A seção "De onde vem isto", fora do fluxo | O produto precisa ser utilizável por quem nunca leu a dissertação, inclusive em outro campus, sem que a explicação atravesse o caminho de quem só quer registrar | 6.6 |
