@@ -25,7 +25,8 @@ export function BarraDistribuicao({ rotulo, valor, total }: Props) {
 
   return (
     <div>
-      <div className="mb-1 flex items-baseline justify-between gap-4 text-sm">
+      {/* O tamanho do texto vem de quem usa a barra, não daqui. */}
+      <div className="mb-1 flex items-baseline justify-between gap-4">
         <span>{rotulo}</span>
         <span className="shrink-0 tabular-nums text-tinta-media">
           {valor} de {total}

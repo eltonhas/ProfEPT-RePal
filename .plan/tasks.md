@@ -433,16 +433,33 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
   conta uma aparência de medida que ela não sustenta. A barra fica fora da leitura de tela,
   porque repete o que o número já diz.*
 
-- [ ] **5.3 Construir a tela T6**
+- [x] **5.3 Construir a tela T6**
   Ver PRD § "Instruções Visuais" > "T6".
   **Critério de aprovação:** a lista das dimensões nunca marcadas aparece em destaque e é
   nominal; a tela funciona com período sem nenhuma atividade, exibindo estado vazio.
+  *Verificado em 11/12/2026, por captura de tela. As nunca marcadas vêm em bloco com borda,
+  com o nome de cada uma por extenso, sem cor de alerta e sem nenhuma palavra sobre o que
+  fazer a respeito. Com período vazio a tela mostra o estado vazio e o botão de exportar não
+  aparece. Duas decisões de leitura: as opções em zero continuam na lista, porque a opção
+  que o docente nunca escolheu no semestre é o achado mais direto da tela; e o tratamento do
+  desvio é contado sobre as atividades em que houve desvio, não sobre o período inteiro.*
 
-- [ ] **5.4 Implementar a exportação em CSV**
+- [x] **5.4 Implementar a exportação em CSV**
   Ver PRD § "Requisitos Funcionais" (item 8).
   **Critério de aprovação:** o arquivo abre no Excel e no LibreOffice com acentuação correta
   (BOM UTF-8), traz as atividades e as respostas agregadas do período, e não contém nenhum
   dado que identifique estudante.
+  *Verificado em 11/12/2026: o arquivo baixado é UTF-8 com BOM e quebra CRLF, com 40 colunas
+  em todas as linhas. Convertido pelo LibreOffice com o ponto e vírgula escolhido, as 40
+  colunas entram certas e a acentuação chega inteira — "Análises Físico-Químicas", "Resíduo e
+  desperdício" —, inclusive num resumo de roteiro que tem ponto e vírgula no meio. O
+  LibreOffice abre a janela de importação e pede o separador: a linha "sep=;" no topo, que
+  evitaria a janela, foi testada e ele a ignora, deixando uma linha solta no lugar; por isso
+  não entrou. No Excel em português o ponto e vírgula abre direto.
+  Privacidade: a função do banco não devolve docente_id, id da atividade, código de acesso
+  nem o texto das respostas abertas, e a atividade com duas respostas sai com as colunas da
+  turma em branco — em branco, e não em zero, porque zero diria que ninguém marcou aquela
+  opção quando o que houve foi que as respostas não foram liberadas.*
 
 ---
 

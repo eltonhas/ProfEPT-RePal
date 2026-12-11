@@ -50,26 +50,39 @@ export async function criarAtividade(dados: NovaAtividade): Promise<Atividade | 
  * quando pode ter registrado vinte.
  */
 export async function listarAtividades(): Promise<AtividadeListada[] | null> {
-  const { data, error } = await supabase
-    .from('atividades')
-    .select('*, respostas(count)')
-    .order('data', { ascending: false })
-    .order('criado_em', { ascending: false })
+  // Duas chamadas, e não um select com a contagem embutida. Embutir a contagem
+  // (`select *, respostas(count)`) é leitura da tabela respostas, e ela está
+  // fechada para todo mundo: é assim que a regra das três respostas vale no
+  // banco e não só na tela. A contagem vem por função, que devolve número e
+  // nunca conteúdo.
+  const [lista, contagens] = await Promise.all([
+    supabase
+      .from('atividades')
+      .select('*')
+      .order('data', { ascending: false })
+      .order('criado_em', { ascending: false }),
+    supabase.rpc('contagens_do_docente'),
+  ])
 
-  if (error) {
-    console.error('[RePAL] falha ao listar as atividades:', error)
+  if (lista.error || contagens.error) {
+    console.error('[RePAL] falha ao listar as atividades:', lista.error ?? contagens.error)
     return null
   }
 
-  return (data ?? []).map(comContagem)
+  const total = new Map<string, number>(
+    ((contagens.data ?? []) as { atividade_id: string; total: number }[]).map((c) => [
+      c.atividade_id,
+      c.total,
+    ]),
+  )
+
+  return ((lista.data ?? []) as Atividade[]).map((a) => ({
+    ...a,
+    respostas_recebidas: total.get(a.id) ?? 0,
+  }))
 }
 
-type LinhaComContagem = Atividade & { respostas?: { count: number }[] }
 
-function comContagem(linha: LinhaComContagem): AtividadeListada {
-  const { respostas, ...atividade } = linha
-  return { ...atividade, respostas_recebidas: respostas?.[0]?.count ?? 0 }
-}
 
 /** Uma atividade do docente, pelo id. Null quando não existe ou não é dele. */
 export async function obterAtividade(id: string): Promise<Atividade | null> {

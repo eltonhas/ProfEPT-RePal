@@ -277,6 +277,12 @@ Todo acesso ao Supabase passa por `services/`. Assinaturas:
 **`services/acervo.ts`**
 - `consultarAcervo(filtros: FiltrosAcervo)` → `Promise<ItemAcervo[]>`
 
+**`services/exportacao.ts`**
+- `obterExportacao(inicio: string, fim: string)` → `Promise<LinhaExportacao[] | null>`. Uma
+  linha por atividade do período, com as respostas já contadas no banco. Abaixo de três
+  respostas a atividade aparece sem nenhuma contagem. A função do banco não devolve
+  `docente_id`, `id`, `codigo_acesso` nem o texto das respostas abertas.
+
 **`services/periodo.ts`**
 - `obterRetornoPeriodo(inicio: string, fim: string)` → `Promise<RetornoPeriodo | null>`
 

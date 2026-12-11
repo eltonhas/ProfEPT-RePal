@@ -73,6 +73,18 @@ export const Q4_DESVIO: readonly { valor: TratamentoDoResultado; rotulo: string 
   { valor: 'nao_lembro', rotulo: 'Não lembro' },
 ] as const
 
+/**
+ * Rótulos curtos das quatro perguntas fechadas da turma, para cabeçalho de
+ * planilha, onde o enunciado inteiro não cabe. Não substituem o enunciado em
+ * lugar nenhum da interface: o estudante lê sempre a pergunta completa.
+ */
+export const RESUMO_DAS_PERGUNTAS = {
+  q1: 'Quem decidiu',
+  q2: 'O que fizeram com os resultados',
+  q3: 'Falaram sobre',
+  q4: 'Se saiu diferente',
+} as const
+
 export const Q5_PERGUNTA =
   'Se você fosse explicar a alguém para que serviu esta prática, o que diria?'
 
