@@ -463,7 +463,7 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
 
 ---
 
-## 6. Acervo e publicação
+## 6. Acervo
 
 - [ ] **6.1 Implementar `consultarAcervo`**
   Ver PRD § "Requisitos Funcionais" (item 9) e § "Políticas de acesso".
@@ -476,39 +476,19 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
   **Critério de aprovação:** nenhum nome ou identificador de docente aparece em qualquer
   lugar da tela; o estado vazio instrui a ajustar os filtros.
 
-- [ ] **6.3 Publicar no GitHub Pages por Actions**
-  Ver PRD § "Requisitos de Sistema".
-  **Critério de aprovação:** um push na branch principal publica a nova versão; o link do
-  estudante funciona na URL pública, em celular, fora da rede do campus.
-
-- [ ] **6.4 Configurar PWA**
+- [ ] **6.3 Configurar PWA**
   Ver PRD § "Requisitos de Sistema".
   **Critério de aprovação:** o app é instalável em celular Android e em desktop, com nome e
   ícone próprios.
-
-- [ ] **6.5 Versionar o build e documentar a reconstrução**
-  Ver CLAUDE.md § "Convenções de código" (build versionado).
-  **Critério de aprovação:** `dist/` está versionado; o apêndice registra a versão de Node, o
-  comando de build e o procedimento de aplicação do `schema.sql` em um projeto novo do
-  Supabase.
-
-- [ ] **6.6 Escrever a documentação do apêndice**
-  Ver PRD § "Instruções Visuais" (todas as telas).
-  Conteúdo: para que serve e para que não serve, em uma página; como registrar uma atividade,
-  com as telas; como coletar a resposta dos estudantes; como ler o retorno do período; como
-  consultar o acervo; as decisões de privacidade em linguagem direta.
-  **Critério de aprovação:** o documento permite que um docente que nunca viu o app registre
-  uma atividade sozinho, verificado com uma pessoa que não participou do desenvolvimento.
-
----
 
 ---
 
 ## 6A. A seção "De onde vem isto"
 
-> Fica para o fim de propósito: não toca o fluxo dos formulários e depende de as telas de
-> registro, confronto e retorno já existirem, para que o texto descreva o que o aplicativo
-> faz e não o que se pretendia que ele fizesse.
+> Vem depois das telas de propósito: não toca o fluxo dos formulários e depende de as telas
+> de registro, confronto e retorno já existirem, para que o texto descreva o que o aplicativo
+> faz e não o que se pretendia que ele fizesse. Precede a validação e a publicação, porque o
+> que vai ao ar precisa trazer a seção.
 >
 > Ver PRD, "De onde vem isto", onde está a regra que governa este bloco: o aplicativo forma
 > pelo registro, e não pelo texto, e nenhuma tela do fluxo de registro explica o que seria
@@ -579,3 +559,42 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
   Ver PRD § "Instruções Visuais" > "Layout" (mobile-first).
   **Critério de aprovação:** registro em desktop, resposta de três estudantes em celulares
   diferentes, leitura do confronto e exportação, tudo em um mesmo ciclo, com a rede do campus.
+
+---
+
+## 8. Publicação
+
+> Bloco aberto em 11/12/2026, a pedido do pesquisador. A publicação estava no meio do bloco 6
+> e foi movida para depois do 6A e da validação: o que vai ao ar é o produto educacional que
+> a dissertação apresenta, e o link, uma vez divulgado, é o endereço que outros docentes vão
+> abrir. Nada é publicado antes de a seção "De onde vem isto" existir e de os critérios de
+> aceitação estarem verificados.
+>
+> O risco assumido nessa ordem está registrado: o deploy é a etapa que só pode ser testada em
+> produção — caminho base, Redirect URLs, o QR com o domínio real — e passa a ser descoberta
+> no fim. Por isso o critério da 8.1 inclui refazer o caminho completo na URL pública, e não
+> apenas constatar que o site subiu.
+
+- [ ] **8.1 Publicar no GitHub Pages por Actions**
+  Ver PRD § "Requisitos de Sistema".
+  **Critério de aprovação:** um push na branch principal publica a nova versão; o caminho
+  completo da tarefa 7.5 é refeito na URL pública — registro, três respostas de celulares
+  diferentes, leitura do confronto e exportação —, em celular e fora da rede do campus.
+
+  O teste é refeito aqui, e não só na 7.5, porque o caminho base e as Redirect URLs do
+  Supabase mudam na passagem para a URL pública, e o QR passa a carregar o domínio real no
+  lugar do endereço de rede local. É o tipo de falha que não aparece em desenvolvimento.
+
+- [ ] **8.2 Versionar o build e documentar a reconstrução**
+  Ver CLAUDE.md § "Convenções de código" (build versionado).
+  **Critério de aprovação:** `dist/` está versionado; o apêndice registra a versão de Node, o
+  comando de build e o procedimento de aplicação do `schema.sql` em um projeto novo do
+  Supabase.
+
+- [ ] **8.3 Escrever a documentação do apêndice**
+  Ver PRD § "Instruções Visuais" (todas as telas).
+  Conteúdo: para que serve e para que não serve, em uma página; como registrar uma atividade,
+  com as telas; como coletar a resposta dos estudantes; como ler o retorno do período; como
+  consultar o acervo; as decisões de privacidade em linguagem direta.
+  **Critério de aprovação:** o documento permite que um docente que nunca viu o app registre
+  uma atividade sozinho, verificado com uma pessoa que não participou do desenvolvimento.
