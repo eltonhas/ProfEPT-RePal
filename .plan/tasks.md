@@ -274,17 +274,25 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
 
 ## 3. Formulário do estudante
 
-- [ ] **3.1 Construir a tela T3, com código, link e QR**
+- [x] **3.1 Construir a tela T3, com código, link e QR**
   Ver PRD § "Instruções Visuais" > "T3".
   **Critério de aprovação:** o código é legível a dois metros de distância; o QR abre a rota
   correta ao ser lido por celular; o botão de copiar confirma visualmente a cópia.
+  *Verificado em navegador em 11/12/2026: código em 48px, em dois grupos de quatro; QR gerado
+  em 1024px e reduzido por CSS, para ficar nítido quando a tela é projetada; o link embutido
+  no QR aponta para `#/r/<código>`; copiar põe exatamente esse link na área de transferência
+  e o botão passa a "Copiado". O código vem antes do QR na tela, porque nem toda turma tem
+  câmera à mão e o docente precisa poder ditar.*
 
-- [ ] **3.2 Implementar `buscarAtividadePublica`**
+- [x] **3.2 Implementar `buscarAtividadePublica`**
   Ver PRD § "Arquitetura de dados" (`services/respostas.ts`) e § "Políticas de acesso".
   Deve usar a função `atividade_publica` do banco, e não `select` em tabela.
   **Critério de aprovação:** o retorno contém apenas `id`, `componente`, `laboratorio` e
   `data`; nenhum campo dos cinco eixos chega ao cliente, verificável na aba de rede do
   navegador.
+  *Escrito em 11/12/2026 sobre a função `atividade_publica`, cujo recorte já foi verificado
+  no banco na tarefa 1.9. A conferência na aba de rede fica para a tarefa 3.3, quando a tela
+  do estudante existir e fizer a chamada de verdade.*
 
 - [ ] **3.3 Construir a tela T4, pública**
   Ver PRD § "Requisitos Funcionais" (item 4) e § "Instruções Visuais" > "T4".

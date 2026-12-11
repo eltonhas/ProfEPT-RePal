@@ -27,9 +27,18 @@ export function gerarCodigoDeAcesso(): string {
   return codigo
 }
 
-/** Aceita o código digitado em minúsculas e com espaços sobrando. */
+/**
+ * Aceita o código como a pessoa digitar: em minúsculas, com espaço sobrando ou
+ * com o espaço do meio, que a tela do docente mostra para facilitar a leitura
+ * em voz alta.
+ */
 export function normalizarCodigo(digitado: string): string {
-  return digitado.trim().toUpperCase()
+  return digitado.replace(/\s+/g, '').toUpperCase()
+}
+
+/** "K7M2P9QA" vira "K7M2 P9QA": dois grupos de quatro se leem e se digitam melhor. */
+export function codigoEmGrupos(codigo: string): string {
+  return `${codigo.slice(0, 4)} ${codigo.slice(4)}`
 }
 
 export function codigoValido(codigo: string): boolean {
