@@ -86,24 +86,24 @@ O produto é o produto educacional de uma dissertação do ProfEPT, e cada requi
    - A tela não emite juízo: nenhuma cor de alerta, nenhum ícone de atenção, nenhum indicador de divergência, nenhum percentual de acerto.
    - As respostas abertas à pergunta 5 aparecem na íntegra, sem identificação e em ordem aleatória.
 
-6. Retorno do período
+7. Retorno do período
    - Distribuição das respostas de cada eixo nas atividades do período.
    - Dimensões formativas marcadas, com contagem.
    - **Lista das dimensões nunca marcadas em nenhuma atividade do período.**
    - Comparação entre o número de atividades em que o docente previu discussão coletiva e o número em que os estudantes relataram que houve.
    - Respostas abertas dos estudantes à pergunta 5, agregadas.
 
-7. Exportação
+8. Exportação
    - Exporta as atividades do período e as respostas agregadas em CSV, legível por Excel e por LibreOffice.
    - A exportação não inclui nenhum dado que permita identificar estudante.
 
-8. Acervo
+9. Acervo
    - Consulta das atividades registradas por qualquer docente autenticado.
    - Filtros por laboratório, componente curricular e dimensão formativa.
    - **Não exibe o nome nem o identificador do docente que conduziu a atividade.**
    - Exibe a configuração pedagógica e o resumo do roteiro.
 
-9. Encerramento da coleta
+10. Encerramento da coleta
    - O docente pode encerrar a coleta de respostas de uma atividade.
    - Coleta encerrada recusa novas respostas no banco, e não apenas na interface.
 

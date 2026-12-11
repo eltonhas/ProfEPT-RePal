@@ -33,7 +33,7 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
   institucional, com pelo menos um segundo responsável com acesso.
 
 - [x] **0.2 Fechar a redação final das cinco perguntas aos estudantes**
-  Ver PRD § "Requisitos Funcionais" (item 4).
+  Ver PRD § "Requisitos Funcionais" (item 5).
   Atenção especial à pergunta 4: o enunciado tem de ser neutro e não sugerir que alguma
   opção seja errada, para que o estudante não sinta que está denunciando o professor.
   **Critério de aprovação:** os cinco enunciados e todas as opções revisados e aprovados,
@@ -184,7 +184,7 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
   filtra é a política do banco, verificada na tarefa 1.9.*
 
 - [x] **2.4 Implementar o gerador de código de acesso**
-  Ver PRD § "Requisitos Funcionais" (item 3).
+  Ver PRD § "Requisitos Funcionais" (item 4).
   **Critério de aprovação:** o código tem oito caracteres alfanuméricos maiúsculos, não usa
   caracteres ambíguos (`0`, `O`, `1`, `I`), e dez mil gerações não produzem colisão.
   *Verificado em 07/12/2026: 10.000 gerações, zero colisões, zero caracteres ambíguos, todas
@@ -295,7 +295,7 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
   do estudante existir e fizer a chamada de verdade.*
 
 - [x] **3.3 Construir a tela T4, pública**
-  Ver PRD § "Requisitos Funcionais" (item 4) e § "Instruções Visuais" > "T4".
+  Ver PRD § "Requisitos Funcionais" (item 5) e § "Instruções Visuais" > "T4".
   **Critério de aprovação:** a tela abre sem sessão; exibe as cinco perguntas; o botão de
   enviar só habilita com as quatro primeiras respondidas; não há barra de navegação nem
   qualquer link para outras telas.
@@ -306,7 +306,7 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
   vem isto" existir, o link entra lá e não pode aparecer aqui.*
 
 - [x] **3.4 Implementar `enviarResposta` e a marca no `localStorage`**
-  Ver PRD § "Requisitos Funcionais" (item 4) e § "Fluxo de execução" (resposta).
+  Ver PRD § "Requisitos Funcionais" (item 5) e § "Fluxo de execução" (resposta).
   **Critério de aprovação:** o envio grava a resposta; recarregar a página no mesmo aparelho
   exibe o aviso de que já respondeu, com opção de responder de novo; a tabela `respostas` não
   recebe nenhum dado de identificação.
@@ -325,18 +325,29 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
 
 ## 4. Respostas e confronto
 
-- [ ] **4.1 Implementar `obterAgregado` com a regra do mínimo de três**
-  Ver PRD § "Requisitos Funcionais" (item 5) e § "Políticas de acesso".
+- [x] **4.1 Implementar `obterAgregado` com a regra do mínimo de três**
+  Ver PRD § "Requisitos Funcionais" (item 6) e § "Políticas de acesso".
   Deve usar a função `respostas_agregadas` do banco.
   **Critério de aprovação:** com menos de três respostas, o retorno traz apenas o total e
   `liberado: false`, e **nenhum dado de resposta**, mesmo chamando a função diretamente no
   banco; com três ou mais, traz as distribuições.
+  *Verificado em PostgreSQL 16 em 11/12/2026, chamando a função direto no banco, sem passar
+  pela interface: com 0 e com 2 respostas o retorno tem duas chaves apenas, `total` e
+  `liberado: false`; com a terceira, aparecem as distribuições das quatro perguntas e as
+  respostas abertas. Nem um cliente adulterado alcança o que está abaixo do limite, porque
+  quem corta é o banco.*
 
-- [ ] **4.2 Verificar o isolamento entre docentes**
+- [x] **4.2 Verificar o isolamento entre docentes**
   Ver PRD § "Políticas de acesso".
   Teste com dois usuários autenticados distintos.
   **Critério de aprovação:** o docente A não obtém, por nenhum caminho, respostas de atividade
   do docente B, nem chamando a função com o `id` da atividade dele.
+  *Verificado em 11/12/2026 com dois docentes no banco, por seis caminhos: pedir o agregado
+  da atividade alheia recusa com "sem permissao"; contar as respostas dela devolve zero;
+  listar atividades traz só as próprias; ler a tabela de respostas traz zero linhas; editar e
+  excluir a atividade alheia não afetam linha nenhuma, e a atividade continua intacta com as
+  suas três respostas. O acervo mostra a prática do outro docente sem `id` e sem
+  `docente_id`, de modo que não há como descobrir qual identificador usar.*
 
 - [ ] **4.3 Construir a tela T5, com a comparação lado a lado**
   Ver PRD § "Instruções Visuais" > "T5".
@@ -350,7 +361,7 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
   rótulo de divergência, percentual de acerto, nota, índice nem semáforo.
 
 - [ ] **4.5 Implementar `encerrarColeta`**
-  Ver PRD § "Requisitos Funcionais" (item 9).
+  Ver PRD § "Requisitos Funcionais" (item 10).
   **Critério de aprovação:** após encerrar, uma tentativa de inserção direta no banco com o
   token anônimo é recusada pela política, e não apenas pela interface.
 
@@ -359,7 +370,7 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
 ## 5. Retorno do período e exportação
 
 - [ ] **5.1 Implementar `obterRetornoPeriodo`**
-  Ver PRD § "Requisitos Funcionais" (item 6) e § "Arquitetura de dados".
+  Ver PRD § "Requisitos Funcionais" (item 7) e § "Arquitetura de dados".
   **Critério de aprovação:** o retorno traz as distribuições por eixo, as dimensões marcadas
   com contagem, as dimensões nunca marcadas e a comparação entre discussão prevista e
   relatada, para o período informado.
@@ -375,7 +386,7 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
   nominal; a tela funciona com período sem nenhuma atividade, exibindo estado vazio.
 
 - [ ] **5.4 Implementar a exportação em CSV**
-  Ver PRD § "Requisitos Funcionais" (item 7).
+  Ver PRD § "Requisitos Funcionais" (item 8).
   **Critério de aprovação:** o arquivo abre no Excel e no LibreOffice com acentuação correta
   (BOM UTF-8), traz as atividades e as respostas agregadas do período, e não contém nenhum
   dado que identifique estudante.
@@ -385,7 +396,7 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
 ## 6. Acervo e publicação
 
 - [ ] **6.1 Implementar `consultarAcervo`**
-  Ver PRD § "Requisitos Funcionais" (item 8) e § "Políticas de acesso".
+  Ver PRD § "Requisitos Funcionais" (item 9) e § "Políticas de acesso".
   Deve usar a função `acervo` do banco.
   **Critério de aprovação:** o retorno não contém `docente_id` nem `id` da atividade,
   verificável na aba de rede; os três filtros funcionam isolados e combinados.

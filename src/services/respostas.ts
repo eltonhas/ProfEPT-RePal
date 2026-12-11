@@ -1,6 +1,6 @@
 import { supabase } from '../lib/supabase'
 import type { AtividadePublica } from '../types/atividade'
-import type { NovaResposta } from '../types/resposta'
+import type { NovaResposta, RetornoDoAgregado } from '../types/resposta'
 import { codigoValido, normalizarCodigo } from '../utils/codigo'
 
 /**
@@ -53,4 +53,29 @@ export async function enviarResposta(
 
   if (error) console.error('[RePAL] falha ao enviar a resposta:', error)
   return !error
+}
+
+/**
+ * O agregado das respostas de uma atividade do próprio docente.
+ *
+ * Duas regras moram na função do banco, e não aqui: só o docente da atividade
+ * obtém o agregado, e nada é devolvido abaixo de três respostas — nem parcial.
+ * Com menos de três, o retorno traz apenas o total, e é o banco que decide
+ * isso, de modo que nem um cliente adulterado alcança as respostas.
+ *
+ * Devolve null quando a chamada falha, inclusive quando a atividade é de outro
+ * docente: para quem pergunta, "não deu" e "não é sua" são a mesma coisa.
+ */
+export async function obterAgregado(atividadeId: string): Promise<RetornoDoAgregado | null> {
+  if (!atividadeId) return null
+
+  const { data, error } = await supabase.rpc('respostas_agregadas', {
+    p_atividade: atividadeId,
+  })
+
+  if (error) {
+    console.error('[RePAL] falha ao obter o agregado:', error)
+    return null
+  }
+  return (data as RetornoDoAgregado | null) ?? null
 }
