@@ -210,6 +210,26 @@ Armazenadas como índices. A lista vive em `data/dimensoes.ts`.
 
 As dimensões 11, 12 e 13 entram na lista porque o corpus da pesquisa praticamente não as registra. **Elas devem aparecer na interface sem qualquer marca que as distinga das dez primeiras**, e o docente não deve ser informado de que está marcando uma dimensão ausente, porque isso induziria a resposta.
 
+**Por que só seis dimensões têm pergunta correspondente no formulário da turma.** As
+dimensões 8 a 13 são **assuntos** — resíduo, qualidade do produto, custo, saúde de quem
+trabalha, cadeia produtiva, direitos —, e um estudante pode relatar se apareceram na aula:
+é fato observável. As dimensões 1 a 7 são **disposições** — trabalho em equipe, autonomia,
+senso crítico, responsabilidade, postura de segurança, formulação de hipóteses, comunicação.
+Perguntar a um estudante se desenvolveu autonomia ou senso crítico seria pedir que ele se
+autoavalie, e a resposta diria mais sobre o que ele acha que se espera dele do que sobre a
+aula. É a mesma razão pela qual o formulário não pergunta se a aula foi boa.
+
+A consequência é assumida: as dimensões 1 a 7 ficam sendo intenção declarada do docente, sem
+segunda voz. A leitura delas é a do retorno do período, pelo acúmulo — quais o docente marcou
+ao longo de um semestre e quais nunca marcou em atividade nenhuma. Foi assim, aliás, que a
+pesquisa encontrou o silêncio sobre as dimensões 11 a 13: no planejamento, e não numa
+divergência entre o que foi planejado e o que a turma percebeu.
+
+Acrescentar perguntas ao formulário da turma para cobrir as sete restantes foi considerado e
+descartado. O formulário leva menos de um minuto, e isso não é conforto: é o que sustenta a
+taxa de resposta. Com formulário longo a turma abandona, e com poucas respostas o limite de
+três passa a bloquear a tela de confronto o tempo todo.
+
 ### Políticas de acesso
 
 | Tabela ou função | Anônimo | Docente autenticado |

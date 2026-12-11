@@ -1,4 +1,3 @@
-import { DIMENSOES } from '../../data/dimensoes'
 import type { IndiceDimensao } from '../../types/atividade'
 import type { Agregado, ConversaNaPratica } from '../../types/resposta'
 
@@ -70,12 +69,19 @@ export function ComparacaoConversa({ marcadasPeloDocente, agregado }: Props) {
         </p>
       )}
 
-      {/* As sete dimensões sem correspondência na pergunta do estudante não entram
-          neste confronto: não há com o que compará-las. Elas aparecem no retorno
-          do período, onde o acúmulo é a leitura. */}
-      <p className="mt-5 text-sm text-tinta-media">
-        As outras {DIMENSOES.length - 6} dimensões do registro não têm pergunta
-        correspondente no formulário da turma.
+      {/*
+        As demais dimensões não entram neste confronto, e a ausência é decisão e
+        não lacuna. As seis acima são assuntos, e dá para a turma relatar se
+        apareceram. As outras são disposições — autonomia, senso crítico,
+        responsabilidade —, e perguntar a um estudante se as desenvolveu seria
+        pedir que ele se autoavalie: a resposta diria mais sobre o que ele acha
+        que se espera dele do que sobre a aula. É a mesma razão pela qual o
+        formulário não pergunta se a aula foi boa.
+      */}
+      <p className="prosa mt-5 max-w-[60ch] text-sm text-tinta-media">
+        As demais dimensões que você marcou não aparecem aqui: não há como a turma relatar se
+        desenvolveu autonomia ou senso crítico sem se autoavaliar. O acúmulo delas está no
+        retorno do período.
       </p>
     </section>
   )
