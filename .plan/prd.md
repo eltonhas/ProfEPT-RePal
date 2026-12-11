@@ -115,7 +115,17 @@ O produto é o produto educacional de uma dissertação do ProfEPT, e cada requi
 - React Router com **hash routing**, exigido pela hospedagem em GitHub Pages, que não reescreve rotas de SPA.
 - Sem biblioteca de gráficos. As distribuições do retorno do período são barras em `div` com CSS.
 - Hospedagem em GitHub Pages, publicada por GitHub Actions.
-- Manifesto PWA e service worker, para instalação e uso offline do registro, como etapa final.
+- Manifesto PWA, para instalação em celular e em desktop, como etapa final. **Sem service
+  worker e sem uso offline**, por decisão de 11/12/2026. Duas razões. A primeira é que o
+  Chromium deixou de exigir service worker para instalar (versão 108 no Android, 112 no
+  desktop), de modo que ele não é mais o preço da instalação. A segunda é que o offline
+  cobriria só metade do caminho: a coleta com a turma não funciona sem rede de jeito nenhum,
+  porque o QR leva os estudantes a um endereço que os celulares deles precisam alcançar. Um
+  registro que não pode ser respondido naquele momento pode ser feito depois, da sala dos
+  professores. Em troca, o offline custaria uma fila local, uma tela de pendência e o
+  tratamento do envio que falha mais tarde — e um cache de aplicação traz o risco de servir
+  uma versão velha depois de uma publicação, que é o pior defeito possível num produto que
+  vai ser atualizado.
 - Arquivo separado para toda a lógica de acesso ao Supabase. O projeto não deve chamar o cliente do Supabase fora dessas funções.
 - Tratamento de estados de UI: vazio, carregando, sucesso, erro e aguardando respostas.
 - Compatibilidade com navegadores modernos, incluindo navegadores de celular, que é onde o formulário dos estudantes roda.

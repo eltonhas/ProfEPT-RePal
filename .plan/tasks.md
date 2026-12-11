@@ -496,10 +496,25 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
   texto divergem na primeira alteração, e o acervo passaria a descrever a prática com
   palavras que o docente nunca viu ao registrá-la.
 
-- [ ] **6.3 Configurar PWA**
+- [x] **6.3 Configurar PWA**
   Ver PRD § "Requisitos de Sistema".
   **Critério de aprovação:** o app é instalável em celular Android e em desktop, com nome e
   ícone próprios.
+  *Verificado em 11/12/2026, no que é verificável antes da publicação: o Chromium lê o
+  manifesto sem erro e devolve lista vazia de erros de instalabilidade; os três ícones são
+  servidos; nome, nome curto, `display` e `start_url` estão corretos.*
+
+  **A confirmação no Android foi passada para a tarefa 8.1.** O Android só oferece a
+  instalação em HTTPS, e o servidor de desenvolvimento serve em HTTP na rede local. Não é
+  defeito do manifesto: é consequência de a publicação ter ido para o fim do plano.
+
+  **Sem service worker.** O Chromium deixou de exigi-lo para instalar (108 no Android, 112 no
+  desktop), e o uso offline saiu do PRD na mesma data, com a justificativa registrada lá. Sem
+  cache de aplicação não há risco de servir uma versão velha depois de uma publicação.
+
+  Os três ícones saem do mesmo desenho do `favicon.svg`, para não existirem duas versões da
+  marca. O terceiro é `maskable`, com o desenho a 66% dentro da zona segura, que é o que o
+  Android recorta em círculo sem cortar a régua verde.
 
 ---
 
@@ -600,6 +615,9 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
   **Critério de aprovação:** um push na branch principal publica a nova versão; o caminho
   completo da tarefa 7.5 é refeito na URL pública — registro, três respostas de celulares
   diferentes, leitura do confronto e exportação —, em celular e fora da rede do campus.
+
+  Inclui também a instalação do app no celular Android, que ficou pendente da tarefa 6.3: o
+  Android só oferece instalar em HTTPS, e antes da publicação não havia HTTPS para testar.
 
   O teste é refeito aqui, e não só na 7.5, porque o caminho base e as Redirect URLs do
   Supabase mudam na passagem para a URL pública, e o QR passa a carregar o domínio real no
