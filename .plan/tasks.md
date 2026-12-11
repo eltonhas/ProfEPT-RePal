@@ -465,16 +465,36 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
 
 ## 6. Acervo
 
-- [ ] **6.1 Implementar `consultarAcervo`**
+- [x] **6.1 Implementar `consultarAcervo`**
   Ver PRD § "Requisitos Funcionais" (item 9) e § "Políticas de acesso".
   Deve usar a função `acervo` do banco.
   **Critério de aprovação:** o retorno não contém `docente_id` nem `id` da atividade,
   verificável na aba de rede; os três filtros funcionam isolados e combinados.
+  *Verificado em PostgreSQL 16 em 11/12/2026. A função devolve dezesseis colunas, listadas uma
+  a uma: componente, curso, laboratório, data, dez campos de configuração, dimensões e resumo
+  do roteiro. Nem `docente_id` nem `id` estão entre elas, e o recorte é da função, não da
+  consulta — não há como pedi-los. O docente 2 consulta e vê as práticas do docente 1. Os
+  filtros: laboratório sozinho devolveu 2 de 6; componente parcial ("leite") devolveu 1;
+  dimensão 1 devolveu 3; laboratório e dimensão combinados devolveram 2. O papel anônimo não
+  executa a função.*
 
-- [ ] **6.2 Construir a tela T7**
+- [x] **6.2 Construir a tela T7**
   Ver PRD § "Instruções Visuais" > "T7".
   **Critério de aprovação:** nenhum nome ou identificador de docente aparece em qualquer
   lugar da tela; o estado vazio instrui a ajustar os filtros.
+  *Verificado em 11/12/2026: o texto inteiro da tela foi varrido e não contém identificador
+  nem endereço de docente. O estado vazio diz para tirar um filtro ou buscar por parte do
+  nome do componente.*
+
+  **A configuração fica num `details` fechado.** São dez perguntas por prática, e abertas de
+  uma vez afogam a lista: quem chega ao acervo procura uma prática, e só depois quer saber
+  como foi conduzida.
+
+  **Os enunciados aparecem na primeira pessoa, como no registro**, e a moldura do `details`
+  diz "nas respostas de quem registrou". Sem ela, o "Elaborado por mim" pareceria ser do
+  leitor. Reescrever os enunciados em terceira pessoa foi descartado: duas versões do mesmo
+  texto divergem na primeira alteração, e o acervo passaria a descrever a prática com
+  palavras que o docente nunca viu ao registrá-la.
 
 - [ ] **6.3 Configurar PWA**
   Ver PRD § "Requisitos de Sistema".

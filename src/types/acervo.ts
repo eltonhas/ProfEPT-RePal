@@ -10,7 +10,6 @@ import type {
   RecorteDoTempo,
   ResultadoGarantido,
 } from './atividade'
-import type { ConversaNaPratica, DestinoDosResultados } from './resposta'
 
 /**
  * Uma atividade no acervo do campus. Não traz id nem docente: o acervo mostra
@@ -40,32 +39,4 @@ export type FiltrosAcervo = {
   laboratorio: string | null
   componente: string | null
   dimensao: IndiceDimensao | null
-}
-
-/** Uma barra da distribuição de um campo no período. T6. */
-export type FatiaDistribuicao = {
-  valor: string
-  rotulo: string
-  quantidade: number
-}
-
-export type RetornoPeriodo = {
-  inicio: string
-  fim: string
-  atividades: number
-  respostas: number
-  /** Distribuição das opções do docente, por campo de eixo. */
-  eixos: Record<string, FatiaDistribuicao[]>
-  dimensoes_marcadas: { indice: IndiceDimensao; rotulo: string; quantidade: number }[]
-  /**
-   * As que não foram marcadas nenhuma vez no período. Aparecem na lista sem
-   * marca que as distinga das demais: ver a regra 5 do PRD.
-   */
-  dimensoes_nunca_marcadas: { indice: IndiceDimensao; rotulo: string }[]
-  /** O que o docente registrou sobre a discussão, ao lado do que a turma relatou. */
-  discussao_prevista: FatiaDistribuicao[]
-  discussao_relatada: FatiaDistribuicao[]
-  conversa_relatada: Record<ConversaNaPratica | 'nenhuma', number>
-  destino_dos_resultados: Record<DestinoDosResultados, number>
-  abertas: string[]
 }
