@@ -89,6 +89,27 @@ npm run typecheck  # tsc --noEmit
 npm run lint       # ESLint
 ```
 
+### Testar no celular
+
+O QR e o link da turma são gerados a partir do endereço em que a página está aberta. Em
+`http://localhost:5173` o QR carrega `localhost`, que no celular significa o próprio
+celular: ele não abre. Não é defeito — em produção o endereço é o real e o QR o acompanha
+sozinho, sem configuração.
+
+Para testar em aparelho de verdade, suba o servidor acessível pela rede:
+
+```bash
+npm run dev -- --host
+```
+
+O Vite imprime um endereço `Network`, com o IP da máquina. **Abra o app no computador por
+esse endereço**, e não por `localhost`: daí em diante o QR carrega o IP e o celular abre.
+
+Duas coisas aparecem no caminho. O firewall pede autorização na primeira vez, para a rede
+privada. E o login por link mágico falha nesse endereço até ele ser cadastrado em
+**Authentication → URL Configuration → Redirect URLs**, no painel do Supabase, pela mesma
+razão: o retorno do link usa o endereço da página.
+
 ## Publicação
 
 O push na branch principal dispara o workflow do GitHub Actions, que roda o build e

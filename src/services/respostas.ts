@@ -1,5 +1,6 @@
 import { supabase } from '../lib/supabase'
 import type { AtividadePublica } from '../types/atividade'
+import type { NovaResposta } from '../types/resposta'
 import { codigoValido, normalizarCodigo } from '../utils/codigo'
 
 /**
@@ -29,4 +30,27 @@ export async function buscarAtividadePublica(codigo: string): Promise<AtividadeP
   // A função do banco devolve uma tabela, então o retorno vem como lista.
   const linha = Array.isArray(data) ? data[0] : data
   return (linha as AtividadePublica | undefined) ?? null
+}
+
+/**
+ * Grava a resposta do estudante. Devolve false em qualquer recusa, inclusive na
+ * da política do banco quando a coleta já foi encerrada entre o carregamento da
+ * tela e o envio.
+ *
+ * Nada aqui identifica quem respondeu: a tabela não tem campo para isso, e o
+ * papel anônimo com que esta chamada é feita não tem permissão de leitura em
+ * lugar nenhum.
+ */
+export async function enviarResposta(
+  atividadeId: string,
+  resposta: NovaResposta,
+): Promise<boolean> {
+  if (!atividadeId) return false
+
+  const { error } = await supabase
+    .from('respostas')
+    .insert({ ...resposta, atividade_id: atividadeId })
+
+  if (error) console.error('[RePAL] falha ao enviar a resposta:', error)
+  return !error
 }

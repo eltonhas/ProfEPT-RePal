@@ -294,22 +294,32 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
   no banco na tarefa 1.9. A conferência na aba de rede fica para a tarefa 3.3, quando a tela
   do estudante existir e fizer a chamada de verdade.*
 
-- [ ] **3.3 Construir a tela T4, pública**
+- [x] **3.3 Construir a tela T4, pública**
   Ver PRD § "Requisitos Funcionais" (item 4) e § "Instruções Visuais" > "T4".
   **Critério de aprovação:** a tela abre sem sessão; exibe as cinco perguntas; o botão de
   enviar só habilita com as quatro primeiras respondidas; não há barra de navegação nem
   qualquer link para outras telas.
+  *Verificado em 11/12/2026 a 390px, em 19 asserções: zero elementos `a` e zero `nav` na
+  página; o botão habilita só com as quatro fechadas respondidas; "não apareceu nenhuma
+  delas" apaga as outras marcações e qualquer outra apaga ela. O rodapé repete o texto
+  institucional sem usar o componente `Assinatura`, de propósito: quando a seção "De onde
+  vem isto" existir, o link entra lá e não pode aparecer aqui.*
 
-- [ ] **3.4 Implementar `enviarResposta` e a marca no `localStorage`**
+- [x] **3.4 Implementar `enviarResposta` e a marca no `localStorage`**
   Ver PRD § "Requisitos Funcionais" (item 4) e § "Fluxo de execução" (resposta).
   **Critério de aprovação:** o envio grava a resposta; recarregar a página no mesmo aparelho
   exibe o aviso de que já respondeu, com opção de responder de novo; a tabela `respostas` não
   recebe nenhum dado de identificação.
+  *Verificado inspecionando o que sai do aparelho: `atividade_id`, as cinco respostas, e nada
+  mais. A marca local guarda só o id da atividade, sob a chave `repal:respondida:<id>`, e é
+  dissuasória — impedir de verdade exigiria identificar o aparelho ou a pessoa, que é o que o
+  produto não faz. Falha ao ler ou gravar a marca não impede responder.*
 
-- [ ] **3.5 Tratar código inválido, inexistente e coleta encerrada**
+- [x] **3.5 Tratar código inválido, inexistente e coleta encerrada**
   Ver PRD § "Tratamento de falhas".
   **Critério de aprovação:** os três casos produzem o mesmo estado de não encontrado, com a
   mesma mensagem, sem distinguir a causa.
+  *Verificado comparando o texto renderizado nos três casos: idêntico, caractere a caractere.*
 
 ---
 
