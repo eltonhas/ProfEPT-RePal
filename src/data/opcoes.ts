@@ -82,5 +82,5 @@ export const Q5_PERGUNTA =
  * confronto da tela T5 perde sentido. Ver PRD, requisito funcional 4.
  */
 export const GARANTIA_DE_ANONIMATO =
-  'Suas respostas são anônimas. O professor não vê respostas individuais — só o ' +
-  'conjunto da turma, e apenas a partir de três respostas.'
+  'Suas respostas são anônimas. O professor vê só o conjunto da turma, nunca uma ' +
+  'resposta individual.'

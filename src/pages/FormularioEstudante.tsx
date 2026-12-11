@@ -233,7 +233,7 @@ function Perguntas({
           aoMudar={(v) => setResp({ ...resp, q2: v })}
         />
         <CampoMultiplo
-          rotulo="Além do procedimento em si, apareceu conversa sobre alguma destas coisas?"
+          rotulo="Além do procedimento em si, vocês chegaram a falar sobre alguma destas coisas?"
           ajuda="Pode marcar mais de uma."
           opcoes={OPCOES_Q3}
           valores={resp.q3}
