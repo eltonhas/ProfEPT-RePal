@@ -402,16 +402,36 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
 
 ## 5. Retorno do período e exportação
 
-- [ ] **5.1 Implementar `obterRetornoPeriodo`**
+- [x] **5.1 Implementar `obterRetornoPeriodo`**
   Ver PRD § "Requisitos Funcionais" (item 7) e § "Arquitetura de dados".
   **Critério de aprovação:** o retorno traz as distribuições por eixo, as dimensões marcadas
   com contagem, as dimensões nunca marcadas e a comparação entre discussão prevista e
   relatada, para o período informado.
+  *Verificado em PostgreSQL 16 em 11/12/2026, com seis atividades: quatro do docente no
+  período, uma de outro docente e uma fora do período. O retorno contou as quatro, deixou de
+  fora a de outro docente e a de março, e listou como ausentes as nove dimensões que nenhuma
+  delas marcou — a 6, que só o outro docente marcou, entre elas. A atividade com duas
+  respostas entrou nas distribuições por eixo e ficou fora das respostas abertas e da
+  comparação de discussão, que contaram só as duas atividades acima do limite. Recusas: o
+  papel anônimo não executa a função, sessão ausente devolve "sem permissao" e período
+  invertido devolve "periodo invalido".*
 
-- [ ] **5.2 Construir o componente de barra de distribuição**
+  **Correção de segurança junto.** A política `respostas_select_das_proprias` deixava o
+  docente ler as linhas de respostas das próprias atividades. A regra das três respostas vive
+  dentro das funções de agregação, então a política a contornava: com o próprio token, o
+  docente pediria as linhas de uma atividade com uma única resposta e a leria inteira pela
+  API. A política e o grant foram removidos; a tabela `respostas` agora só aceita inserção, e
+  `select count(*) from respostas` com o papel autenticado devolve "permission denied".
+
+- [x] **5.2 Construir o componente de barra de distribuição**
   Ver PRD § "Requisitos de Sistema" (sem biblioteca de gráficos).
   **Critério de aprovação:** a barra é `div` com largura percentual, exibe rótulo e número
   absoluto, e nenhuma biblioteca de gráficos foi adicionada ao `package.json`.
+  *Verificado: `BarraDistribuicao` é uma div de trilho com uma div de largura percentual
+  dentro, o número aparece como "5 de 7" e as dependências seguem seis, sem nenhuma de
+  gráficos. O número vai em absoluto e nunca em percentual: com sete atividades, "43%" dá à
+  conta uma aparência de medida que ela não sustenta. A barra fica fora da leitura de tela,
+  porque repete o que o número já diz.*
 
 - [ ] **5.3 Construir a tela T6**
   Ver PRD § "Instruções Visuais" > "T6".

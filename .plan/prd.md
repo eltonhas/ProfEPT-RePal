@@ -235,9 +235,10 @@ três passa a bloquear a tela de confronto o tempo todo.
 | Tabela ou função | Anônimo | Docente autenticado |
 |---|---|---|
 | `atividades` | nenhum acesso | leitura, inserção e atualização apenas das próprias, por `auth.uid() = docente_id` |
-| `respostas` | **apenas inserção**, e só quando a coleta está aberta | leitura apenas das respostas das próprias atividades, por subconsulta |
+| `respostas` | **apenas inserção**, e só quando a coleta está aberta | **nenhuma leitura da tabela**: as respostas saem agregadas, por função |
 | `atividade_publica(codigo)` | executa | executa |
 | `respostas_agregadas(atividade_id)` | nenhum acesso | executa, apenas para as próprias atividades |
+| `retorno_periodo(inicio, fim)` | nenhum acesso | executa, só para as próprias atividades |
 | `acervo(filtros)` | nenhum acesso | executa |
 
 Decisões que estas políticas materializam:
@@ -246,6 +247,9 @@ Decisões que estas políticas materializam:
 - O estudante **não tem leitura na tabela `respostas`**. Só inserção. É isso que impede um estudante de ver o que os colegas responderam.
 - A função `acervo` não devolve `docente_id` nem `id`, de modo que a prática fica disponível e quem a conduziu não fica exposto.
 - A função `respostas_agregadas` aplica a regra do mínimo de três respostas e verifica a titularidade da atividade antes de devolver qualquer dado.
+- **O docente também não tem leitura na tabela `respostas`.** Houve, até 11/12/2026, uma política que lhe dava select nas respostas das próprias atividades. Ela deixava a regra das três respostas valendo apenas para quem entrava pela tela: com o próprio token, o docente pediria as linhas de uma atividade com uma única resposta e a leria inteira pela API. A tela do estudante promete o contrário, e a promessa precisa valer onde o dado está. A política e o grant foram removidos; nada no aplicativo lia a tabela direto.
+- **O retorno do período separa dois denominadores.** O que vem do registro do docente — distribuições por eixo, dimensões marcadas e nunca marcadas — considera todas as atividades do período. O que vem da turma — discussão relatada e respostas abertas — considera apenas as atividades com três respostas ou mais. Juntar os dois reabriria a regra pela porta de trás: bastaria subtrair o que as telas de atividade já mostram para isolar o resto, e com uma única atividade abaixo do limite esse resto é a resposta que a regra esconde. A tela informa quantas atividades entraram e quantas aguardam.
+- **A régua da discussão relatada é metade ou mais da turma.** Uma atividade conta como relatada quando metade ou mais das respostas marcou que compararam os resultados e discutiram. A opção mais marcada empataria com facilidade em atividades de três respostas, e uma única marcação mediria se o assunto apareceu, não se alcançou a turma.
 
 ### Arquitetura de dados
 
