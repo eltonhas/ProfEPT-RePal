@@ -349,16 +349,40 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
   suas três respostas. O acervo mostra a prática do outro docente sem `id` e sem
   `docente_id`, de modo que não há como descobrir qual identificador usar.*
 
-- [ ] **4.3 Construir a tela T5, com a comparação lado a lado**
+- [x] **4.3 Construir a tela T5, com a comparação lado a lado**
   Ver PRD § "Instruções Visuais" > "T5".
   **Critério de aprovação:** as duas colunas aparecem alinhadas por tema; abaixo de três
   respostas a tela mostra apenas a mensagem de espera; as respostas abertas aparecem em ordem
   aleatória.
+  *Verificado em 11/12/2026, em 17 asserções. Com zero e com duas respostas, nenhuma palavra
+  do conteúdo chega à tela — conferido procurando termos do registro e das respostas no texto
+  renderizado. A ordem aleatória das respostas abertas vem do banco, e não da interface.*
 
-- [ ] **4.4 Confirmar a ausência de juízo na tela T5**
+  **Os quatro temas do confronto**, que foi a decisão de projeto desta tarefa:
+  o roteiro do docente contra quem a turma diz que decidiu; a discussão coletiva registrada
+  contra o que a turma diz ter feito com os resultados; as dimensões formativas marcadas
+  contra a conversa que a turma relata; e o tratamento do desvio contra o que a turma relata.
+  Os demais campos do registro não entram: sem pergunta correspondente, a coluna da turma
+  ficaria vazia e pareceria que ninguém respondeu.
+
+  A correspondência do terceiro tema vive em `ComparacaoConversa.tsx`: as quatro opções da
+  pergunta 3 cobrem seis das treze dimensões, e a opção "quem faz esse trabalho e em que
+  condições" reúne as três que o corpus da pesquisa praticamente não registra.
+
+- [x] **4.4 Confirmar a ausência de juízo na tela T5**
   Ver PRD § "Regras que não podem ser violadas" (regra 1).
   **Critério de aprovação:** inspeção da tela não encontra cor de alerta, ícone de atenção,
   rótulo de divergência, percentual de acerto, nota, índice nem semáforo.
+  *Auditada por inspeção automatizada do documento renderizado, em 11/12/2026, em dez
+  verificações: nenhuma das dezenove palavras de juízo procuradas; nenhum `%`; nenhuma nota,
+  pontuação, índice ou ranking; nenhum `progressbar`, `progress` ou `meter`; nenhum ícone e
+  nenhum símbolo de seta ou atenção; e, na região do confronto, apenas três cores em uso —
+  tinta, tinta média e traço —, sem vermelho e sem verde.*
+
+  *A auditoria encontrou uma assimetria real e já corrigida: a coluna da turma herdava corpo
+  16px enquanto a do docente usava 17px. Diferença pequena, mas num confronto em que os dois
+  lados precisam ter o mesmo peso visual, dar a um deles tipo maior já é uma forma de dizer
+  qual vale mais.*
 
 - [ ] **4.5 Implementar `encerrarColeta`**
   Ver PRD § "Requisitos Funcionais" (item 10).

@@ -6,16 +6,22 @@ import { BotaoLink } from '../components/ui/BotaoLink'
 import { Carregando } from '../components/ui/Carregando'
 import { Assinatura } from '../components/dominio/Assinatura'
 import { Cabecalho } from '../components/dominio/Cabecalho'
+import { ComparacaoConversa } from '../components/dominio/ComparacaoConversa'
+import { ComparacaoLinha } from '../components/dominio/ComparacaoLinha'
 import { TaxaResposta } from '../components/dominio/TaxaResposta'
+import { rotuloDoEixo } from '../data/eixos'
+import { Q1_DECISAO, Q2_RESULTADOS, Q4_DESVIO } from '../data/opcoes'
 import { contarRespostas, excluirAtividade, obterAtividade } from '../services/atividades'
+import { obterAgregado } from '../services/respostas'
 import { sair } from '../services/auth'
 import type { Atividade } from '../types/atividade'
+import type { Agregado, RetornoDoAgregado } from '../types/resposta'
 import { dataPorExtenso } from '../utils/formato'
 
 type Estado =
   | { fase: 'carregando' }
   | { fase: 'nao_encontrada' }
-  | { fase: 'pronta'; atividade: Atividade; respostas: number }
+  | { fase: 'pronta'; atividade: Atividade; respostas: number; agregado: RetornoDoAgregado | null }
 
 export function RespostasAtividade() {
   const { id = '' } = useParams()
@@ -28,10 +34,16 @@ export function RespostasAtividade() {
   useEffect(() => {
     let ativo = true
 
-    void Promise.all([obterAtividade(id), contarRespostas(id)]).then(([atividade, respostas]) => {
-      if (!ativo) return
-      setEstado(atividade ? { fase: 'pronta', atividade, respostas } : { fase: 'nao_encontrada' })
-    })
+    void Promise.all([obterAtividade(id), contarRespostas(id), obterAgregado(id)]).then(
+      ([atividade, respostas, agregado]) => {
+        if (!ativo) return
+        setEstado(
+          atividade
+            ? { fase: 'pronta', atividade, respostas, agregado }
+            : { fase: 'nao_encontrada' },
+        )
+      },
+    )
 
     return () => {
       ativo = false
@@ -77,11 +89,8 @@ export function RespostasAtividade() {
               </p>
             </header>
 
-            <div className="mt-8 border-t border-traco pt-8">
-              <Aviso>
-                A comparação entre o que você registrou e o que a turma relatou ainda não foi
-                construída. Ver bloco 4 do <code>tasks.md</code>.
-              </Aviso>
+            <div className="mt-9">
+              <Confronto atividade={estado.atividade} agregado={estado.agregado} />
             </div>
 
             <section className="mt-10 border-t border-traco pt-7">
@@ -170,5 +179,110 @@ function ConfirmarExclusao({
         </Botao>
       </div>
     </div>
+  )
+}
+
+const MINIMO = 3
+
+function Confronto({
+  atividade,
+  agregado,
+}: {
+  atividade: Atividade
+  agregado: RetornoDoAgregado | null
+}) {
+  if (agregado === null) {
+    return (
+      <Aviso tom="alerta" titulo="As respostas não foram carregadas">
+        Pode ser a conexão. Recarregue a página para tentar de novo.
+      </Aviso>
+    )
+  }
+
+  /*
+    Abaixo de três respostas a tela não exibe dado nenhum, nem parcial. Quem
+    corta é o banco, que devolve só o total: a tela não tem o que esconder
+    porque nunca recebeu. Ver PRD, requisito 6.
+  */
+  if (!agregado.liberado) {
+    return (
+      <Aviso titulo="Aguardando mais respostas">
+        <p>
+          {agregado.total === 0
+            ? 'Nenhuma resposta chegou ainda.'
+            : agregado.total === 1
+              ? 'Uma resposta chegou.'
+              : `${agregado.total} respostas chegaram.`}{' '}
+          A turma precisa de {MINIMO} para que o conjunto apareça aqui. Com menos que isso,
+          uma resposta poderia ser isolada das outras.
+        </p>
+      </Aviso>
+    )
+  }
+
+  return (
+    <>
+      <h2 className="text-lg font-semibold tracking-tight">O registro e o relato, lado a lado</h2>
+
+      <div className="mt-5">
+        <ComparacaoLinha
+          tema="Quem decidiu como fazer"
+          registrei={`Roteiro: ${rotuloDoEixo('e4_roteiro', atividade.e4_roteiro).toLowerCase()}`}
+          relatou={contagens(Q1_DECISAO, agregado.q1)}
+        />
+        <ComparacaoLinha
+          tema="O que a turma fez com os resultados"
+          registrei={`Discussão coletiva dos resultados: ${rotuloDoEixo('e5_discussao', atividade.e5_discussao).toLowerCase()}`}
+          relatou={contagens(Q2_RESULTADOS, agregado.q2)}
+        />
+        <ComparacaoConversa
+          marcadasPeloDocente={atividade.dimensoes}
+          agregado={agregado}
+        />
+        <ComparacaoLinha
+          tema="O resultado fora do esperado"
+          registrei={
+            atividade.e5_desvio
+              ? `Houve desvio. Tratamento: ${rotuloDoEixo('e5_tratamento', atividade.e5_tratamento).toLowerCase()}`
+              : 'Não houve resultado fora do esperado'
+          }
+          relatou={contagens(Q4_DESVIO, agregado.q4)}
+        />
+      </div>
+
+      <RespostasAbertas textos={agregado.abertas} />
+    </>
+  )
+}
+
+/** Todas as opções da pergunta, com a contagem de cada uma, inclusive as zeradas. */
+function contagens<T extends string>(
+  opcoes: readonly { valor: T; rotulo: string }[],
+  contadas: Partial<Record<T, number>>,
+): { rotulo: string; quantidade: number }[] {
+  return opcoes.map((o) => ({ rotulo: o.rotulo, quantidade: contadas[o.valor] ?? 0 }))
+}
+
+/*
+  A ordem vem embaralhada do banco, e não daqui: assim nem a sequência de
+  chegada fica insinuada, que é por onde alguém poderia tentar adivinhar quem
+  respondeu o quê.
+*/
+function RespostasAbertas({ textos }: { textos: Agregado['abertas'] }) {
+  if (textos.length === 0) return null
+
+  return (
+    <section className="border-t border-traco py-7">
+      <h3 className="text-base font-medium">
+        Para que serviu esta prática, nas palavras da turma
+      </h3>
+      <ul className="mt-4 flex flex-col gap-4">
+        {textos.map((texto, i) => (
+          <li key={i} className="prosa border-l-2 border-traco pl-4 text-base">
+            {texto}
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }

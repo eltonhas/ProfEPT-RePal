@@ -208,3 +208,21 @@ export const EIXOS: readonly Eixo[] = [
     ],
   },
 ] as const
+
+/**
+ * O rótulo que o docente viu na tela quando escolheu aquele valor. A tela de
+ * confronto precisa mostrar a escolha com as mesmas palavras do formulário: se
+ * mostrasse outra formulação, o docente leria como se tivesse respondido
+ * outra coisa.
+ */
+export function rotuloDoEixo(campo: CampoDeOpcao, valor: string | null): string {
+  if (valor === null) return '—'
+  for (const eixo of EIXOS) {
+    for (const c of eixo.campos) {
+      if (c.tipo === 'opcao' && c.campo === campo) {
+        return c.opcoes.find((o) => o.valor === valor)?.rotulo ?? valor
+      }
+    }
+  }
+  return valor
+}

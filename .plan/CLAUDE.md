@@ -146,6 +146,7 @@ repal/
     │       ├── LinhaAtividade.tsx   # Uma atividade na lista do docente
     │       ├── LinhaAcervo.tsx      # Uma atividade no acervo
     │       ├── ComparacaoLinha.tsx  # Uma linha do confronto lado a lado
+    │       ├── ComparacaoConversa.tsx # As dimensões contra a conversa relatada
     │       ├── ListaAbertas.tsx     # Respostas abertas, em ordem aleatória
     │       ├── ListaDimensoes.tsx   # Dimensões marcadas e nunca marcadas
     │       ├── TaxaResposta.tsx
