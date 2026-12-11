@@ -142,3 +142,27 @@ export async function excluirAtividade(id: string): Promise<boolean> {
   if (error) console.error('[RePAL] falha ao excluir a atividade:', error)
   return !error
 }
+
+/**
+ * Encerra a coleta. A partir daqui o link da turma deixa de aceitar resposta, e
+ * quem o abrir vê a mesma tela de quem digitou um código inexistente.
+ *
+ * Quem recusa de fato é o banco: a política de inserção anônima exige
+ * `respostas_abertas`, de modo que nem um cliente adulterado grava depois do
+ * encerramento. Esta função só vira a chave.
+ *
+ * Não há volta por aqui, de propósito: reabrir a coleta depois de o docente ter
+ * visto as respostas permitiria convidar mais gente a responder sabendo o que
+ * já veio.
+ */
+export async function encerrarColeta(atividadeId: string): Promise<boolean> {
+  if (!atividadeId) return false
+
+  const { error } = await supabase
+    .from('atividades')
+    .update({ respostas_abertas: false })
+    .eq('id', atividadeId)
+
+  if (error) console.error('[RePAL] falha ao encerrar a coleta:', error)
+  return !error
+}

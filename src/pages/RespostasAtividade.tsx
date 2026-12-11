@@ -11,7 +11,12 @@ import { ComparacaoLinha } from '../components/dominio/ComparacaoLinha'
 import { TaxaResposta } from '../components/dominio/TaxaResposta'
 import { rotuloDoEixo } from '../data/eixos'
 import { Q1_DECISAO, Q2_RESULTADOS, Q4_DESVIO } from '../data/opcoes'
-import { contarRespostas, excluirAtividade, obterAtividade } from '../services/atividades'
+import {
+  contarRespostas,
+  encerrarColeta,
+  excluirAtividade,
+  obterAtividade,
+} from '../services/atividades'
 import { obterAgregado } from '../services/respostas'
 import { sair } from '../services/auth'
 import type { Atividade } from '../types/atividade'
@@ -28,6 +33,7 @@ export function RespostasAtividade() {
   const navegar = useNavigate()
   const [estado, setEstado] = useState<Estado>({ fase: 'carregando' })
   const [confirmando, setConfirmando] = useState(false)
+  const [encerrando, setEncerrando] = useState(false)
   const [excluindo, setExcluindo] = useState(false)
   const [falhaAoExcluir, setFalhaAoExcluir] = useState(false)
 
@@ -49,6 +55,18 @@ export function RespostasAtividade() {
       ativo = false
     }
   }, [id])
+
+  async function encerrar() {
+    if (estado.fase !== 'pronta') return
+    setEncerrando(true)
+    const fechou = await encerrarColeta(id)
+    setEncerrando(false)
+    if (!fechou) return
+    setEstado({
+      ...estado,
+      atividade: { ...estado.atividade, respostas_abertas: false },
+    })
+  }
 
   async function excluir() {
     setExcluindo(true)
@@ -105,6 +123,15 @@ export function RespostasAtividade() {
                 <BotaoLink variante="secundario" para={`/atividade/${id}/editar`}>
                   Editar
                 </BotaoLink>
+                {estado.atividade.respostas_abertas && !confirmando && (
+                  <Botao
+                    variante="secundario"
+                    onClick={() => void encerrar()}
+                    disabled={encerrando}
+                  >
+                    {encerrando ? 'Encerrando' : 'Encerrar a coleta'}
+                  </Botao>
+                )}
                 {!confirmando && (
                   <Botao variante="secundario" onClick={() => setConfirmando(true)}>
                     Excluir

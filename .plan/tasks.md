@@ -384,10 +384,19 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
   lados precisam ter o mesmo peso visual, dar a um deles tipo maior já é uma forma de dizer
   qual vale mais.*
 
-- [ ] **4.5 Implementar `encerrarColeta`**
+- [x] **4.5 Implementar `encerrarColeta`**
   Ver PRD § "Requisitos Funcionais" (item 10).
   **Critério de aprovação:** após encerrar, uma tentativa de inserção direta no banco com o
   token anônimo é recusada pela política, e não apenas pela interface.
+  *Verificado em PostgreSQL 16 em 11/12/2026, com o ciclo inteiro. Com a coleta aberta, o
+  papel anônimo encontra a atividade pelo código e grava. Depois de encerrada: a busca pelo
+  código devolve zero linhas, como um código inexistente; a inserção direta, com o id que já
+  estava em mãos, é recusada com "new row violates row-level security policy"; e a tentativa
+  de reabrir a coleta é recusada com "permission denied for table atividades". A tela
+  acompanha — o botão de encerrar e o link da turma somem, e editar e excluir permanecem.*
+
+  **Encerrar não tem volta, de propósito.** Reabrir a coleta depois de o docente ter visto as
+  respostas permitiria convidar mais gente a responder já sabendo o que veio.
 
 ---
 
@@ -488,6 +497,24 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
   descritivos, dizendo o que o eixo observa e não o que seria bom observar.
 
 ## 7. Validação final
+
+- [ ] **7.0 Resolver os avisos do editor sobre classes do Tailwind**
+  Levantado em 11/12/2026, a partir de aviso do Tailwind IntelliSense no VS Code. Fica para
+  depois das telas: mexer nisso antes seria reescrever o que ainda vai mudar.
+
+  Hoje o projeto tem 16 classes com valor entre colchetes. O editor sugere a forma canônica —
+  `max-w-[560px]` viraria `max-w-140` —, e seguir a sugestão ao pé da letra piora a leitura:
+  ninguém lê "140" como 560 pixels, e as duas larguras de coluna vêm do PRD, que fala em
+  900px nas telas do docente e 560px no formulário do estudante. Trocar por um número da
+  escala corta esse vínculo.
+
+  Proposta a avaliar na hora: nomear as duas larguras como tokens em `index.css`
+  (`--container-docente: 900px`, `--container-estudante: 560px`), usar `max-w-docente` e
+  `max-w-estudante`, e manter em colchetes só o que não tem equivalente na escala — as
+  medidas em `ch`, que existem para limitar a linha de texto em caracteres e não em pixels.
+
+  **Critério de aprovação:** nenhum aviso do Tailwind IntelliSense aberto no projeto, ou cada
+  aviso remanescente com o motivo anotado de por que a forma arbitrária é a melhor ali.
 
 - [ ] **7.1 Revisar todos os Critérios de Aceitação do PRD**
   Ver PRD § "Critérios de Aceitação".
