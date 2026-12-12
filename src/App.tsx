@@ -9,6 +9,7 @@ import { RespostasAtividade } from './pages/RespostasAtividade'
 import { EditarAtividade } from './pages/EditarAtividade'
 import { RetornoPeriodo } from './pages/RetornoPeriodo'
 import { Acervo } from './pages/Acervo'
+import { DeOndeVemIsto } from './pages/DeOndeVemIsto'
 import { NaoEncontrada } from './pages/NaoEncontrada'
 
 // Hash routing é exigido pela hospedagem em GitHub Pages, que não reescreve
@@ -21,6 +22,8 @@ export function App() {
           {/* Públicas: a entrada traz o acesso do docente, e /r/:codigo é a do estudante. */}
           <Route path="/" element={<Entrada />} />
           <Route path="/r/:codigo" element={<FormularioEstudante />} />
+          {/* Pública também: quem avalia se adota precisa ler antes de ter conta. */}
+          <Route path="/de-onde-vem-isto" element={<DeOndeVemIsto />} />
 
           <Route path="/atividade/nova" element={<Protegido><NovaAtividade /></Protegido>} />
           <Route path="/atividade/:id/link" element={<Protegido><LinkEstudantes /></Protegido>} />

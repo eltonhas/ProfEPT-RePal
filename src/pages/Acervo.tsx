@@ -3,6 +3,7 @@ import { Aviso } from '../components/ui/Aviso'
 import { Botao } from '../components/ui/Botao'
 import { CampoSelecao } from '../components/ui/CampoSelecao'
 import { CampoTexto } from '../components/ui/CampoTexto'
+import { Sanfona } from '../components/ui/Sanfona'
 import { Carregando } from '../components/ui/Carregando'
 import { Assinatura } from '../components/dominio/Assinatura'
 import { Cabecalho } from '../components/dominio/Cabecalho'
@@ -131,10 +132,9 @@ export function Acervo() {
 /*
   Um cartão do acervo.
 
-  A configuração inteira fica dentro de um <details>, fechado. São dez perguntas
+  A configuração inteira fica dentro de uma sanfona, fechada. São dez perguntas
   por prática, e abertas de uma vez elas afogam a lista: quem chega ao acervo
-  está procurando uma prática, e só depois quer saber como ela foi conduzida. O
-  <details> é nativo, abre sem script e aparece na busca da página.
+  está procurando uma prática, e só depois quer saber como ela foi conduzida.
 
   As perguntas aparecem como estão no formulário de registro, na primeira pessoa
   — "Como você atuou", "Elaborado por mim". Aqui quem lê é outra pessoa, e sem
@@ -166,19 +166,18 @@ function Pratica({ item }: { item: ItemAcervo }) {
         </p>
       )}
 
-      <details className="mt-4">
-        <summary className="cursor-pointer text-sm text-tinta-media">
-          Como a prática foi conduzida, nas respostas de quem registrou
-        </summary>
-        <dl className="mt-3 space-y-2 border-l-2 border-traco pl-4 text-sm">
-          {configuracaoLegivel(item).map((c) => (
-            <div key={c.pergunta}>
-              <dt className="text-tinta-media">{c.pergunta}</dt>
-              <dd>{c.resposta}</dd>
-            </div>
-          ))}
-        </dl>
-      </details>
+      <div className="mt-4">
+        <Sanfona titulo="Como a prática foi conduzida, nas respostas de quem registrou" tamanho="pequeno">
+          <dl className="space-y-2 border-l-2 border-traco pl-4 text-sm">
+            {configuracaoLegivel(item).map((c) => (
+              <div key={c.pergunta}>
+                <dt className="text-tinta-media">{c.pergunta}</dt>
+                <dd>{c.resposta}</dd>
+              </div>
+            ))}
+          </dl>
+        </Sanfona>
+      </div>
     </article>
   )
 }

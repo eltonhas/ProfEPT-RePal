@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 /*
   As duas linhas institucionais, exportadas à parte.
 
@@ -10,13 +12,24 @@ export const TEXTO_INSTITUCIONAL = [
   'Produto educacional do Mestrado Profissional em Educação Profissional e Tecnológica',
 ] as const
 
-/** Assinatura institucional. Repete o gesto da marca: a régua de margem. */
+/**
+ * Assinatura institucional. Repete o gesto da marca: a régua de margem.
+ *
+ * É daqui, e só daqui, que se chega à seção "De onde vem isto". Fora da
+ * navegação do topo de propósito: quem quer entender desce até o rodapé; quem
+ * quer registrar não tropeça nela.
+ */
 export function Assinatura() {
   return (
     <footer className="mt-16 border-l-2 border-margem pl-3 text-xs text-tinta-media">
       {TEXTO_INSTITUCIONAL.map((linha) => (
         <p key={linha}>{linha}</p>
       ))}
+      <p className="mt-1.5">
+        <Link to="/de-onde-vem-isto" className="underline underline-offset-4 hover:text-tinta">
+          De onde vem isto
+        </Link>
+      </p>
     </footer>
   )
 }

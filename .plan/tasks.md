@@ -529,7 +529,7 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
 > pelo registro, e não pelo texto, e nenhuma tela do fluxo de registro explica o que seria
 > uma boa prática.
 
-- [ ] **6A.1 Escrever o texto da seção**
+- [x] **6A.1 Escrever o texto da seção**
   Ver PRD § "De onde vem isto" e § "Instruções Visuais" > "T8".
   Conteúdo: o que o aplicativo registra e o que ele não faz; o que cada um dos cinco eixos
   observa e por que foi escolhido; de onde vêm as treze dimensões; por que não há nota; por
@@ -537,11 +537,58 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
   **Critério de aprovação:** o texto é compreensível por um docente de outro campus que nunca
   leu a dissertação; não traz citação de autor nem referência bibliográfica no corpo; em
   nenhum ponto diz qual resposta do registro seria a melhor.
+  *Escrito e revisado com o pesquisador em 12/12/2026. Sete seções, 1.147 palavras, em
+  `src/data/deOndeVemIsto.ts`. Nenhum nome de autor e nenhuma referência no corpo.*
 
-- [ ] **6A.2 Construir a tela T8 e o acesso pelo rodapé**
+  **O recorte.** Seções curtas e independentes, com títulos que são as perguntas que as
+  pessoas fazem, porque dois leitores chegam ali: o docente que bateu numa dúvida durante o
+  uso e quer uma resposta, e o docente de outro campus que lê do começo ao fim. A ordem segue
+  o caminho do próprio aplicativo — registrar, a turma responder, ler —, com as perguntas de
+  "por quê" depois das de "o quê". Selo e exclusão ficaram numa seção só: são a mesma
+  pergunta vista de fora, o que ainda posso mudar depois.
+
+  **Como a regra foi segurada nos eixos.** Cada eixo é descrito pelo que observa e pelo que
+  aparece no retorno do período, nunca por um adjetivo sobre as opções. "Por que foi
+  escolhido", que o PRD pede, escorrega com facilidade para "porque uma boa prática faz
+  assim". Um deslize foi corrigido na revisão: o eixo da temporalidade dizia "você vê quantas
+  vezes o recorte veio do relógio", e citar só o relógio insinua qual recorte seria o
+  problemático; passou a citar os dois.
+
+  **A privacidade entrou como seção**, embora o PRD a previsse apenas na documentação do
+  apêndice: o docente que mostra o QR vai ser perguntado pela turma, e o apêndice a turma não
+  lê.
+
+  **A seção da origem conta o que a pesquisa perguntou, não o que ela respondeu.** Vale como
+  cautela e vale como estratégia: quem recebe a conclusão pronta numa tela não tem motivo
+  para procurar a dissertação, e a seção existe para dar esse motivo. Traz o título, o
+  programa, a instituição, a pergunta de pesquisa em linguagem corrente e os temas que o
+  trabalho discute. O endereço no repositório é uma constante vazia; enquanto estiver vazia,
+  a tela não mostra linha nenhuma sobre onde encontrar o trabalho.
+
+- [x] **6A.2 Construir a tela T8 e o acesso pelo rodapé**
   **Critério de aprovação:** a seção é alcançável pela assinatura do rodapé em qualquer tela
   do docente e não aparece na navegação do topo; abre sem sessão, pela rota pública; a tela do
   estudante (T4) não tem link para ela; nenhuma tela do fluxo de registro ganhou link para ela.
+  *Verificado em 12/12/2026, por varredura de rotas. Entrada, acervo, retorno do período e
+  respostas da atividade: um link no rodapé, nenhum no cabeçalho. Formulário do estudante:
+  nenhum link, em lugar nenhum da página. Sem sessão, `/de-onde-vem-isto` abre normalmente e
+  `/acervo` cai na tela de acesso — a rota pública é pública e a protegida continua
+  protegida.*
+
+  **O link entrou no componente `Assinatura`.** A tela do estudante repete o texto
+  institucional em vez de usar o componente, decisão tomada quando a assinatura foi escrita,
+  justamente para que este link não pudesse chegar lá por descuido. Qualquer tela nova que
+  use `Assinatura` ganha o link; a T4 continua de fora por construção, e não por lembrança.
+
+  **Cabeçalho só com a marca.** A navegação normal leva a telas protegidas, e quem chega sem
+  sessão não tem o que fazer com ela.
+
+  **Sanfona em vez de texto corrido**, a pedido do pesquisador. É `details` nativo: funciona
+  pelo teclado sem código, continua abrindo com o JavaScript desligado, e o Ctrl+F do
+  navegador encontra o texto fechado e abre o bloco sozinho — que é o que alguém procurando
+  uma resposta vai tentar. Só o primeiro bloco abre junto com a página, para ela não abrir
+  como uma lista de títulos sem corpo. O mesmo componente substituiu o `details` improvisado
+  do acervo.
 
 - [ ] **6A.3 Conferir o fluxo de registro contra a regra**
   **Critério de aprovação:** percorrer a tela T2 inteira e a T4 e confirmar que nenhum texto
