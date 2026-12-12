@@ -536,19 +536,22 @@ registro termina e outro começa; o cartão apenas decora.
 
 ## Critérios de Aceitação
 
-- [ ] Docente entra por link mágico e a sessão persiste entre visitas.
-- [ ] Registro completo de uma atividade em menos de dois minutos, medido com cronômetro.
-- [ ] Código, link e QR gerados e funcionando em celular com a rede do campus.
-- [ ] Estudante responde sem login e sem que nenhum dado de identificação seja gravado.
-- [ ] Estudante não consegue ler, por nenhum caminho, o que o docente registrou nem o que os colegas responderam, verificado com o token anônimo direto no banco.
-- [ ] Docente não consegue ler respostas de atividade que não é sua, verificado com dois usuários.
-- [ ] A tela de confronto não exibe dado algum com menos de três respostas, e a regra resiste a chamada direta à função do banco.
-- [ ] Nenhuma tela exibe nota, índice, pontuação, semáforo ou indicador de divergência.
-- [ ] O retorno do período lista corretamente as dimensões nunca marcadas.
-- [ ] Exportação em CSV abre no Excel e no LibreOffice com acentuação correta.
-- [ ] Acervo não exibe nome nem identificador de docente em nenhum lugar.
-- [ ] Coleta encerrada recusa resposta no banco, e não apenas na interface.
-- [ ] Fluxo completo testado em viewport de celular e de desktop.
+> Percorridos item a item em 12/12/2026, tarefa 7.1. A evidência de cada um está
+> registrada em `tasks.md`, na própria tarefa.
+
+- [x] Docente entra por link mágico e a sessão persiste entre visitas.
+- [x] Registro completo de uma atividade em menos de dois minutos, medido com cronômetro.
+- [ ] Código, link e QR gerados e funcionando em celular com a rede do campus. *(o QR foi verificado em celular na rede local; falta a rede do campus, que vai junto com a tarefa 8.1)*
+- [x] Estudante responde sem login e sem que nenhum dado de identificação seja gravado.
+- [x] Estudante não consegue ler, por nenhum caminho, o que o docente registrou nem o que os colegas responderam, verificado com o token anônimo direto no banco.
+- [x] Docente não consegue ler respostas de atividade que não é sua, verificado com dois usuários.
+- [x] A tela de confronto não exibe dado algum com menos de três respostas, e a regra resiste a chamada direta à função do banco.
+- [x] Nenhuma tela exibe nota, índice, pontuação, semáforo ou indicador de divergência.
+- [x] O retorno do período lista corretamente as dimensões nunca marcadas.
+- [x] Exportação em CSV abre no Excel e no LibreOffice com acentuação correta.
+- [x] Acervo não exibe nome nem identificador de docente em nenhum lugar.
+- [x] Coleta encerrada recusa resposta no banco, e não apenas na interface.
+- [x] Fluxo completo testado em viewport de celular e de desktop.
 
 ## Origem dos requisitos na pesquisa
 

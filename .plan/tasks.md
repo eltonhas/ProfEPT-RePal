@@ -664,9 +664,39 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
   16 pixels que ninguém vê. `tracking-[0.08em]` virou `tracking-widest` e
   `underline-offset-[6px]` virou `underline-offset-4`.
 
-- [ ] **7.1 Revisar todos os Critérios de Aceitação do PRD**
+- [x] **7.1 Revisar todos os Critérios de Aceitação do PRD**
   Ver PRD § "Critérios de Aceitação".
   **Critério de aprovação:** cada item da checklist do PRD verificado manualmente e marcado.
+
+  *Percorrida em 12/12/2026. Doze dos treze itens marcados; o décimo terceiro depende da rede
+  do campus e foi para a tarefa 8.1. A evidência de cada um:*
+
+  1. **Link mágico e sessão.** Verificado pelo pesquisador em 07/12, incluindo a saída, que
+     fez o logoff e redirecionou. A sessão sobreviveu a dezenas de recarregamentos nos dias
+     seguintes, sem novo acesso. O intervalo longo entre visitas se confirma sozinho na 8.1.
+  2. **Registro em menos de dois minutos.** Cronometrado pelo pesquisador na tarefa 2.6.
+  3. **Código, link e QR em celular.** *Pendente.* O QR foi lido em celular na rede local,
+     depois de a origem ser servida com `--host`; a rede do campus entra na 8.1.
+  4. **Estudante sem login e sem identificação gravada.** A tabela tem nove colunas e nenhuma
+     identifica; o papel anônimo grava sem sessão.
+  5. **Estudante não lê nada, por nenhum caminho.** Verificado em banco com o papel anônimo,
+     caminho por caminho: `atividades` e `respostas` negam leitura; `respostas_agregadas`,
+     `retorno_periodo`, `exportacao_periodo`, `acervo` e `contagens_do_docente` negam
+     execução. O único caminho aberto é `atividade_publica`, que devolve quatro campos —
+     identificador, componente, laboratório e data — e nenhum dos eixos.
+  6. **Docente não lê de outro docente.** Verificado na 7.2, com dois usuários.
+  7. **Nada abaixo de três respostas, mesmo por chamada direta.** Verificado nas tarefas 4.1
+     e 7.2.
+  8. **Nenhuma nota, semáforo ou indicador de divergência.** Verificado na 7.2, regra 1.
+  9. **Dimensões nunca marcadas.** Verificado na 5.1, inclusive o caso em que a dimensão só
+     foi marcada por outro docente e por isso consta como ausente.
+  10. **CSV no Excel e no LibreOffice.** Verificado na 5.4, com a ressalva registrada de que
+      o LibreOffice pede o separador na janela de importação.
+  11. **Acervo sem nome nem identificador.** Verificado na 6.1 e na 6.2.
+  12. **Coleta encerrada recusa no banco.** Verificado na 4.5.
+  13. **Viewport de celular e de desktop.** Nove rotas em 390px e em 1280px: nenhuma
+      transborda na horizontal. As duas telas mais densas foram olhadas a 390px — o confronto
+      empilha as duas colunas, e o retorno do período passa os eixos para coluna única.
 
 - [x] **7.2 Revisar as seis regras que não podem ser violadas**
   Ver PRD § "Regras que não podem ser violadas" e CLAUDE.md § homônima.
