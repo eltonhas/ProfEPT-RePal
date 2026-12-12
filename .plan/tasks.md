@@ -566,9 +566,14 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
   a tela não mostra linha nenhuma sobre onde encontrar o trabalho.
 
 - [x] **6A.2 Construir a tela T8 e o acesso pelo rodapé**
-  **Critério de aprovação:** a seção é alcançável pela assinatura do rodapé em qualquer tela
-  do docente e não aparece na navegação do topo; abre sem sessão, pela rota pública; a tela do
+  **Critério de aprovação:** a seção é alcançável pela assinatura do rodapé nas telas em que o
+  docente lê o que já registrou — lista, confronto, retorno do período, acervo — e na tela de
+  acesso, e não aparece na navegação do topo; abre sem sessão, pela rota pública; a tela do
   estudante (T4) não tem link para ela; nenhuma tela do fluxo de registro ganhou link para ela.
+
+  *O critério dizia antes "em qualquer tela do docente", o que contradizia a própria frase
+  seguinte, já que o fluxo de registro é tela do docente. A contradição foi encontrada na
+  auditoria da 6A.3 e resolvida a favor da segunda frase, que é a que tem razão por trás.*
   *Verificado em 12/12/2026, por varredura de rotas. Entrada, acervo, retorno do período e
   respostas da atividade: um link no rodapé, nenhum no cabeçalho. Formulário do estudante:
   nenhum link, em lugar nenhum da página. Sem sessão, `/de-onde-vem-isto` abre normalmente e
@@ -590,10 +595,35 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
   como uma lista de títulos sem corpo. O mesmo componente substituiu o `details` improvisado
   do acervo.
 
-- [ ] **6A.3 Conferir o fluxo de registro contra a regra**
+- [x] **6A.3 Conferir o fluxo de registro contra a regra**
   **Critério de aprovação:** percorrer a tela T2 inteira e a T4 e confirmar que nenhum texto
   afirma ou sugere qual resposta seria a desejável; os textos de ajuda dos eixos continuam
   descritivos, dizendo o que o eixo observa e não o que seria bom observar.
+  *Executada em 12/12/2026 sobre todo o texto visível de EIXOS, `opcoes.ts`, `dimensoes.ts`,
+  T2, T4 e a ajuda dos eixos. Os cinco textos de ajuda começam todos por "Observa", e nenhum
+  nomeia resposta desejável. Em T2, "Marque quantas quiser, ou nenhuma" é a frase que impede
+  que treze caixas de seleção pareçam meta. Em T4, nenhum enunciado pergunta pelo docente,
+  toda pergunta fechada tem saída para quem não lembra, e a tela de erro não revela se o
+  código é inválido ou se a coleta foi encerrada. A seção "De onde vem isto" não aparece em
+  nenhuma tela do fluxo.*
+
+  **Achado 1: o link da T8 estava no fluxo de registro.** A tarefa 6A.2 pôs o link no
+  componente `Assinatura`, que as telas de registro usam, seguindo a frase do critério que
+  dizia "qualquer tela do docente". O docente preenchendo o formulário tinha no rodapé um
+  atalho para o texto que explica o que cada eixo observa. Corrigido: `Assinatura` com link e
+  `AssinaturaSemLink` sem, escolhidos por componente e não por parâmetro com padrão — um
+  parâmetro faria a tela nova nascer com o link, que é o lado errado para errar. Nove rotas
+  verificadas. A T4 deixou de repetir o rodapé por conta própria e passou a usar o componente
+  comum; a T8 ganhou o rodapé institucional, que não tinha.
+
+  **Achado 2: assimetria de redação entre as duas pontas da mesma pergunta.** A opção do
+  docente em `e5_tratamento` dizia "Registramos o resultado esperado", enquanto a opção
+  equivalente da turma, revisada em 07/12 sob a regra de que nenhuma opção descreve
+  irregularidade, dizia "Registramos o valor de referência". As duas aparecem lado a lado na
+  tela de confronto. Com a do docente redigida como confissão e a da turma não, o docente a
+  evitaria mais do que o estudante, e a tela mostraria uma divergência que é artefato da
+  escrita e não da aula. O rótulo do docente foi igualado ao da turma em 12/12/2026; o valor
+  gravado continua `registramos`, sem migração e sem efeito sobre o selo da configuração.
 
 ## 7. Validação final
 

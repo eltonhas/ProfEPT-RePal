@@ -5,7 +5,7 @@ import { BotaoLink } from '../components/ui/BotaoLink'
 import { Carregando } from '../components/ui/Carregando'
 import { CopiarLink } from '../components/ui/CopiarLink'
 import { QrCode } from '../components/ui/QrCode'
-import { Assinatura } from '../components/dominio/Assinatura'
+import { AssinaturaSemLink } from '../components/dominio/Assinatura'
 import { Cabecalho } from '../components/dominio/Cabecalho'
 import { obterAtividade } from '../services/atividades'
 import { sair } from '../services/auth'
@@ -54,7 +54,7 @@ export function LinkEstudantes() {
 
         {estado.fase === 'pronta' && <Acesso atividade={estado.atividade} />}
 
-        <Assinatura />
+        <AssinaturaSemLink />
       </main>
     </>
   )

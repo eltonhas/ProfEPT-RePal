@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Sanfona } from '../components/ui/Sanfona'
+import { AssinaturaSemLink } from '../components/dominio/Assinatura'
 import { Marca } from '../components/dominio/Marca'
 import { EIXOS } from '../data/eixos'
 import {
@@ -108,6 +109,9 @@ export function DeOndeVemIsto() {
             )}
           </Sanfona>
         </div>
+
+        {/* Sem link: esta é a própria seção. */}
+        <AssinaturaSemLink />
       </main>
     </>
   )

@@ -6,7 +6,7 @@ import { Botao } from '../components/ui/Botao'
 import { CampoMultiplo } from '../components/ui/CampoMultiplo'
 import { CampoOpcao } from '../components/ui/CampoOpcao'
 import { CampoTexto } from '../components/ui/CampoTexto'
-import { Assinatura } from '../components/dominio/Assinatura'
+import { AssinaturaSemLink } from '../components/dominio/Assinatura'
 import { Cabecalho } from '../components/dominio/Cabecalho'
 import { GrupoEixo } from '../components/dominio/GrupoEixo'
 import { DIMENSOES } from '../data/dimensoes'
@@ -158,7 +158,7 @@ export function NovaAtividade() {
           )}
         </div>
 
-        <Assinatura />
+        <AssinaturaSemLink />
       </main>
     </>
   )

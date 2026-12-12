@@ -191,7 +191,12 @@ export const EIXOS: readonly Eixo[] = [
         opcoes: [
           { valor: 'discutido', rotulo: 'Discutido como informação' },
           { valor: 'refizemos', rotulo: 'Refizemos até obter o esperado' },
-          { valor: 'registramos', rotulo: 'Registramos o resultado esperado' },
+          // "Registramos o valor de referência", e não "o resultado esperado",
+          // pela mesma razão que vale para a pergunta 4 da turma: a opção mais
+          // reveladora é justamente a que ninguém marca se parecer confissão.
+          // As duas também aparecem lado a lado na tela de confronto, e com
+          // redações diferentes a divergência seria artefato da escrita.
+          { valor: 'registramos', rotulo: 'Registramos o valor de referência' },
           { valor: 'sem_tempo', rotulo: 'Não houve tempo de tratar' },
         ],
       },

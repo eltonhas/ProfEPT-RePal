@@ -6,7 +6,7 @@ import { CampoMultiplo } from '../components/ui/CampoMultiplo'
 import { CampoOpcao } from '../components/ui/CampoOpcao'
 import { CampoTexto } from '../components/ui/CampoTexto'
 import { Carregando } from '../components/ui/Carregando'
-import { TEXTO_INSTITUCIONAL } from '../components/dominio/Assinatura'
+import { AssinaturaSemLink } from '../components/dominio/Assinatura'
 import { Marca } from '../components/dominio/Marca'
 import {
   GARANTIA_DE_ANONIMATO,
@@ -96,7 +96,7 @@ export function FormularioEstudante() {
 
       {estado.fase === 'agradecendo' && <Agradecimento />}
 
-      <Rodape />
+      <AssinaturaSemLink />
     </main>
   )
 }
@@ -278,18 +278,3 @@ function Perguntas({
   )
 }
 
-/*
-  Rodapé sem link nenhum, de propósito. A tela do estudante não tem navegação, e
-  não leva à seção "De onde vem isto": ela explica o que o registro do docente
-  observa, e quem lesse antes de responder saberia com o que a sua resposta vai
-  ser confrontada. Por isso não usa o componente Assinatura.
-*/
-function Rodape() {
-  return (
-    <footer className="mt-16 border-l-2 border-margem pl-3 text-xs text-tinta-media">
-      {TEXTO_INSTITUCIONAL.map((linha) => (
-        <p key={linha}>{linha}</p>
-      ))}
-    </footer>
-  )
-}
