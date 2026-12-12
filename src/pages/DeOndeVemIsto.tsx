@@ -36,20 +36,20 @@ export function DeOndeVemIsto() {
   return (
     <>
       <header className="border-b border-traco bg-superficie">
-        <div className="mx-auto flex max-w-[900px] px-6 py-4 sm:px-10">
+        <div className="mx-auto flex max-w-pagina px-6 py-4 sm:px-10">
           <Link to="/" className="rounded">
             <Marca />
           </Link>
         </div>
       </header>
 
-      <main className="mx-auto max-w-[900px] px-6 py-10 sm:px-10">
+      <main className="mx-auto max-w-pagina px-6 py-10 sm:px-10">
         <h1 className="text-xl font-semibold tracking-tight">De onde vem isto</h1>
-        <p className="mt-2 max-w-[60ch] text-base text-tinta-media">
+        <p className="mt-2 max-w-prosa text-base text-tinta-media">
           O que o RePAL faz, o que ele não faz, e de que pesquisa ele saiu.
         </p>
 
-        <div className="mt-8 max-w-[70ch] border-b border-traco">
+        <div className="mt-8 max-w-prosa border-b border-traco">
           {ABERTURA.map((bloco, i) => (
             <Sanfona key={bloco.titulo} titulo={bloco.titulo} aberta={i === 0}>
               <Paragrafos bloco={bloco} />

@@ -28,6 +28,21 @@
 
   --font-sans: 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;
 
+  /*
+    As quatro larguras do produto. Nomeadas pelo papel que cumprem, e não pelo
+    público: a de 560px é do formulário, e tanto o estudante quanto o docente
+    preenchem formulário.
+
+    As duas primeiras, em pixels, são medidas de página. As duas últimas, em
+    caracteres, são medidas de linha de texto: existem para que a leitura não
+    atravesse a tela inteira, e por isso acompanham o tamanho da fonte, que o
+    pixel não faz.
+  */
+  --container-pagina: 900px;
+  --container-formulario: 560px;
+  --container-prosa: 60ch;
+  --container-nota: 46ch;
+
   /* Corpo generoso: o docente preenche em pé, no laboratório, às vezes de luvas. */
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.5;

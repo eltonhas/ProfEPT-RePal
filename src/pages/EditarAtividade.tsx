@@ -119,7 +119,7 @@ export function EditarAtividade() {
   return (
     <>
       <Cabecalho aoSair={() => void sair()} />
-      <main className="mx-auto max-w-[560px] px-6 py-10 sm:px-10">
+      <main className="mx-auto max-w-formulario px-6 py-10 sm:px-10">
         <h1 className="text-xl font-semibold tracking-tight">Editar atividade</h1>
 
         {estado.fase === 'carregando' && <Carregando texto="Buscando a atividade" />}

@@ -43,7 +43,7 @@ export function LinkEstudantes() {
   return (
     <>
       <Cabecalho aoSair={() => void sair()} />
-      <main className="mx-auto max-w-[560px] px-6 py-10 sm:px-10">
+      <main className="mx-auto max-w-formulario px-6 py-10 sm:px-10">
         {estado.fase === 'carregando' && <Carregando texto="Buscando a atividade" />}
 
         {estado.fase === 'nao_encontrada' && (
@@ -82,7 +82,7 @@ function Acesso({ atividade }: { atividade: Atividade }) {
       )}
 
       <div className="mt-8 border-t border-traco pt-8">
-        <p className="prosa max-w-[46ch] text-base">
+        <p className="prosa max-w-nota text-base">
           Mostre o QR para a turma ou dite o código. São cinco perguntas, no celular, sem
           login e sem se identificar. Leva menos de um minuto.
         </p>
@@ -95,7 +95,7 @@ function Acesso({ atividade }: { atividade: Atividade }) {
       */}
       <div className="mt-8">
         <p className="text-sm text-tinta-media">Código</p>
-        <p className="mt-1 font-mono text-5xl leading-none font-semibold tracking-[0.08em] tabular-nums">
+        <p className="mt-1 font-mono text-5xl leading-none font-semibold tracking-widest tabular-nums">
           {codigoEmGrupos(atividade.codigo_acesso)}
         </p>
       </div>

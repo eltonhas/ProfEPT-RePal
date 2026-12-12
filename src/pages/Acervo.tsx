@@ -46,9 +46,9 @@ export function Acervo() {
   return (
     <>
       <Cabecalho aoSair={() => void sair()} />
-      <main className="mx-auto max-w-[900px] px-6 sm:px-10 py-10">
+      <main className="mx-auto max-w-pagina px-6 sm:px-10 py-10">
         <h1 className="text-xl font-semibold tracking-tight">Acervo</h1>
-        <p className="prosa mt-2 max-w-[60ch] text-base text-tinta-media">
+        <p className="prosa mt-2 max-w-prosa text-base text-tinta-media">
           As práticas registradas no campus, por qualquer docente. O acervo mostra como cada
           uma foi conduzida, e não quem a conduziu.
         </p>
@@ -102,7 +102,7 @@ export function Acervo() {
         )}
 
         {estado.fase === 'pronta' && estado.itens.length === 0 && (
-          <p className="prosa max-w-[46ch] pt-10 text-base">
+          <p className="prosa max-w-nota pt-10 text-base">
             Nenhuma prática com esses filtros. Tente tirar um deles, ou buscar por parte do
             nome do componente.
           </p>
@@ -156,7 +156,7 @@ function Pratica({ item }: { item: ItemAcervo }) {
       </p>
 
       {item.roteiro_resumo && (
-        <p className="prosa mt-3 max-w-[60ch] text-base">{item.roteiro_resumo}</p>
+        <p className="prosa mt-3 max-w-prosa text-base">{item.roteiro_resumo}</p>
       )}
 
       {dimensoes.length > 0 && (

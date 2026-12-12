@@ -73,7 +73,7 @@ export function FormularioEstudante() {
   }, [codigo])
 
   return (
-    <main className="mx-auto max-w-[560px] px-5 pt-8 pb-32">
+    <main className="mx-auto max-w-formulario px-5 pt-8 pb-32">
       {estado.fase === 'carregando' && <Carregando texto="Abrindo" />}
 
       {estado.fase === 'nao_encontrada' && <NaoEncontrada />}
@@ -265,7 +265,7 @@ function Perguntas({
 
       {/* Fixo no rodapé: a lista é longa no celular e o botão precisa estar sempre à mão. */}
       <div className="fixed inset-x-0 bottom-0 border-t border-traco bg-papel/95 px-5 py-4 backdrop-blur">
-        <div className="mx-auto flex max-w-[560px] items-center gap-4">
+        <div className="mx-auto flex max-w-formulario items-center gap-4">
           <Botao onClick={() => void enviar()} disabled={!completo || enviando}>
             {enviando ? 'Enviando' : 'Enviar respostas'}
           </Botao>

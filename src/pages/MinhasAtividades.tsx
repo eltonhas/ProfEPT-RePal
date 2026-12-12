@@ -44,7 +44,7 @@ export function MinhasAtividades() {
   return (
     <>
       <Cabecalho aoSair={() => void sair()} />
-      <main className="mx-auto max-w-[900px] px-6 sm:px-10 py-10">
+      <main className="mx-auto max-w-pagina px-6 sm:px-10 py-10">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h1 className="text-xl font-semibold tracking-tight">Minhas atividades</h1>
           {!vazia && <BotaoLink para="/atividade/nova">Registrar atividade</BotaoLink>}
@@ -84,7 +84,7 @@ export function MinhasAtividades() {
 /** Estado vazio: explica o que o app faz e oferece um caminho só. */
 function PrimeiraAtividade() {
   return (
-    <div className="max-w-[46ch] pt-10">
+    <div className="max-w-nota pt-10">
       <p className="prosa text-base">
         Depois de uma aula no laboratório, o registro leva menos de dois minutos. O RePAL
         gera um link para a turma responder cinco perguntas, no celular, sem se identificar.

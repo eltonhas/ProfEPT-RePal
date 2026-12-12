@@ -79,7 +79,7 @@ export function RespostasAtividade() {
   return (
     <>
       <Cabecalho aoSair={() => void sair()} />
-      <main className="mx-auto max-w-[900px] px-6 py-10 sm:px-10">
+      <main className="mx-auto max-w-pagina px-6 py-10 sm:px-10">
         {estado.fase === 'carregando' && <Carregando texto="Buscando a atividade" />}
 
         {estado.fase === 'nao_encontrada' && (
@@ -183,7 +183,7 @@ function ConfirmarExclusao({
   aoDesistir,
 }: ConfirmacaoProps) {
   return (
-    <div className="mt-5 max-w-[52ch] rounded border border-traco bg-superficie p-5">
+    <div className="mt-5 max-w-nota rounded border border-traco bg-superficie p-5">
       <p className="text-base font-medium">Excluir esta atividade?</p>
       <p className="prosa mt-2 text-sm text-tinta-media">
         {respostas > 0

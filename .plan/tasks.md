@@ -627,7 +627,7 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
 
 ## 7. Validação final
 
-- [ ] **7.0 Resolver os avisos do editor sobre classes do Tailwind**
+- [x] **7.0 Resolver os avisos do editor sobre classes do Tailwind**
   Levantado em 11/12/2026, a partir de aviso do Tailwind IntelliSense no VS Code. Fica para
   depois das telas: mexer nisso antes seria reescrever o que ainda vai mudar.
 
@@ -644,6 +644,25 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
 
   **Critério de aprovação:** nenhum aviso do Tailwind IntelliSense aberto no projeto, ou cada
   aviso remanescente com o motivo anotado de por que a forma arbitrária é a melhor ali.
+  *Executada em 12/12/2026. Nenhum valor arbitrário restou no projeto. Sobraram apenas
+  variantes entre colchetes — `has-[:focus-visible]` e `[&::-webkit-details-marker]` —, que
+  são seletores e não medidas, e sobre as quais o editor não avisa.*
+
+  **O levantamento mudou a proposta.** A ideia registrada era nomear as larguras como
+  `--container-docente` e `--container-estudante`, seguindo o PRD. A contagem mostrou que
+  está errado: os 560px são usados pelo formulário do estudante **e** pelas telas de registro
+  e edição do docente. O nome certo é o do papel, não o do público. Ficaram quatro medidas:
+
+  - `--container-pagina: 900px` — telas largas, que mostram dados lado a lado
+  - `--container-formulario: 560px` — coluna única, preenchida no celular
+  - `--container-prosa: 60ch` — linha de texto para leitura
+  - `--container-nota: 46ch` — texto curto, estado vazio, aviso
+
+  As duas últimas ficaram em `ch`, e não em pixels, porque são medida de linha: acompanham o
+  tamanho da fonte, que o pixel não faz. Duas medidas soltas foram absorvidas — um `52ch` que
+  era `nota` e um `70ch` que era `prosa` —, e dois `34rem` viraram `formulario`, diferença de
+  16 pixels que ninguém vê. `tracking-[0.08em]` virou `tracking-widest` e
+  `underline-offset-[6px]` virou `underline-offset-4`.
 
 - [ ] **7.1 Revisar todos os Critérios de Aceitação do PRD**
   Ver PRD § "Critérios de Aceitação".
@@ -672,7 +691,7 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
   **Critério de aprovação:** registro em desktop, resposta de três estudantes em celulares
   diferentes, leitura do confronto e exportação, tudo em um mesmo ciclo, com a rede do campus.
 
-- [ ] **7.6 Tela de erro para exceção não tratada**
+- [x] **7.6 Tela de erro para exceção não tratada**
   Levantado em 12/12/2026, durante a tarefa 6A.2. Com dados em formato inesperado, uma página
   lançou exceção e o aplicativo ficou **em branco**: sem mensagem, sem cabeçalho, sem nada. O
   React desmonta a árvore inteira quando um componente lança e não há quem segure.
@@ -692,6 +711,17 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
 
   **Critério de aprovação:** com uma exceção forçada dentro de uma página, o aplicativo exibe
   a mensagem e o caminho de volta em vez de tela branca, e o erro aparece no console.
+  *Verificado em 12/12/2026 com uma rota que lança exceção na renderização, montada só no
+  ambiente de teste. A tela mostra "Alguma coisa quebrou aqui", o aviso de falha do sistema e
+  o botão de voltar; não traz pilha de chamadas; o console registra o erro com o caminho de
+  componentes; e o botão recoloca o endereço na inicial e recarrega.*
+
+  **Por que botão, e não link, contra a regra do projeto.** Trocar apenas o trecho depois do
+  `#` não recarrega a página, e sem recarregar o limite continuaria exibindo o erro. Ali não
+  se navega: recomeça-se. O motivo está em comentário no componente.
+
+  É a única classe do projeto. Só componente de classe captura exceção de renderização; não
+  existe equivalente com hooks.
 
 ---
 

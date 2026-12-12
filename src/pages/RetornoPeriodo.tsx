@@ -55,7 +55,7 @@ export function RetornoPeriodo() {
   return (
     <>
       <Cabecalho aoSair={() => void sair()} />
-      <main className="mx-auto max-w-[900px] px-6 sm:px-10 py-10">
+      <main className="mx-auto max-w-pagina px-6 sm:px-10 py-10">
         <h1 className="text-xl font-semibold tracking-tight">Retorno do período</h1>
 
         <form
@@ -98,7 +98,7 @@ export function RetornoPeriodo() {
 function Conteudo({ retorno }: { retorno: Retorno }) {
   if (retorno.total_atividades === 0) {
     return (
-      <div className="max-w-[46ch] pt-10">
+      <div className="max-w-nota pt-10">
         <p className="prosa text-base">
           Nenhuma atividade registrada nesse intervalo. Mude as datas acima, ou registre uma
           atividade para começar o período.
@@ -170,7 +170,7 @@ function Resumo({ retorno }: { retorno: Retorno }) {
   const { total_atividades: total, atividades_na_base: base, atividades_aguardando: espera } = retorno
 
   return (
-    <div className="max-w-[60ch]">
+    <div className="max-w-prosa">
       {/* Frase de estado, não bloco de prosa: justificar duas linhas curtas só
           abriria vãos entre as palavras. */}
       <p className="text-base">
@@ -279,14 +279,14 @@ function Discussao({ retorno }: { retorno: Retorno }) {
   return (
     <section className="mt-14 border-t border-traco pt-8">
       <h2 className="text-base font-semibold">A discussão dos resultados</h2>
-      <p className="mt-2 max-w-[60ch] text-sm text-tinta-media">
+      <p className="mt-2 max-w-prosa text-sm text-tinta-media">
         Entre as {base === 1 ? 'única atividade' : `${base} atividades`} com respostas da turma.
       </p>
-      <div className="mt-5 max-w-[34rem] space-y-3 text-base">
+      <div className="mt-5 max-w-formulario space-y-3 text-base">
         <BarraDistribuicao rotulo="Você registrou que houve discussão coletiva" valor={previstas} total={base} />
         <BarraDistribuicao rotulo="A turma relatou que comparou e discutiu" valor={relatadas} total={base} />
       </div>
-      <p className="prosa mt-4 max-w-[60ch] text-sm text-tinta-media">
+      <p className="prosa mt-4 max-w-prosa text-sm text-tinta-media">
         Uma atividade entra na segunda linha quando metade ou mais das respostas marcou que a
         turma comparou os resultados e discutiu.
       </p>
@@ -303,7 +303,7 @@ function Abertas({ abertas }: { abertas: string[] }) {
       <p className="mt-2 text-sm text-tinta-media">
         Nas palavras da turma, em ordem aleatória.
       </p>
-      <ul className="mt-5 max-w-[60ch] space-y-3">
+      <ul className="mt-5 max-w-prosa space-y-3">
         {abertas.map((texto, i) => (
           <li key={i} className="prosa border-l-2 border-traco pl-4 text-base">
             {texto}

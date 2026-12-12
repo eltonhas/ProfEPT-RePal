@@ -18,7 +18,7 @@ const DESTINOS = [
 export function Cabecalho({ aoSair }: { aoSair: () => void }) {
   return (
     <header className="border-b border-traco bg-superficie">
-      <div className="mx-auto flex max-w-[900px] flex-wrap items-center gap-x-6 gap-y-2 px-6 py-4">
+      <div className="mx-auto flex max-w-pagina flex-wrap items-center gap-x-6 gap-y-2 px-6 py-4">
         <Link to="/" aria-label="Início">
           <Marca />
         </Link>
@@ -30,7 +30,7 @@ export function Cabecalho({ aoSair }: { aoSair: () => void }) {
               end={para === '/'}
               className={({ isActive }) =>
                 isActive
-                  ? 'font-medium text-tinta underline decoration-2 underline-offset-[6px]'
+                  ? 'font-medium text-tinta underline decoration-2 underline-offset-4'
                   : 'text-tinta-media hover:text-tinta'
               }
             >

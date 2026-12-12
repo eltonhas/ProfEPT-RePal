@@ -37,7 +37,7 @@ export function ComparacaoConversa({ marcadasPeloDocente, agregado }: Props) {
   return (
     <section className="border-t border-traco py-7">
       <h3 className="text-base font-medium">Conversa além do procedimento</h3>
-      <p className="prosa mt-1 max-w-[60ch] text-sm text-tinta-media">
+      <p className="prosa mt-1 max-w-prosa text-sm text-tinta-media">
         De um lado, as dimensões formativas que você marcou no registro. Do outro, quantos
         estudantes disseram que a turma chegou a falar sobre cada uma.
       </p>
@@ -78,7 +78,7 @@ export function ComparacaoConversa({ marcadasPeloDocente, agregado }: Props) {
         que se espera dele do que sobre a aula. É a mesma razão pela qual o
         formulário não pergunta se a aula foi boa.
       */}
-      <p className="prosa mt-5 max-w-[60ch] text-sm text-tinta-media">
+      <p className="prosa mt-5 max-w-prosa text-sm text-tinta-media">
         As demais dimensões que você marcou não aparecem aqui: não há como a turma relatar se
         desenvolveu autonomia ou senso crítico sem se autoavaliar. O acúmulo delas está no
         retorno do período.
