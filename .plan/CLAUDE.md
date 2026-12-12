@@ -28,7 +28,7 @@ decisão de pesquisa.
 
 ## Regras que não podem ser violadas
 
-Cinco regras de produto, não de estilo. Alterar qualquer uma descaracteriza o instrumento e
+Seis regras de produto, não de estilo. Alterar qualquer uma descaracteriza o instrumento e
 contraria achado da pesquisa que o originou.
 
 1. **Nenhuma nota, índice, pontuação, semáforo ou escala em qualquer tela.** Um instrumento
@@ -44,6 +44,12 @@ contraria achado da pesquisa que o originou.
 5. **As dimensões 11, 12 e 13 aparecem na lista sem marca que as distinga das demais.** Elas
    entram porque o corpus da pesquisa as silencia, e informar isso ao docente induziria a
    resposta.
+6. **Nenhuma tela do fluxo de registro explica o que seria uma boa prática.** Vale para a T2
+   inteira, para a T4 e para os rodapés dessas telas, que por isso usam `AssinaturaSemLink`.
+   O docente que descobre qual é a resposta aprovada desliza para ela no registro seguinte, e
+   o instrumento passa a medir a si mesmo. A ajuda dos eixos é a única exceção, e é exceção
+   por ser descritiva: diz o que o eixo observa, não o que seria bom observar. Ver PRD,
+   § "De onde vem isto".
 
 ## Fases de desenvolvimento
 

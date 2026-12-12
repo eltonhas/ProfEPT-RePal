@@ -668,10 +668,44 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
   Ver PRD § "Critérios de Aceitação".
   **Critério de aprovação:** cada item da checklist do PRD verificado manualmente e marcado.
 
-- [ ] **7.2 Revisar as cinco regras que não podem ser violadas**
+- [x] **7.2 Revisar as seis regras que não podem ser violadas**
   Ver PRD § "Regras que não podem ser violadas" e CLAUDE.md § homônima.
-  **Critério de aprovação:** as cinco regras verificadas uma a uma, com o teste
+  **Critério de aprovação:** as seis regras verificadas uma a uma, com o teste
   correspondente registrado.
+
+  *Executada em 12/12/2026. São seis, e não cinco: a sexta entrou com a seção "De onde vem
+  isto". **O CLAUDE.md ainda trazia cinco e dizia "Cinco regras"** — corrigido, porque é o
+  documento que orienta quem desenvolve.*
+
+  **1. Nenhuma nota, índice, pontuação, semáforo ou escala.** Varredura do código: nenhum
+  cálculo de pontuação, nenhuma ordenação por mérito, nenhum percentual exibido. As barras
+  mostram contagem absoluta, "5 de 7". A cor de alerta aparece em nove lugares, todos falha
+  de sistema — link não enviado, atividade não encontrada, respostas não carregadas, exclusão
+  não concluída, falha do aplicativo — e, no registro, apenas em mensagens de formulário
+  incompleto ("Informe a data da atividade"), que falam do campo e não da prática.
+
+  **2. A comparação é visível só ao docente da atividade.** Verificado em banco com um
+  segundo docente: `respostas_agregadas` de atividade alheia levanta "sem permissao"; o
+  retorno do período e a exportação devolvem só as atividades dele; `contagens_do_docente`
+  devolve zero linhas; e a função `acervo` não tem uma única coluna de resposta de estudante
+  entre as dezesseis que devolve.
+
+  **3. Nenhum dado de identificação de estudante.** A tabela `respostas` tem nove colunas:
+  `id`, `atividade_id`, as cinco respostas e `criado_em`. Nenhuma identifica. A ordem de
+  envio seria o resíduo mais próximo disso, e por isso as respostas abertas saem das funções
+  com `order by random()`.
+
+  **4. Nenhuma agregação abaixo de três respostas.** Verificado nos três caminhos sobre a
+  mesma atividade de duas respostas: `respostas_agregadas` e `exportacao_periodo` devolvem
+  `liberado: false` sem nenhuma contagem, e o texto aberto dela não aparece no retorno do
+  período.
+
+  **5. As dimensões 11, 12 e 13 sem marca.** Os treze registros de `DIMENSOES` têm a mesma
+  forma — índice e rótulo —, não há campo que distinga, e a tela percorre a lista inteira do
+  mesmo jeito.
+
+  **6. Nenhuma tela do fluxo de registro explica o que seria uma boa prática.** Verificada na
+  tarefa 6A.3, que encontrou e corrigiu o link da T8 no rodapé do registro.
 
 - [ ] **7.3 Revisar a componentização e a simplicidade do código**
   Ver CLAUDE.md § "Convenções de código" (simplicidade, um componente uma função, extrair na
