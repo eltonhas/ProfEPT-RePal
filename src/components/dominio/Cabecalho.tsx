@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import { Marca } from './Marca'
 
 const DESTINOS = [
@@ -7,11 +7,21 @@ const DESTINOS = [
   { para: '/acervo', rotulo: 'Acervo' },
 ]
 
+/*
+  A marca leva à tela inicial, como se espera de uma logo em qualquer site.
+  Quem está autenticado cai na lista de atividades; quem não está, na tela de
+  acesso — é a mesma rota.
+
+  A tela do estudante não tem este cabeçalho: ela usa a marca solta, sem link,
+  porque não há para onde ela possa ir.
+*/
 export function Cabecalho({ aoSair }: { aoSair: () => void }) {
   return (
     <header className="border-b border-traco bg-superficie">
       <div className="mx-auto flex max-w-[900px] flex-wrap items-center gap-x-6 gap-y-2 px-6 py-4">
-        <Marca />
+        <Link to="/" aria-label="Início">
+          <Marca />
+        </Link>
         <nav className="flex flex-1 flex-wrap items-center gap-x-5 gap-y-1 text-sm">
           {DESTINOS.map(({ para, rotulo }) => (
             <NavLink

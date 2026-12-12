@@ -642,6 +642,27 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
   **Critério de aprovação:** registro em desktop, resposta de três estudantes em celulares
   diferentes, leitura do confronto e exportação, tudo em um mesmo ciclo, com a rede do campus.
 
+- [ ] **7.6 Tela de erro para exceção não tratada**
+  Levantado em 12/12/2026, durante a tarefa 6A.2. Com dados em formato inesperado, uma página
+  lançou exceção e o aplicativo ficou **em branco**: sem mensagem, sem cabeçalho, sem nada. O
+  React desmonta a árvore inteira quando um componente lança e não há quem segure.
+
+  Com o banco real o formato vem certo, e por isso não é defeito corrente. Mas é o tipo de
+  falha que, numa demonstração ou na banca, não deixa pista nenhuma de onde olhar — e que não
+  custa quase nada evitar.
+
+  O que fazer: um limite de erro (componente de classe, porque *hooks* não capturam exceção)
+  em volta das rotas, dentro do roteador, para que o caminho de volta funcione. Mostra uma
+  mensagem curta, o caminho para a tela inicial, e registra o erro no console para quem for
+  diagnosticar. Nada de pilha de chamadas na tela. A cor de alerta cabe aqui: é falha de
+  sistema, que é exatamente o que ela existe para marcar.
+
+  Convém fazer antes da 7.5, para que o teste do caminho completo já corra com a rede de
+  proteção no lugar.
+
+  **Critério de aprovação:** com uma exceção forçada dentro de uma página, o aplicativo exibe
+  a mensagem e o caminho de volta em vez de tela branca, e o erro aparece no console.
+
 ---
 
 ## 8. Publicação
