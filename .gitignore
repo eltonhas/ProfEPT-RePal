@@ -1,4 +1,12 @@
 node_modules
-.env.local
 .DS_Store
-*.local
+
+# Variáveis de ambiente: nenhuma entra no repositório, exceto o modelo.
+# O padrão cobre também cópias e backups — foi assim que um .env.local.bak
+# acabou versionado, porque "*.local" não pega ".env.local.bak".
+.env*
+!.env.example
+
+# dist/ NÃO entra aqui de propósito: a pasta do build é versionada, pela
+# condição de produto educacional. Ver README, seção "Publicação", e a
+# tarefa 8.2.

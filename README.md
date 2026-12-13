@@ -17,8 +17,12 @@ pesquisa".
 - O app gera um código, um link e um QR para a turma.
 - Os estudantes abrem o link no celular, sem login, e respondem cinco perguntas.
 - O docente vê as respostas agregadas ao lado do que ele mesmo registrou.
+- Pode editar o registro e encerrar a coleta a qualquer momento, e apagá-lo também.
 - Ao fim do período, lê o retorno acumulado e exporta em planilha.
 - O acervo das atividades fica consultável por qualquer docente do campus.
+- A seção "De onde vem isto", alcançável pelo rodapé, explica o que o aplicativo registra e
+  de que pesquisa ele saiu. Fica fora do caminho de quem só quer registrar.
+- O aplicativo é instalável no celular e no computador, com nome e ícone próprios.
 
 ## O que ele não faz
 
@@ -33,6 +37,11 @@ Vite, React, TypeScript, Tailwind CSS, React Router em modo *hash*, Supabase
 (autenticação por link mágico, PostgreSQL e políticas de acesso por linha). Publicação em
 GitHub Pages por GitHub Actions. Sem biblioteca de componentes e sem biblioteca de
 gráficos.
+
+É instalável como aplicativo por manifesto, **sem service worker**: o Chromium deixou de
+exigi-lo para instalar, e o aplicativo não funciona sem rede de qualquer modo, porque toda
+tela consulta o banco. Sem cache de aplicação também não há risco de servir uma versão
+velha depois de uma publicação.
 
 ## Instalação
 
@@ -83,11 +92,14 @@ mágico) e desative a criação de senha.
 
 ```bash
 npm run dev        # servidor de desenvolvimento (porta 5173)
-npm run build      # build de produção em dist/
+npm run build      # typecheck e build de produção em dist/
 npm run preview    # servir o build localmente
 npm run typecheck  # tsc --noEmit
 npm run lint       # ESLint
 ```
+
+O `build` roda o `tsc --noEmit` antes de empacotar: erro de tipo derruba o build em vez de
+chegar ao ar.
 
 ### Testar no celular
 
@@ -112,16 +124,22 @@ razão: o retorno do link usa o endereço da página.
 
 ## Publicação
 
-O push na branch principal dispara o workflow do GitHub Actions, que roda o build e
-publica em GitHub Pages. As variáveis de ambiente são configuradas como *secrets* do
+Para publicar: o push na branch principal dispara o workflow do GitHub Actions, que roda o
+build e publica em GitHub Pages. As variáveis de ambiente ficam como *secrets* do
 repositório.
+
+Depois da primeira publicação, três coisas mudam de endereço ao mesmo tempo e precisam ser
+conferidas juntas: o QR passa a carregar o domínio real, as **Redirect URLs** do Supabase
+precisam incluí-lo, e só então o link mágico funciona no ar. Em celular Android, a
+instalação do aplicativo só é oferecida sobre HTTPS, o que também só acontece a partir
+daí.
 
 O roteamento usa modo *hash* (`/#/acervo`) porque o GitHub Pages não reescreve rotas de
 aplicação de página única. Recarregar uma URL interna sem o `#` resultaria em 404.
 
-A pasta `dist/` é versionada junto com o código. A razão é a condição de produto
-educacional: o aplicativo publicado precisa continuar funcionando sem depender de alguém
-conseguir recompilá-lo anos depois.
+A pasta `dist/` é versionada junto com o código, e por isso não está no `.gitignore`. A
+razão é a condição de produto educacional: o aplicativo publicado precisa continuar
+funcionando sem depender de alguém conseguir recompilá-lo anos depois.
 
 ## Organização do código
 
@@ -131,11 +149,11 @@ src/
 ├── types/       modelos de dados em TypeScript
 ├── data/        dimensões formativas, eixos e rótulos das opções
 ├── services/    todo o acesso ao Supabase
-├── utils/       geração de código, formatação, agregação, exportação
+├── utils/       código de acesso, validação, datas, rótulos, planilha e CSV
 ├── components/
 │   ├── ui/        primitivos, sem conhecimento do domínio
 │   └── dominio/   componentes que conhecem os conceitos do RePAL
-└── pages/       as sete telas
+└── pages/       as telas T1 a T8, mais a de rota desconhecida
 ```
 
 Duas regras organizam o resto:
@@ -158,6 +176,12 @@ atividades de outro docente, e o acervo não expõe autoria. Essas restrições 
 no banco, por políticas de acesso por linha e funções com privilégio definido, e não
 apenas na interface.
 
+Nenhum papel tem leitura direta na tabela de respostas: ela só aceita inserção, e os
+agregados saem por função. O estudante, com o token anônimo, não consegue ler nem a
+atividade nem as respostas dos colegas — o único caminho aberto a ele devolve componente,
+laboratório e data, e nenhum campo do que o docente registrou. Fosse diferente, ele saberia
+com o que a sua resposta vai ser comparada antes de respondê-la.
+
 ## Documentação do projeto
 
 - [`.plan/prd.md`](.plan/prd.md) — requisitos do produto, modelo de dados, regras invioláveis e a
@@ -166,7 +190,10 @@ apenas na interface.
   aprovação
 - [`.plan/CLAUDE.md`](.plan/CLAUDE.md) — convenções de código e estrutura de pastas
 
+Cada tarefa do `tasks.md` carrega, junto do critério de aprovação, o registro do que foi
+verificado para aprová-la — inclusive o que foi testado direto no banco.
+
 ## Licença e autoria
 
 Desenvolvido por Elton Hugo no âmbito do Mestrado Profissional em Educação Profissional e
-Tecnológica (ProfEPT) — Instituto Federal de Sergipe, Campus Glória.
+Tecnológica (ProfEPT) — Instituto Federal de Sergipe.

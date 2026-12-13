@@ -783,9 +783,34 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
   nenhum: a linha que diz de qual aula se trata virou o cabeçalho da página, sem mudar
   uma palavra nem um pixel.
 
-- [ ] **7.4 Atualizar o README.md**
+- [x] **7.4 Atualizar o README.md**
   **Critério de aprovação:** o README descreve o app como ele ficou, não como foi planejado;
   os comandos listados foram executados tal como estão escritos.
+  *Executada em 12/12/2026. Verificação automática: todo script citado existe no
+  `package.json`, todo arquivo linkado existe, toda pasta da árvore existe, e a versão de
+  Node declarada é a da máquina. `npm run typecheck` e `npm run lint` foram executados como
+  estão escritos e passaram.*
+
+  **O que estava descrito e não existia:** `utils/` com uma pasta de agregação que nunca
+  foi construída, "as sete telas" quando são nove, e a publicação narrada no presente, como
+  se o workflow já existisse. Reescritos. **O que existia e não estava descrito:** edição,
+  exclusão e encerramento da coleta, a seção "De onde vem isto", e a instalação como
+  aplicativo — com a decisão de não haver service worker e o motivo.
+
+  **Achado fora da lista: `.env.local.bak` estava versionado no git.** É a cópia feita em
+  07/12, quando a URL do Supabase foi corrigida. O `.gitignore` trazia `*.local`, que não
+  pega `.env.local.bak`. O arquivo tem apenas a URL e a chave publicável, que é pública por
+  natureza e já viaja no pacote do navegador, de modo que não houve exposição de segredo —
+  mas o mesmo padrão deixaria passar uma cópia com a chave secreta. O `.gitignore` passou a
+  ignorar `.env*`, com exceção do modelo, e a razão ficou anotada nele.
+
+  **Pendente de uma linha de comando do pesquisador:** `git rm --cached .env.local.bak` e a
+  remoção do arquivo. O histórico não precisa ser reescrito, porque nada secreto está nele.
+
+  **Sobre o `npm run build`:** falha quando executado pela ponte com a máquina, porque o
+  `node_modules` foi instalado no Windows e traz o binário `binding-win32-x64-msvc`, que o
+  shell Linux da ponte não carrega. Não é defeito do projeto: o mesmo código compila no
+  contêiner a cada verificação visual. Confirmação no Windows fica para o pesquisador.
 
 - [ ] **7.5 Teste cross-device do caminho completo**
   Ver PRD § "Instruções Visuais" > "Layout" (mobile-first).
