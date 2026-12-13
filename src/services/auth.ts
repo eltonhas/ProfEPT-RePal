@@ -33,8 +33,14 @@ export async function enviarLinkMagico(email: string): Promise<ResultadoEnvio> {
 function explicar(mensagem: string): string {
   const m = mensagem.toLowerCase()
 
+  // O remetente embutido do Supabase só entrega para endereços da equipe do
+  // projeto. É a recusa que um colega de outro e-mail vai receber, e sem esta
+  // tradução ela chega como "O Supabase recusou o envio", que não ajuda ninguém.
+  if (m.includes('not authorized') || m.includes('not allowed for this address'))
+    return 'Este endereço não está liberado para receber o link. O projeto ainda usa o remetente de testes do Supabase, que só entrega para a equipe dele. Para abrir o acesso a outros docentes, é preciso configurar um serviço de e-mail próprio em Authentication > Emails > SMTP Settings.'
+
   if (m.includes('rate limit') || m.includes('too many') || m.includes('for security purposes'))
-    return 'O Supabase limitou o envio de e-mails deste projeto. Espere alguns minutos e tente de novo: no plano gratuito são poucos envios por hora.'
+    return 'O envio de e-mails deste projeto atingiu o limite da hora. Com o remetente de testes do Supabase são dois por hora, para o projeto inteiro. Espere e tente de novo, ou configure um serviço de e-mail próprio.'
 
   if (m.includes('api key') || m.includes('unauthorized') || m.includes('invalid jwt'))
     return 'A chave do projeto não foi aceita. Confira VITE_SUPABASE_PUBLISHABLE_KEY no .env.local e reinicie o servidor de desenvolvimento.'

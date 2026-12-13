@@ -4,6 +4,8 @@ Aplicação web para registro da **configuração pedagógica** de atividades re
 laboratório, com devolução do acúmulo desses registros ao docente e constituição de um
 acervo consultável pelo campus.
 
+**No ar:** <https://eltonhas.github.io/ProfEPT-RePal/>
+
 O RePAL é o produto educacional de uma dissertação do Mestrado Profissional em Educação
 Profissional e Tecnológica (ProfEPT), desenvolvida no Instituto Federal de Sergipe,
 Campus Glória. Cada requisito do aplicativo deriva de um achado da pesquisa de campo; a
@@ -136,7 +138,7 @@ Duas configurações no repositório, uma vez só, antes da primeira publicaçã
 - **Settings → Secrets and variables → Actions:** `VITE_SUPABASE_URL` e
   `VITE_SUPABASE_PUBLISHABLE_KEY`, com os mesmos valores do `.env.local`.
 
-O endereço publicado é `https://<usuário>.github.io/<repositório>/`. O `base: './'` do Vite
+O endereço publicado é <https://eltonhas.github.io/ProfEPT-RePal/>. O `base: './'` do Vite
 faz o build funcionar em qualquer subpasta, sem depender do nome do repositório.
 
 Depois da primeira publicação, três coisas mudam de endereço ao mesmo tempo e precisam ser

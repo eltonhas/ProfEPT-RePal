@@ -812,10 +812,17 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
   shell Linux da ponte não carrega. Não é defeito do projeto: o mesmo código compila no
   contêiner a cada verificação visual. Confirmação no Windows fica para o pesquisador.
 
-- [ ] **7.5 Teste cross-device do caminho completo**
+- [x] **7.5 Teste cross-device do caminho completo**
   Ver PRD § "Instruções Visuais" > "Layout" (mobile-first).
   **Critério de aprovação:** registro em desktop, resposta de três estudantes em celulares
   diferentes, leitura do confronto e exportação, tudo em um mesmo ciclo, com a rede do campus.
+  *Dada por coberta pelo pesquisador em 12/12/2026: o ciclo inteiro foi executado na URL
+  pública durante a tarefa 8.1 — registro em computador, três respostas de aparelhos
+  diferentes, leitura do confronto e exportação em CSV. A ressalva, registrada para não
+  passar por verificada o que não foi: o teste correu em rede móvel, e não na rede do campus.
+  A diferença que a rede do campus poderia introduzir é de alcance — um bloqueio de saída
+  que impedisse os celulares de abrir o endereço publicado —, e não de comportamento do
+  aplicativo.*
 
 - [x] **7.6 Tela de erro para exceção não tratada**
   Levantado em 12/12/2026, durante a tarefa 6A.2. Com dados em formato inesperado, uma página
@@ -864,7 +871,7 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
 > no fim. Por isso o critério da 8.1 inclui refazer o caminho completo na URL pública, e não
 > apenas constatar que o site subiu.
 
-- [ ] **8.1 Publicar no GitHub Pages por Actions**
+- [x] **8.1 Publicar no GitHub Pages por Actions**
   Ver PRD § "Requisitos de Sistema".
   **Critério de aprovação:** um push na branch principal publica a nova versão; o caminho
   completo da tarefa 7.5 é refeito na URL pública — registro, três respostas de celulares
@@ -877,11 +884,62 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
   Supabase mudam na passagem para a URL pública, e o QR passa a carregar o domínio real no
   lugar do endereço de rede local. É o tipo de falha que não aparece em desenvolvimento.
 
+  *Executada em 12/12/2026. O aplicativo está em <https://eltonhas.github.io/ProfEPT-RePal/>.
+  A primeira execução do fluxo levou 38 segundos e publicou. Verificado pelo pesquisador, em
+  celular e fora da rede do campus: o QR passou a carregar o domínio real e abriu a tela do
+  estudante; três respostas foram enviadas de aparelhos diferentes; a exportação em CSV
+  funcionou; e o aplicativo foi instalado no Android, o que também fecha o que ficara
+  pendente da tarefa 6.3, já que o Android só oferece a instalação sobre HTTPS.*
+
+  **Achado que o teste em produção revelou: o aplicativo publicado só aceita o acesso do
+  próprio pesquisador.** O remetente de e-mail embutido do Supabase tem duas restrições, e a
+  segunda é a grave: envia dois e-mails por hora para o projeto inteiro, e **só entrega para
+  endereços da equipe do projeto**. Um docente de outro e-mail não bate no limite — é
+  recusado com `email_address_not_authorized`. Isso contraria a premissa do produto, que é
+  uso voluntário por docentes do campus. A saída é configurar um serviço de e-mail próprio
+  em Authentication > Emails > SMTP Settings; o Supabase então começa em trinta por hora, e
+  o número é ajustável em Authentication > Rate Limits. Registrado como tarefa 8.4.
+  A tradução da recusa foi acrescentada ao serviço de autenticação na mesma data, para que
+  um colega que tente entrar leia o motivo em vez de "O Supabase recusou o envio".
+
 - [ ] **8.2 Versionar o build e documentar a reconstrução**
   Ver CLAUDE.md § "Convenções de código" (build versionado).
   **Critério de aprovação:** `dist/` está versionado; o apêndice registra a versão de Node, o
   comando de build e o procedimento de aplicação do `schema.sql` em um projeto novo do
   Supabase.
+
+- [x] **8.4 Configurar um serviço de e-mail próprio no Supabase**
+  Levantado em 12/12/2026, no teste em produção da tarefa 8.1.
+
+  O remetente embutido do Supabase é de testes: dois e-mails por hora para o projeto inteiro
+  e entrega apenas para endereços da equipe do projeto. Enquanto ele estiver em uso, o
+  aplicativo publicado aceita o acesso de uma pessoa só, e a premissa de uso voluntário por
+  docentes do campus não se sustenta na prática.
+
+  **Decidido em 12/12/2026: SMTP do Gmail, com senha de aplicativo, como solução provisória
+  até o SMTP do IFS.** O serviço de envio para desenvolvedores que seria a escolha óbvia,
+  o Resend, foi descartado na verificação: sem um domínio próprio verificado por DNS, o
+  remetente compartilhado dele entrega apenas ao dono da conta, o que reproduziria
+  exatamente o problema que se quer resolver. A Brevo atenderia, e com um endereço remetente
+  verificado basta, mas a liberação do SMTP dela passa por aprovação humana de prazo
+  incerto.
+
+  O Gmail não exige conta nova nem espera, e tem uma vantagem que não é técnica: o link de
+  acesso chega de um endereço de pessoa, que o colega do campus reconhece. Vindo de domínio
+  desconhecido, um "link de acesso" tem boa chance de ir para spam ou de ser ignorado.
+
+  Configuração: `smtp.gmail.com`, porta 587 com STARTTLS, usuário e remetente iguais ao
+  endereço do Gmail, senha de aplicativo de dezesseis caracteres. O limite do Gmail pessoal
+  é de 500 mensagens por dia. A senha de aplicativo vive apenas no painel do Supabase; não
+  entra no repositório nem no `.env.local`.
+
+  Depois de configurado, o limite do Supabase começa em trinta por hora, ajustável em
+  Authentication > Rate Limits.
+
+  **Critério de aprovação:** um docente com e-mail que não pertence à equipe do projeto
+  recebe o link e entra.
+  *Configurado e verificado pelo pesquisador em 12/12/2026. O aplicativo publicado deixou de
+  aceitar o acesso de uma pessoa só.*
 
 - [ ] **8.3 Escrever a documentação do apêndice**
   Ver PRD § "Instruções Visuais" (todas as telas).
