@@ -124,9 +124,20 @@ razão: o retorno do link usa o endereço da página.
 
 ## Publicação
 
-Para publicar: o push na branch principal dispara o workflow do GitHub Actions, que roda o
-build e publica em GitHub Pages. As variáveis de ambiente ficam como *secrets* do
-repositório.
+Para publicar: o push na branch `main` dispara o workflow
+[`.github/workflows/publicar.yml`](.github/workflows/publicar.yml), que confere os segredos,
+roda lint e build e publica em GitHub Pages. Também dá para disparar pelo botão, na aba
+Actions, sem precisar de um commit novo.
+
+Duas configurações no repositório, uma vez só, antes da primeira publicação:
+
+- **Settings → Pages → Source: GitHub Actions.** Sem isso o passo de publicação falha
+  dizendo que o Pages não está habilitado para Actions.
+- **Settings → Secrets and variables → Actions:** `VITE_SUPABASE_URL` e
+  `VITE_SUPABASE_PUBLISHABLE_KEY`, com os mesmos valores do `.env.local`.
+
+O endereço publicado é `https://<usuário>.github.io/<repositório>/`. O `base: './'` do Vite
+faz o build funcionar em qualquer subpasta, sem depender do nome do repositório.
 
 Depois da primeira publicação, três coisas mudam de endereço ao mesmo tempo e precisam ser
 conferidas juntas: o QR passa a carregar o domínio real, as **Redirect URLs** do Supabase
