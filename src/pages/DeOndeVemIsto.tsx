@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Sanfona } from '../components/ui/Sanfona'
+import { Titulo } from '../components/ui/Titulo'
+import { Pagina } from '../components/ui/Pagina'
 import { AssinaturaSemLink } from '../components/dominio/Assinatura'
 import { Marca } from '../components/dominio/Marca'
 import { EIXOS } from '../data/eixos'
@@ -43,8 +45,8 @@ export function DeOndeVemIsto() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-pagina px-6 py-10 sm:px-10">
-        <h1 className="text-xl font-semibold tracking-tight">De onde vem isto</h1>
+      <Pagina>
+        <Titulo>De onde vem isto</Titulo>
         <p className="mt-2 max-w-prosa text-base text-tinta-media">
           O que o RePAL faz, o que ele não faz, e de que pesquisa ele saiu.
         </p>
@@ -112,7 +114,7 @@ export function DeOndeVemIsto() {
 
         {/* Sem link: esta é a própria seção. */}
         <AssinaturaSemLink />
-      </main>
+      </Pagina>
     </>
   )
 }

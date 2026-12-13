@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { Aviso } from '../components/ui/Aviso'
+import { Titulo } from '../components/ui/Titulo'
 import { Botao } from '../components/ui/Botao'
 import { CampoMultiplo } from '../components/ui/CampoMultiplo'
 import { CampoOpcao } from '../components/ui/CampoOpcao'
@@ -110,7 +111,7 @@ function NaoEncontrada() {
   return (
     <>
       <Marca variante="simbolo" className="mb-8" />
-      <h1 className="text-xl font-semibold tracking-tight">Este link não abre</h1>
+      <Titulo>Este link não abre</Titulo>
       <p className="prosa mt-3 text-base text-tinta-media">
         O endereço pode estar incompleto, ou a turma já encerrou as respostas desta aula.
         Confira o código com quem passou o link.
@@ -123,7 +124,7 @@ function Agradecimento() {
   return (
     <>
       <Marca variante="simbolo" className="mb-8" />
-      <h1 className="text-xl font-semibold tracking-tight">Respostas enviadas</h1>
+      <Titulo>Respostas enviadas</Titulo>
       <p className="prosa mt-3 text-base text-tinta-media">
         Obrigado. O que você respondeu entra no conjunto da turma, sem o seu nome em lugar
         nenhum. Pode fechar esta página.
@@ -159,9 +160,12 @@ function Topo({ atividade }: { atividade: AtividadePublica }) {
   return (
     <header>
       <Marca variante="simbolo" className="mb-6" />
-      <p className="text-sm text-tinta-media">
+      {/* É o título da página, e por isso h1, mesmo discreto: é o que diz ao
+          estudante de qual aula se trata. Sem ele a tela não tinha cabeçalho
+          nenhum para quem navega por leitor de tela. */}
+      <h1 className="text-sm text-tinta-media">
         {atividade.componente}, {atividade.laboratorio}, {dataPorExtenso(atividade.data)}
-      </p>
+      </h1>
     </header>
   )
 }

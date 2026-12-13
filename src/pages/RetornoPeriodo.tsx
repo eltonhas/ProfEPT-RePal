@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Aviso } from '../components/ui/Aviso'
+import { Titulo } from '../components/ui/Titulo'
+import { Pagina } from '../components/ui/Pagina'
 import { BarraDistribuicao } from '../components/ui/BarraDistribuicao'
 import { Botao } from '../components/ui/Botao'
 import { CampoTexto } from '../components/ui/CampoTexto'
@@ -55,8 +57,8 @@ export function RetornoPeriodo() {
   return (
     <>
       <Cabecalho aoSair={() => void sair()} />
-      <main className="mx-auto max-w-pagina px-6 sm:px-10 py-10">
-        <h1 className="text-xl font-semibold tracking-tight">Retorno do período</h1>
+      <Pagina>
+        <Titulo>Retorno do período</Titulo>
 
         <form
           className="mt-6 flex flex-wrap items-end gap-4 border-y border-traco py-5"
@@ -90,7 +92,7 @@ export function RetornoPeriodo() {
         {estado.fase === 'pronta' && <Conteudo retorno={estado.retorno} />}
 
         <Assinatura />
-      </main>
+      </Pagina>
     </>
   )
 }

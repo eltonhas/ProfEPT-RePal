@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Aviso } from '../components/ui/Aviso'
+import { Titulo } from '../components/ui/Titulo'
+import { Pagina } from '../components/ui/Pagina'
 import { Botao } from '../components/ui/Botao'
 import { BotaoLink } from '../components/ui/BotaoLink'
 import { Carregando } from '../components/ui/Carregando'
@@ -44,9 +46,9 @@ export function MinhasAtividades() {
   return (
     <>
       <Cabecalho aoSair={() => void sair()} />
-      <main className="mx-auto max-w-pagina px-6 sm:px-10 py-10">
+      <Pagina>
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h1 className="text-xl font-semibold tracking-tight">Minhas atividades</h1>
+          <Titulo>Minhas atividades</Titulo>
           {!vazia && <BotaoLink para="/atividade/nova">Registrar atividade</BotaoLink>}
         </div>
 
@@ -76,7 +78,7 @@ export function MinhasAtividades() {
         </div>
 
         <Assinatura />
-      </main>
+      </Pagina>
     </>
   )
 }

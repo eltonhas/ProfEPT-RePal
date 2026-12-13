@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Aviso } from '../components/ui/Aviso'
+import { Pagina } from '../components/ui/Pagina'
+import { Titulo } from '../components/ui/Titulo'
 import { BarraProgresso } from '../components/ui/BarraProgresso'
 import { Botao } from '../components/ui/Botao'
 import { CampoMultiplo } from '../components/ui/CampoMultiplo'
@@ -125,10 +127,12 @@ export function NovaAtividade() {
   return (
     <>
       <Cabecalho aoSair={() => void sair()} />
-      <main className="mx-auto max-w-formulario px-6 sm:px-10 py-8">
+      <Pagina largura="formulario">
         <BarraProgresso passo={passo} total={TOTAL_DE_PASSOS} />
 
-        <h1 className="mt-6 text-xl font-semibold tracking-tight">{TITULOS[passo - 1]}</h1>
+        <div className="mt-6">
+          <Titulo>{TITULOS[passo - 1]}</Titulo>
+        </div>
 
         <div className="mt-7 flex flex-col gap-7">
           {passo === 1 && <PassoIdentificacao dados={dados} definir={definir} />}
@@ -159,7 +163,7 @@ export function NovaAtividade() {
         </div>
 
         <AssinaturaSemLink />
-      </main>
+      </Pagina>
     </>
   )
 }

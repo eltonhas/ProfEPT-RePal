@@ -737,14 +737,51 @@ Marque `[x]` quando a tarefa estiver concluída e o critério de aprovação ver
   **6. Nenhuma tela do fluxo de registro explica o que seria uma boa prática.** Verificada na
   tarefa 6A.3, que encontrou e corrigiu o link da T8 no rodapé do registro.
 
-- [ ] **7.3 Revisar a componentização e a simplicidade do código**
+- [x] **7.3 Revisar a componentização e a simplicidade do código**
   Ver CLAUDE.md § "Convenções de código" (simplicidade, um componente uma função, extrair na
   segunda vez) e PRD § "Requisitos de Sistema".
-  **Critério de aprovação:** nenhum componente passa de ~80 linhas e nenhuma página de ~150;
-  nenhum componente tem mais de três props booleanas; nenhuma sequência de classes do
-  Tailwind se repete em três lugares sem estar num primitivo; cada componente de
-  `components/ui/` é usado em mais de uma tela ou tem o motivo de existir anotado; a lista de
-  componentes do CLAUDE.md corresponde ao que existe em `src/`.
+  **Critério de aprovação:** nenhum componente passa de ~80 linhas e **nenhuma função de
+  página passa de ~150**; nenhum componente tem mais de três props booleanas; nenhuma
+  sequência de classes do Tailwind se repete em três lugares sem estar num primitivo ou sem
+  motivo anotado; cada componente de `components/ui/` é usado em mais de uma tela ou tem o
+  motivo de existir anotado; a lista de componentes do CLAUDE.md corresponde ao que existe em
+  `src/`.
+
+  *O critério media o arquivo e passou a medir a função, decisão do pesquisador em
+  12/12/2026. A medição mostrou seis páginas acima de 150 linhas de arquivo, mas com todas as
+  funções pequenas dentro: o RetornoPeriodo tinha sete funções, a maior com 60 linhas. O que
+  existe ali é a tela mais quatro ou cinco subcomponentes que só ela usa, e movê-los para
+  `dominio/` faria ler uma tela exigir abrir seis arquivos — sendo que `dominio/` existe para
+  o que é compartilhado entre telas. A exceção real era o `EditarAtividade`, com 153 linhas
+  numa função só; foi dividido em `CamposDeIdentificacao` e `CamposSelados`, e a função caiu
+  para 110.*
+
+  *Executada em 12/12/2026. Resultado das cinco medições:*
+
+  1. **Tamanho.** Nenhum componente passa de 80 linhas úteis; o maior é o `CampoTexto`, com
+     72. Depois da divisão do `EditarAtividade`, a maior função de página é a do
+     `RespostasAtividade`, com 130.
+  2. **Props booleanas.** Nenhum componente tem mais de uma.
+  3. **Sequências repetidas.** Duas viraram primitivo: `Titulo`, que estava copiado em onze
+     lugares, e `Pagina`, em oito. Restam cinco sequências repetidas três a cinco vezes,
+     todas combinações utilitárias de espaçamento e cor de texto — `mt-1 text-sm
+     text-tinta-media` e parentes, e dois separadores de borda superior. Envolver essas num
+     componente acrescentaria um salto de arquivo sem retirar nenhuma decisão de desenho de
+     dentro delas, e os dois separadores têm espaçamentos diferentes entre si, de modo que o
+     componente precisaria de uma variante só para isso. Avaliado e recusado.
+  4. **Componentes de `ui/` com uso único.** Quatro: `BarraProgresso`, `CampoSelecao`,
+     `CopiarLink` e `QrCode`. Os quatro já traziam o motivo de existir em comentário.
+  5. **Lista do CLAUDE.md.** Estava desatualizada e descrevia o plano, não o construído:
+     citava quatro componentes e um `utils/agregacao.ts` que nunca existiram, repetia
+     `formato.ts` com duas descrições, e não trazia sete arquivos que existem. A prosa da
+     seção de convenções dava `ListaAbertas` como exemplo de componente reaproveitado — e
+     esse componente não existe. Árvore e prosa reescritas a partir do que está em `src/`.
+
+  **Dois achados fora da lista.** A tela de rota desconhecida usava `text-slate-500`, cor
+  padrão do Tailwind e única ocorrência fora da paleta do produto no projeto inteiro;
+  passou a usar a paleta e os primitivos novos. E o formulário do estudante não tinha `h1`
+  nenhum: a linha que diz de qual aula se trata virou o cabeçalho da página, sem mudar
+  uma palavra nem um pixel.
 
 - [ ] **7.4 Atualizar o README.md**
   **Critério de aprovação:** o README descreve o app como ele ficou, não como foi planejado;

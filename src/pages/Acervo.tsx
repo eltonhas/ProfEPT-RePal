@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Aviso } from '../components/ui/Aviso'
+import { Titulo } from '../components/ui/Titulo'
+import { Pagina } from '../components/ui/Pagina'
 import { Botao } from '../components/ui/Botao'
 import { CampoSelecao } from '../components/ui/CampoSelecao'
 import { CampoTexto } from '../components/ui/CampoTexto'
@@ -46,8 +48,8 @@ export function Acervo() {
   return (
     <>
       <Cabecalho aoSair={() => void sair()} />
-      <main className="mx-auto max-w-pagina px-6 sm:px-10 py-10">
-        <h1 className="text-xl font-semibold tracking-tight">Acervo</h1>
+      <Pagina>
+        <Titulo>Acervo</Titulo>
         <p className="prosa mt-2 max-w-prosa text-base text-tinta-media">
           As práticas registradas no campus, por qualquer docente. O acervo mostra como cada
           uma foi conduzida, e não quem a conduziu.
@@ -124,7 +126,7 @@ export function Acervo() {
         )}
 
         <Assinatura />
-      </main>
+      </Pagina>
     </>
   )
 }

@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Aviso } from '../components/ui/Aviso'
+import { Titulo } from '../components/ui/Titulo'
+import { Pagina } from '../components/ui/Pagina'
 import { Botao } from '../components/ui/Botao'
 import { BotaoLink } from '../components/ui/BotaoLink'
 import { Carregando } from '../components/ui/Carregando'
@@ -79,7 +81,7 @@ export function RespostasAtividade() {
   return (
     <>
       <Cabecalho aoSair={() => void sair()} />
-      <main className="mx-auto max-w-pagina px-6 py-10 sm:px-10">
+      <Pagina>
         {estado.fase === 'carregando' && <Carregando texto="Buscando a atividade" />}
 
         {estado.fase === 'nao_encontrada' && (
@@ -91,9 +93,9 @@ export function RespostasAtividade() {
         {estado.fase === 'pronta' && (
           <>
             <header>
-              <h1 className="text-xl font-semibold tracking-tight">
+              <Titulo>
                 {estado.atividade.componente}
-              </h1>
+              </Titulo>
               <p className="mt-1 text-sm text-tinta-media">{estado.atividade.laboratorio}</p>
               <p className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-sm text-tinta-media">
                 <span>{dataPorExtenso(estado.atividade.data)}</span>
@@ -156,7 +158,7 @@ export function RespostasAtividade() {
         )}
 
         <Assinatura />
-      </main>
+      </Pagina>
     </>
   )
 }

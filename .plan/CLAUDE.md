@@ -109,54 +109,61 @@ repal/
     ├── types/
     │   ├── atividade.ts         # Atividade, NovaAtividade, AtividadePublica
     │   ├── resposta.ts          # NovaResposta, Agregado, AguardandoRespostas
-    │   └── acervo.ts            # ItemAcervo, FiltrosAcervo, RetornoPeriodo
+    │   ├── acervo.ts            # ItemAcervo, FiltrosAcervo
+    │   ├── periodo.ts           # RetornoPeriodo, DistribuicaoEixos
+    │   └── exportacao.ts        # LinhaExportacao
     ├── data/
     │   ├── dimensoes.ts         # As treze dimensões formativas
     │   ├── eixos.ts             # Campos, opções e textos de ajuda dos cinco eixos
-    │   └── opcoes.ts            # Cursos, laboratórios, rótulos das opções
+    │   ├── opcoes.ts            # Cursos, laboratórios, rótulos das opções
+    │   └── deOndeVemIsto.ts     # O texto da seção explicativa, tela T8
     ├── services/
     │   ├── auth.ts
     │   ├── atividades.ts
     │   ├── respostas.ts
     │   ├── acervo.ts
-    │   └── periodo.ts
+    │   ├── periodo.ts
+    │   └── exportacao.ts        # Uma linha por atividade, para a planilha
     ├── utils/
     │   ├── codigo.ts            # Geração do código de oito caracteres
     │   ├── validacao.ts         # Verificação pura da atividade, antes de gravar
-    │   └── formato.ts          # Data de hoje, data por extenso
-    │   └── marcaLocal.ts       # Marca, no aparelho, que já respondeu
-    │   ├── formato.ts           # Datas, taxas, rótulos
-    │   ├── agregacao.ts         # Contagens e distribuições
-    │   └── csv.ts               # Exportação com BOM para o Excel
+    │   ├── formato.ts           # Data de hoje, data por extenso
+    │   ├── marcaLocal.ts        # Marca, no aparelho, que já respondeu
+    │   ├── periodo.ts           # O semestre letivo em que uma data cai
+    │   ├── rotulos.ts           # Enunciados e rótulos, compartilhados
+    │   ├── planilha.ts          # As colunas da exportação
+    │   └── csv.ts               # Texto do CSV, com BOM para o Excel
     ├── components/
     │   ├── ui/                  # Primitivos, sem conhecimento do domínio
+    │   │   ├── Pagina.tsx            # Largura, centragem e respiros da tela
+    │   │   ├── Titulo.tsx            # O h1 de cada tela
     │   │   ├── Botao.tsx
     │   │   ├── BotaoLink.tsx          # Tem cara de botão e é um link de verdade
-    │   │   ├── Aviso.tsx              # Bloco de mensagem: ícone, título, texto, ação
+    │   │   ├── Aviso.tsx              # Bloco de mensagem: título e texto
     │   │   ├── Carregando.tsx
     │   │   ├── CampoOpcao.tsx         # Escolha única em cartões de toque
     │   │   ├── CampoMultiplo.tsx      # Marcação múltipla
     │   │   ├── CampoTexto.tsx
+    │   │   ├── CampoSelecao.tsx       # Lista suspensa, para filtro
     │   │   ├── BarraProgresso.tsx
     │   │   ├── BarraDistribuicao.tsx  # Barra horizontal em div
+    │   │   ├── Sanfona.tsx            # Bloco que abre ao clique, details nativo
     │   │   ├── QrCode.tsx
     │   │   └── CopiarLink.tsx
     │   └── dominio/             # Componentes que conhecem os conceitos do RePAL
-    │       ├── Marca.tsx            # A marca, em duas versões
-    │       ├── Assinatura.tsx       # Assinatura institucional do rodapé
-    │       ├── Cabecalho.tsx        # Topo com navegação e saída
-    │       ├── Sessao.tsx           # Provedor da sessão e hook useSessao
-    │       ├── Protegido.tsx        # Guarda de rota autenticada
-    │       ├── GrupoEixo.tsx        # Um eixo: título, ajuda e seus campos
-    │       ├── AjudaEixo.tsx        # Texto curto do que o eixo observa
-    │       ├── LinhaAtividade.tsx   # Uma atividade na lista do docente
-    │       ├── LinhaAcervo.tsx      # Uma atividade no acervo
-    │       ├── ComparacaoLinha.tsx  # Uma linha do confronto lado a lado
-    │       ├── ComparacaoConversa.tsx # As dimensões contra a conversa relatada
-    │       ├── ListaAbertas.tsx     # Respostas abertas, em ordem aleatória
-    │       ├── ListaDimensoes.tsx   # Dimensões marcadas e nunca marcadas
-    │       ├── TaxaResposta.tsx
-    │       └── SeletorPeriodo.tsx
+    │       ├── Marca.tsx                 # A marca, em duas versões
+    │       ├── Assinatura.tsx            # Assinatura do rodapé, com e sem link
+    │       ├── Cabecalho.tsx             # Topo com navegação e saída
+    │       ├── Sessao.tsx                # Provedor da sessão e hook useSessao
+    │       ├── Protegido.tsx             # Guarda de rota autenticada
+    │       ├── LimiteDeErro.tsx          # Rede de proteção contra exceção
+    │       ├── GrupoEixo.tsx             # Um eixo: título, ajuda e seus campos
+    │       ├── AjudaEixo.tsx             # Texto curto do que o eixo observa
+    │       ├── LinhaAtividade.tsx        # Uma atividade na lista do docente
+    │       ├── ComparacaoLinha.tsx       # Uma linha do confronto lado a lado
+    │       ├── ComparacaoConversa.tsx    # As dimensões contra a conversa relatada
+    │       ├── DistribuicaoPergunta.tsx  # As barras de um campo do registro
+    │       └── TaxaResposta.tsx
     └── pages/
         ├── Entrada.tsx          # T1, sem sessão: acesso por link mágico
         ├── MinhasAtividades.tsx # T1, com sessão: lista e estado vazio
@@ -166,7 +173,9 @@ repal/
         ├── RespostasAtividade.tsx  # T5
         ├── EditarAtividade.tsx   # Edição, com os campos selados escondidos
         ├── RetornoPeriodo.tsx      # T6
-        └── Acervo.tsx              # T7
+        ├── Acervo.tsx              # T7
+        ├── DeOndeVemIsto.tsx       # T8, rota pública
+        └── NaoEncontrada.tsx       # Rota desconhecida
 ```
 
 ## Acesso ao Supabase
@@ -217,8 +226,8 @@ O esquema do banco é aplicado manualmente no SQL Editor do Supabase, a partir d
 - **Componente reaproveitável, não genérico.** Os componentes de `components/ui/` não
   conhecem nada do RePAL: recebem rótulo, valor e callback, e servem a qualquer tela. Os de
   `components/dominio/` conhecem os conceitos do produto (eixo, dimensão, atividade) e são
-  reaproveitados entre as telas que tratam do mesmo conceito. `ListaAbertas`, por exemplo,
-  é a mesma em T5 e T6; `TaxaResposta`, a mesma em T1 e T5.
+  reaproveitados entre as telas que tratam do mesmo conceito. `BarraDistribuicao`, por
+  exemplo, é a mesma em T6 e no confronto; `Sanfona`, a mesma em T7 e T8.
 - **Extrair na segunda vez, não na primeira.** Isto conclui a regra anterior com a da
   abstração prematura: markup que aparece uma vez fica na página; quando aparece pela
   segunda vez, vira componente. Não criar componente para um uso hipotético futuro.

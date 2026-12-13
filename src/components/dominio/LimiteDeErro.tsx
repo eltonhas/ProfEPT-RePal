@@ -1,5 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react'
 import { Aviso } from '../ui/Aviso'
+import { Titulo } from '../ui/Titulo'
 import { Botao } from '../ui/Botao'
 import { Marca } from './Marca'
 
@@ -39,7 +40,7 @@ export class LimiteDeErro extends Component<Props, Estado> {
     return (
       <main className="mx-auto max-w-formulario px-6 py-16 sm:px-10">
         <Marca variante="simbolo" className="mb-8" />
-        <h1 className="text-xl font-semibold tracking-tight">Alguma coisa quebrou aqui</h1>
+        <Titulo>Alguma coisa quebrou aqui</Titulo>
         <p className="prosa mt-3 max-w-nota text-base text-tinta-media">
           O que já foi gravado continua gravado. Volte ao início e tente de novo.
         </p>

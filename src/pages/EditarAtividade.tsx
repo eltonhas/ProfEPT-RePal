@@ -1,31 +1,45 @@
-import { useEffect, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
-import { Aviso } from '../components/ui/Aviso'
-import { Botao } from '../components/ui/Botao'
-import { BotaoLink } from '../components/ui/BotaoLink'
-import { CampoMultiplo } from '../components/ui/CampoMultiplo'
-import { CampoOpcao } from '../components/ui/CampoOpcao'
-import { CampoTexto } from '../components/ui/CampoTexto'
-import { Carregando } from '../components/ui/Carregando'
-import { AssinaturaSemLink } from '../components/dominio/Assinatura'
-import { Cabecalho } from '../components/dominio/Cabecalho'
-import { GrupoEixo } from '../components/dominio/GrupoEixo'
-import { DIMENSOES } from '../data/dimensoes'
-import { EIXOS, type CampoDeOpcao, type CampoSimNao } from '../data/eixos'
-import { CURSOS, ESCALA_INDUSTRIAL, ESCALA_PERGUNTA, LABORATORIOS } from '../data/opcoes'
-import { contarRespostas, editarAtividade, obterAtividade } from '../services/atividades'
-import { sair } from '../services/auth'
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { Aviso } from "../components/ui/Aviso";
+import { Titulo } from "../components/ui/Titulo";
+import { Pagina } from "../components/ui/Pagina";
+import { Botao } from "../components/ui/Botao";
+import { BotaoLink } from "../components/ui/BotaoLink";
+import { CampoMultiplo } from "../components/ui/CampoMultiplo";
+import { CampoOpcao } from "../components/ui/CampoOpcao";
+import { CampoTexto } from "../components/ui/CampoTexto";
+import { Carregando } from "../components/ui/Carregando";
+import { AssinaturaSemLink } from "../components/dominio/Assinatura";
+import { Cabecalho } from "../components/dominio/Cabecalho";
+import { GrupoEixo } from "../components/dominio/GrupoEixo";
+import { DIMENSOES } from "../data/dimensoes";
+import { EIXOS, type CampoDeOpcao, type CampoSimNao } from "../data/eixos";
+import {
+  CURSOS,
+  ESCALA_INDUSTRIAL,
+  ESCALA_PERGUNTA,
+  LABORATORIOS,
+} from "../data/opcoes";
+import {
+  contarRespostas,
+  editarAtividade,
+  obterAtividade,
+} from "../services/atividades";
+import { sair } from "../services/auth";
 import type {
   Atividade,
   EscalaIndustrial,
   IndiceDimensao,
   NovaAtividade,
   RascunhoAtividade,
-} from '../types/atividade'
+} from "../types/atividade";
 
-const OPCOES_CURSO = CURSOS.map((c) => ({ valor: c, rotulo: c }))
-const OPCOES_LABORATORIO = LABORATORIOS.map((l) => ({ valor: l, rotulo: l }))
-const OPCOES_DIMENSAO = DIMENSOES.map((d) => ({ valor: d.indice, rotulo: d.rotulo }))
+const OPCOES_CURSO = CURSOS.map((c) => ({ valor: c, rotulo: c }));
+const OPCOES_LABORATORIO = LABORATORIOS.map((l) => ({ valor: l, rotulo: l }));
+const OPCOES_DIMENSAO = DIMENSOES.map((d) => ({
+  valor: d.indice,
+  rotulo: d.rotulo,
+}));
 
 /*
   Os campos que o formulário mexe, listados um a um. Poderia sair por
@@ -55,13 +69,13 @@ function camposDoFormulario(a: Atividade): RascunhoAtividade {
     escala_industrial: a.escala_industrial,
     dimensoes: a.dimensoes,
     roteiro_resumo: a.roteiro_resumo,
-  }
+  };
 }
 
 type Estado =
-  | { fase: 'carregando' }
-  | { fase: 'nao_encontrada' }
-  | { fase: 'pronta'; dados: RascunhoAtividade; selada: boolean }
+  | { fase: "carregando" }
+  | { fase: "nao_encontrada" }
+  | { fase: "pronta"; dados: RascunhoAtividade; selada: boolean };
 
 /*
   Edição numa página só, e não nos quatro passos do registro. São tarefas
@@ -69,62 +83,75 @@ type Estado =
   ele vem consertar uma coisa, e quer achá-la sem navegar.
 */
 export function EditarAtividade() {
-  const { id = '' } = useParams()
-  const navegar = useNavigate()
-  const [estado, setEstado] = useState<Estado>({ fase: 'carregando' })
-  const [salvando, setSalvando] = useState(false)
-  const [recusa, setRecusa] = useState<string | null>(null)
+  const { id = "" } = useParams();
+  const navegar = useNavigate();
+  const [estado, setEstado] = useState<Estado>({ fase: "carregando" });
+  const [salvando, setSalvando] = useState(false);
+  const [recusa, setRecusa] = useState<string | null>(null);
 
   useEffect(() => {
-    let ativo = true
+    let ativo = true;
 
-    void Promise.all([obterAtividade(id), contarRespostas(id)]).then(([atividade, respostas]) => {
-      if (!ativo) return
-      if (!atividade) return setEstado({ fase: 'nao_encontrada' })
+    void Promise.all([obterAtividade(id), contarRespostas(id)]).then(
+      ([atividade, respostas]) => {
+        if (!ativo) return;
+        if (!atividade) return setEstado({ fase: "nao_encontrada" });
 
-      setEstado({ fase: 'pronta', dados: camposDoFormulario(atividade), selada: respostas > 0 })
-    })
+        setEstado({
+          fase: "pronta",
+          dados: camposDoFormulario(atividade),
+          selada: respostas > 0,
+        });
+      },
+    );
 
     return () => {
-      ativo = false
-    }
-  }, [id])
+      ativo = false;
+    };
+  }, [id]);
 
-  function definir<C extends keyof NovaAtividade>(campo: C, valor: RascunhoAtividade[C]) {
-    setRecusa(null)
+  function definir<C extends keyof NovaAtividade>(
+    campo: C,
+    valor: RascunhoAtividade[C],
+  ) {
+    setRecusa(null);
     setEstado((atual) => {
-      if (atual.fase !== 'pronta') return atual
-      const dados = { ...atual.dados, [campo]: valor }
-      if (campo === 'e5_desvio' && valor !== true) dados.e5_tratamento = null
-      return { ...atual, dados }
-    })
+      if (atual.fase !== "pronta") return atual;
+      const dados = { ...atual.dados, [campo]: valor };
+      if (campo === "e5_desvio" && valor !== true) dados.e5_tratamento = null;
+      return { ...atual, dados };
+    });
   }
 
   async function salvar() {
-    if (estado.fase !== 'pronta') return
+    if (estado.fase !== "pronta") return;
 
-    setSalvando(true)
-    const resultado = await editarAtividade(id, estado.dados as NovaAtividade)
-    setSalvando(false)
+    setSalvando(true);
+    const resultado = await editarAtividade(id, estado.dados as NovaAtividade);
+    setSalvando(false);
 
-    if (resultado.ok) return navegar(`/atividade/${id}`)
+    if (resultado.ok) return navegar(`/atividade/${id}`);
     if (resultado.selada) {
       return setRecusa(
-        'A atividade já recebeu respostas, e a configuração pedagógica não pode mais mudar. Recarregue a página para ver o que ainda é editável.',
-      )
+        "A atividade já recebeu respostas, e a configuração pedagógica não pode mais mudar. Recarregue a página para ver o que ainda é editável.",
+      );
     }
-    setRecusa(resultado.problema?.mensagem ?? 'Não foi possível salvar. Tente de novo.')
+    setRecusa(
+      resultado.problema?.mensagem ?? "Não foi possível salvar. Tente de novo.",
+    );
   }
 
   return (
     <>
       <Cabecalho aoSair={() => void sair()} />
-      <main className="mx-auto max-w-formulario px-6 py-10 sm:px-10">
-        <h1 className="text-xl font-semibold tracking-tight">Editar atividade</h1>
+      <Pagina largura="formulario">
+        <Titulo>Editar atividade</Titulo>
 
-        {estado.fase === 'carregando' && <Carregando texto="Buscando a atividade" />}
+        {estado.fase === "carregando" && (
+          <Carregando texto="Buscando a atividade" />
+        )}
 
-        {estado.fase === 'nao_encontrada' && (
+        {estado.fase === "nao_encontrada" && (
           <div className="mt-8">
             <Aviso tom="alerta" titulo="Atividade não encontrada">
               Ou ela não existe, ou foi registrada por outra pessoa.
@@ -132,87 +159,23 @@ export function EditarAtividade() {
           </div>
         )}
 
-        {estado.fase === 'pronta' && (
+        {estado.fase === "pronta" && (
           <>
             {estado.selada && (
               <div className="mt-6">
                 <Aviso titulo="A configuração está selada">
-                  Esta atividade já recebeu respostas da turma. A identificação e o resumo do
-                  roteiro continuam editáveis; os cinco eixos, a escala e as dimensões não,
-                  porque é com eles que as respostas serão comparadas.
+                  Esta atividade já recebeu respostas da turma. A identificação
+                  e o resumo do roteiro continuam editáveis; os cinco eixos, a
+                  escala e as dimensões não, porque é com eles que as respostas
+                  serão comparadas.
                 </Aviso>
               </div>
             )}
 
             <div className="mt-8 flex flex-col gap-7 border-t border-traco pt-8">
-              <CampoTexto
-                rotulo="Componente curricular"
-                valor={estado.dados.componente ?? ''}
-                aoMudar={(v) => definir('componente', v)}
-              />
-              <CampoOpcao
-                rotulo="Curso"
-                opcoes={OPCOES_CURSO}
-                valor={estado.dados.curso}
-                aoMudar={(v) => definir('curso', v)}
-              />
-              <CampoOpcao
-                rotulo="Laboratório"
-                opcoes={OPCOES_LABORATORIO}
-                valor={estado.dados.laboratorio}
-                aoMudar={(v) => definir('laboratorio', v)}
-              />
-              <CampoTexto
-                rotulo="Data da atividade"
-                tipo="date"
-                valor={estado.dados.data ?? ''}
-                aoMudar={(v) => definir('data', v)}
-              />
-              <CampoTexto
-                rotulo="Estudantes presentes"
-                tipo="number"
-                min={1}
-                max={200}
-                valor={estado.dados.n_estudantes === null ? '' : String(estado.dados.n_estudantes)}
-                aoMudar={(v) => definir('n_estudantes', v === '' ? null : Number(v))}
-              />
-              <CampoTexto
-                rotulo="Resumo do roteiro"
-                ajuda="Opcional."
-                linhas={4}
-                valor={estado.dados.roteiro_resumo ?? ''}
-                aoMudar={(v) => definir('roteiro_resumo', v === '' ? null : v)}
-              />
-
+              <CamposDeIdentificacao dados={estado.dados} definir={definir} />
               {!estado.selada && (
-                <>
-                  {EIXOS.map((eixo) => (
-                    <GrupoEixo
-                      key={eixo.numero}
-                      eixo={eixo}
-                      dados={estado.dados}
-                      aoEscolherOpcao={(campo: CampoDeOpcao, valor: string) =>
-                        definir(campo, valor as RascunhoAtividade[CampoDeOpcao])
-                      }
-                      aoEscolherSimNao={(campo: CampoSimNao, valor: boolean) =>
-                        definir(campo, valor)
-                      }
-                    />
-                  ))}
-                  <CampoOpcao
-                    rotulo={ESCALA_PERGUNTA}
-                    opcoes={ESCALA_INDUSTRIAL}
-                    valor={estado.dados.escala_industrial}
-                    aoMudar={(v) => definir('escala_industrial', v as EscalaIndustrial)}
-                  />
-                  <CampoMultiplo
-                    rotulo="Que dimensões formativas você pretendeu desenvolver?"
-                    ajuda="Marque quantas quiser, ou nenhuma."
-                    opcoes={OPCOES_DIMENSAO}
-                    valores={estado.dados.dimensoes ?? []}
-                    aoMudar={(v) => definir('dimensoes', v as IndiceDimensao[])}
-                  />
-                </>
+                <CamposSelados dados={estado.dados} definir={definir} />
               )}
             </div>
 
@@ -224,7 +187,7 @@ export function EditarAtividade() {
 
             <div className="mt-8 flex flex-wrap gap-3 border-t border-traco pt-6">
               <Botao onClick={() => void salvar()} disabled={salvando}>
-                {salvando ? 'Salvando' : 'Salvar alterações'}
+                {salvando ? "Salvando" : "Salvar alterações"}
               </Botao>
               <BotaoLink variante="secundario" para={`/atividade/${id}`}>
                 Cancelar
@@ -234,7 +197,96 @@ export function EditarAtividade() {
         )}
 
         <AssinaturaSemLink />
-      </main>
+      </Pagina>
     </>
-  )
+  );
+}
+
+type CamposProps = {
+  dados: RascunhoAtividade;
+  definir: <C extends keyof NovaAtividade>(
+    campo: C,
+    valor: RascunhoAtividade[C],
+  ) => void;
+};
+
+/* O que continua editável depois que a turma responde. */
+function CamposDeIdentificacao({ dados, definir }: CamposProps) {
+  return (
+    <>
+      <CampoTexto
+        rotulo="Componente curricular"
+        valor={dados.componente ?? ""}
+        aoMudar={(v) => definir("componente", v)}
+      />
+      <CampoOpcao
+        rotulo="Curso"
+        opcoes={OPCOES_CURSO}
+        valor={dados.curso}
+        aoMudar={(v) => definir("curso", v)}
+      />
+      <CampoOpcao
+        rotulo="Laboratório"
+        opcoes={OPCOES_LABORATORIO}
+        valor={dados.laboratorio}
+        aoMudar={(v) => definir("laboratorio", v)}
+      />
+      <CampoTexto
+        rotulo="Data da atividade"
+        tipo="date"
+        valor={dados.data ?? ""}
+        aoMudar={(v) => definir("data", v)}
+      />
+      <CampoTexto
+        rotulo="Estudantes presentes"
+        tipo="number"
+        min={1}
+        max={200}
+        valor={dados.n_estudantes === null ? "" : String(dados.n_estudantes)}
+        aoMudar={(v) => definir("n_estudantes", v === "" ? null : Number(v))}
+      />
+      <CampoTexto
+        rotulo="Resumo do roteiro"
+        ajuda="Opcional."
+        linhas={4}
+        valor={dados.roteiro_resumo ?? ""}
+        aoMudar={(v) => definir("roteiro_resumo", v === "" ? null : v)}
+      />
+    </>
+  );
+}
+
+/* A configuração pedagógica, que o banco sela na primeira resposta. Só aparece
+   enquanto a atividade não recebeu nenhuma. */
+function CamposSelados({ dados, definir }: CamposProps) {
+  return (
+    <>
+      {EIXOS.map((eixo) => (
+        <GrupoEixo
+          key={eixo.numero}
+          eixo={eixo}
+          dados={dados}
+          aoEscolherOpcao={(campo: CampoDeOpcao, valor: string) =>
+            definir(campo, valor as RascunhoAtividade[CampoDeOpcao])
+          }
+          aoEscolherSimNao={(campo: CampoSimNao, valor: boolean) =>
+            definir(campo, valor)
+          }
+        />
+      ))}
+      <CampoOpcao
+        rotulo={ESCALA_PERGUNTA}
+        opcoes={ESCALA_INDUSTRIAL}
+        valor={dados.escala_industrial}
+        aoMudar={(v) => definir("escala_industrial", v as EscalaIndustrial)}
+      />
+      <CampoMultiplo
+        rotulo="Que dimensões formativas você pretendeu desenvolver?"
+        ajuda="Marque quantas quiser, ou nenhuma."
+        opcoes={OPCOES_DIMENSAO}
+        valores={dados.dimensoes ?? []}
+        aoMudar={(v) => definir("dimensoes", v as IndiceDimensao[])}
+      />
+    </>
+  );
 }

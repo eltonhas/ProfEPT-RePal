@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { Aviso } from '../components/ui/Aviso'
+import { Titulo } from '../components/ui/Titulo'
+import { Pagina } from '../components/ui/Pagina'
 import { BotaoLink } from '../components/ui/BotaoLink'
 import { Carregando } from '../components/ui/Carregando'
 import { CopiarLink } from '../components/ui/CopiarLink'
@@ -43,7 +45,7 @@ export function LinkEstudantes() {
   return (
     <>
       <Cabecalho aoSair={() => void sair()} />
-      <main className="mx-auto max-w-formulario px-6 py-10 sm:px-10">
+      <Pagina largura="formulario">
         {estado.fase === 'carregando' && <Carregando texto="Buscando a atividade" />}
 
         {estado.fase === 'nao_encontrada' && (
@@ -55,7 +57,7 @@ export function LinkEstudantes() {
         {estado.fase === 'pronta' && <Acesso atividade={estado.atividade} />}
 
         <AssinaturaSemLink />
-      </main>
+      </Pagina>
     </>
   )
 }
@@ -66,7 +68,7 @@ function Acesso({ atividade }: { atividade: Atividade }) {
   return (
     <>
       <header>
-        <h1 className="text-xl font-semibold tracking-tight">Para a turma responder</h1>
+        <Titulo>Para a turma responder</Titulo>
         <p className="mt-1 text-sm text-tinta-media">
           {atividade.componente}, {dataPorExtenso(atividade.data)}
         </p>
