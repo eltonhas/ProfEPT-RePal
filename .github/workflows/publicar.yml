@@ -1,0 +1,94 @@
+# Publica o RePAL no GitHub Pages a cada push na branch principal.
+#
+# Antes do primeiro uso, duas coisas precisam estar feitas no repositório:
+#
+#   1. Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+#      Sem isso o passo de publicação falha dizendo que o Pages não está
+#      habilitado para Actions.
+#   2. Settings → Secrets and variables → Actions → New repository secret,
+#      duas vezes: VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY, com os
+#      mesmos valores do .env.local.
+#
+# A chave publicável vira parte do pacote servido ao navegador, e é pública por
+# natureza — o que protege os dados são as políticas do banco. Ainda assim ela
+# entra como secret, e não escrita aqui, para que trocar de projeto do Supabase
+# não exija mexer no código.
+
+name: Publicar
+
+on:
+  push:
+    branches: [main]
+  # Permite publicar pelo botão, sem precisar de um commit novo.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Uma publicação por vez, sem cancelar a que já começou: interromper um deploy
+# no meio deixaria o site num estado que ninguém escolheu.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  construir:
+    # Runner fixo, e não ubuntu-latest, pela mesma razão que as dependências
+    # estão fixadas no package.json: o build precisa continuar reproduzível.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Conferir que os segredos existem
+        # Sem esta conferência, a falta de um segredo produz um build que
+        # termina bem e um aplicativo que quebra na primeira tela, sem dizer
+        # por quê. Falhar aqui custa trinta segundos e aponta o lugar certo.
+        env:
+          URL: ${{ secrets.VITE_SUPABASE_URL }}
+          CHAVE: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          faltando=""
+          [ -z "$URL" ] && faltando="VITE_SUPABASE_URL"
+          [ -z "$CHAVE" ] && faltando="$faltando VITE_SUPABASE_PUBLISHABLE_KEY"
+          if [ -n "$faltando" ]; then
+            echo "::error::Segredo(s) não configurado(s):$faltando"
+            echo "Cadastre em Settings → Secrets and variables → Actions."
+            exit 1
+          fi
+          echo "Os dois segredos estão presentes."
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        # O script de build roda o tsc --noEmit antes de empacotar, de modo que
+        # erro de tipo derruba a publicação em vez de chegar ao ar.
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+        run: npm run build
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  publicar:
+    needs: construir
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacao.outputs.page_url }}
+    steps:
+      - id: publicacao
+        uses: actions/deploy-pages@v5
